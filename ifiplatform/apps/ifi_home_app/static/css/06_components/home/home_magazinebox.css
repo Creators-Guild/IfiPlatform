@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/home_magazinebox.md */
+/* Design rationale: docs/claude/context/home_magazinebox.md */
 .magazinebox_container {
   background-color: var(--color-card-bg);
   border: 2px solid var(--color-border);

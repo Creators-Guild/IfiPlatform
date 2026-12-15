@@ -1,7 +1,7 @@
 """Editor-curated navigation: MenuGroups (titled, ordered link lists) arranged
 into the three Menus (sidemenu, home dropmenus, homepage shortcuts).
 
-Design rationale: docs/claude_context/menus.md"""
+Design rationale: docs/claude/context/menus.md"""
 
 from django.core.exceptions import ValidationError
 from django.db import models

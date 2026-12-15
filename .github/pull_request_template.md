@@ -17,5 +17,5 @@ Closes #
 - [ ] I ran `python manage.py test --exclude-tag=slow` and it passed
 - [ ] I checked the change in the browser, in both Norwegian and English if it shows text
 - [ ] If I changed a model, I added the migration (`python manage.py makemigrations`)
-- [ ] If I changed translatable text, I ran `makemessages` and `compilemessages` (see `docs/contributing/everyday_commands.md`)
+- [ ] If I changed translatable text, I ran `makemessages` and `compilemessages` (see `docs/guides/everyday_commands.md`)
 - [ ] If I changed how something works, I updated the docs in `docs/`

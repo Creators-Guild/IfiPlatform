@@ -1,4 +1,4 @@
-{% comment %}Staff-only "Sync Instagram now" under the Ifi Instagram box, like the Peoply button (instagram_views.force_sync_instagram). Design rationale: docs/claude_context/home_instagram.md{% endcomment %}
+{% comment %}Staff-only "Sync Instagram now" under the Ifi Instagram box, like the Peoply button (instagram_views.force_sync_instagram). Design rationale: docs/claude/context/home_instagram.md{% endcomment %}
 {% load i18n %}
 {% if request.user.is_staff %}
     <form method="post" action="{% url 'force_sync_instagram' %}" class="instagram-sync-form">

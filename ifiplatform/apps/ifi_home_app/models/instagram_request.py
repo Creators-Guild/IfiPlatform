@@ -4,7 +4,7 @@ declines each one in the "Instagram account requests" snippet; approving
 adds the account to the feed, and the requester gets an email if they left
 one. sync_instagram_posts deletes decided requests after REQUEST_KEPT.
 
-Design rationale: docs/claude_context/home_instagram.md"""
+Design rationale: docs/claude/context/home_instagram.md"""
 
 import logging
 from datetime import timedelta

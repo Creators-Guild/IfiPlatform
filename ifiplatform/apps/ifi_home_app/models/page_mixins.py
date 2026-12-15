@@ -6,7 +6,7 @@ EditorModeMixin is the shared authorization rule for on-page editor-mode
 tooling (style panels, Publish/Unpublish), mixed into every page type that
 exposes any of it.
 
-Design rationale/history: docs/claude_context/article_style_and_page_mixins.md"""
+Design rationale/history: docs/claude/context/article_style_and_page_mixins.md"""
 
 from account_app.permissions import is_pending_editor
 from django.utils.functional import cached_property
@@ -38,7 +38,7 @@ def editor_mode_allowed(target, user, action):
 
 class EditorModeMixin:
     """Mixed into any Page subtype that exposes on-page editor-mode
-    tooling. See docs/claude_context/article_style_and_page_mixins.md."""
+    tooling. See docs/claude/context/article_style_and_page_mixins.md."""
 
     def can_edit_in_editor_mode(self, user):
         return editor_mode_allowed(self, user, "edit")
@@ -65,7 +65,7 @@ class PageBannerStyle(models.Model):
     CategoryPage and ArticleIndexPage (see BannerStyleMixin), edited
     on-page via editor mode (banner_style.js), outside Wagtail's
     revision/publish system. See
-    docs/claude_context/article_style_and_page_mixins.md."""
+    docs/claude/context/article_style_and_page_mixins.md."""
 
     translation_key = models.UUIDField(unique=True)
 

@@ -3,7 +3,7 @@
 sync_instagram_posts or added by hand in the admin. InstagramSyncState
 remembers when the access token expires, for the admin dashboard.
 
-Design rationale: docs/claude_context/home_instagram.md"""
+Design rationale: docs/claude/context/home_instagram.md"""
 
 from datetime import timedelta
 

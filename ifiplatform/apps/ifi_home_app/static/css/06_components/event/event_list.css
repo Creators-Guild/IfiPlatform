@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/event_list.md */
+/* Design rationale: docs/claude/context/event_list.md */
 .event-index-semester {
   color: var(--color-text-muted);
   font-weight: bold;

@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/union_card.md */
+/* Design rationale: docs/claude/context/union_card.md */
 .union-grid {
   display: flex;
   flex-wrap: wrap;

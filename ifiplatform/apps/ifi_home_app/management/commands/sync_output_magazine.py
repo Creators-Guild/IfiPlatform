@@ -6,7 +6,7 @@ an admin hides it). If the page can't be fetched or read, nothing changes
 and the command exits with an error. Runs daily from the
 sync-output-magazine systemd timer.
 
-Design rationale: docs/claude_context/home_magazinebox.md"""
+Design rationale: docs/claude/context/home_magazinebox.md"""
 
 import requests
 from django.core.management.base import BaseCommand, CommandError

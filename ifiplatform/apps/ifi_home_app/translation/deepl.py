@@ -1,4 +1,4 @@
-"""Our DeepL client -- see docs/claude_context/translation_overlay.md.
+"""Our DeepL client -- see docs/claude/context/translation_overlay.md.
 
 translate_texts() sends the same request wagtail-localize's DeepLTranslator
 did (NB -> EN, XML tag handling, glossary), but checks the HTTP status

@@ -4,7 +4,7 @@ location_status(), which works out whether a place is open right now.
 opening_hours_now() is what the homepage view calls; a live source (the
 planned Escape API) would plug in there.
 
-Design rationale: docs/claude_context/home_openinghours.md"""
+Design rationale: docs/claude/context/home_openinghours.md"""
 
 from dataclasses import dataclass, field
 from datetime import datetime, time, timedelta

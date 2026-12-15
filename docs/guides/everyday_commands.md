@@ -1,6 +1,6 @@
 # Everyday commands
 
-Last updated: 2026-10-20
+Last updated: 2026-12-15
 
 These work the same in both setups. With Docker, run them in the container's terminal.
 
@@ -12,7 +12,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 ## To create superuser/admin user
-`seed_dev_data` (runs on every Docker start, or step 7 of the [setup without Docker](setup_without_docker.md)) already creates an `admin` / `admin` superuser for
+`seed_dev_data` (runs on every Docker start, or step 7 of the [setup without Docker](../setup/setup_without_docker.md)) already creates an `admin` / `admin` superuser for
 local development, so you usually don't need this. To make your own:
 ```bash
 python manage.py createsuperuser

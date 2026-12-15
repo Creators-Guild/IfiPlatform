@@ -38,7 +38,7 @@ class EventSeedMixin:
         fadderuke = None
         for title, event_type, offset_days, time_str, end_offset_days in EVENT_SPECS:
             # Fadderuke always starts next Monday, not EVENT_SPECS's plain
-            # offset -- see docs/claude_context/seed_dev_data.md.
+            # offset -- see docs/claude/context/seed_dev_data.md.
             if title == "Fadderuke":
                 event_date = today + timedelta(days=(7 - today.weekday()) % 7)
             else:
@@ -84,7 +84,7 @@ class EventSeedMixin:
         unions = self._seed_fadderuke_unions(nb_locale, seed_image)
 
         # Fadderstyret hosts the whole week -- see
-        # docs/claude_context/seed_dev_data.md.
+        # docs/claude/context/seed_dev_data.md.
         if not fadderuke.related_unions:
             fadderuke.related_unions = [
                 ("union", {"union": unions["Fadderstyret"], "role": "host"}),
@@ -92,7 +92,7 @@ class EventSeedMixin:
             fadderuke.save_revision().publish()
 
         # Must happen before any sub-event below is translated -- see
-        # docs/claude_context/seed_dev_data.md before reordering this.
+        # docs/claude/context/seed_dev_data.md before reordering this.
         self._translate_page(fadderuke)
 
         for (

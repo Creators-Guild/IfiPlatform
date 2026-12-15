@@ -4,7 +4,7 @@ joining, saving drafts, publishing, opening issues and pull requests over
 the last four months, with the cases the totals treat specially. The fake
 pages are never live, so they don't show on the site or go to DeepL.
 
-Design notes: docs/claude_context/research_totals.md"""
+Design notes: docs/claude/context/research_totals.md"""
 
 from datetime import datetime, timedelta, timezone as dt_timezone
 

@@ -1,6 +1,6 @@
 """The event page tree: EventIndexPage -> EventPage.
 
-Design rationale/history: docs/claude_context/event_models.md"""
+Design rationale/history: docs/claude/context/event_models.md"""
 
 from datetime import timedelta
 
@@ -251,7 +251,7 @@ class EventPage(EnglishPreviewMixin, TranslationWarningMixin, Page):
     def signs_up_on_peoply(self):
         """Whether signing up means clicking through to Peoply itself
         rather than to an external form -- true for a Peoply-sourced event
-        with no signup_url. See docs/claude_context/event_models.md."""
+        with no signup_url. See docs/claude/context/event_models.md."""
         return self.external_source == "peoply" and not self.signup_url
 
     @property
@@ -289,7 +289,7 @@ class EventPage(EnglishPreviewMixin, TranslationWarningMixin, Page):
     def all_related_unions(self):
         """This event's related_unions plus every sub_event's, deduped by
         union keeping the highest-priority role, each made `.specific` here
-        rather than in every template. See docs/claude_context/event_models.md
+        rather than in every template. See docs/claude/context/event_models.md
         for the host-capping rule."""
         role_priority = {"host": 0, "collaborator": 1, "contributor": 2}
         best_by_union = {}
@@ -362,5 +362,5 @@ class EventPage(EnglishPreviewMixin, TranslationWarningMixin, Page):
     @cached_property
     def calendar_days(self):
         """This event's sub_events laid out for a week-calendar view -- see
-        docs/claude_context/event_models.md for the full layout algorithm."""
+        docs/claude/context/event_models.md for the full layout algorithm."""
         return build_calendar_days(self.sub_events)

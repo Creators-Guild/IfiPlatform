@@ -2,7 +2,7 @@
 
 Last updated: 2026-08-14
 
-> **Note:** This is a Claude-authored draft kept as inspiration in `docs/claude_references/`. It is *not* the final doc — the intent is to write the real version by hand, using this (and the notes at the bottom) as a starting point, not to publish this text as-is.
+> **Note:** This is a Claude-authored draft kept as inspiration in `docs/claude/drafts/`. It is *not* the final doc — the intent is to write the real version by hand, using this (and the notes at the bottom) as a starting point, not to publish this text as-is.
 
 IfiPlatform isn't just a product to ship — it's meant to grow through the students who use it. This doc lays out why community-building and low-threshold contribution are treated as a project goal in their own right, not just a nice side effect.
 
@@ -16,14 +16,14 @@ IfiPlatform isn't just a product to ship — it's meant to grow through the stud
 
 ## What this looks like in practice
 
-- Keeping the `good first issue` and `help wanted` labels genuinely stocked with approachable, well-scoped issues (see [CONTRIBUTING.md](../../CONTRIBUTING.md)), not just using them decoratively.
+- Keeping the `good first issue` and `help wanted` labels genuinely stocked with approachable, well-scoped issues (see [CONTRIBUTING.md](../../../CONTRIBUTING.md)), not just using them decoratively.
 - In-app pathways for non-developers to contribute without touching code — e.g. a logged-in "report a bug" / "request a feature" flow that staff can turn into real GitHub issues, rather than requiring someone to already know GitHub exists to give feedback.
 - Closing the loop with contributors: letting people see what happened to something they reported, instead of it seeming to go nowhere.
 - Being upfront with non-users about what contributing looks like and why it's worth doing, not just gating it behind an account wall with no explanation.
 
 ## Relationship to the rest of the docs
 
-This is a "why," not a "how" — for the technical architecture, see [docs/architecture/](../architecture/); for the actual process of contributing code, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+This is a "why," not a "how" — for the technical architecture, see [docs/architecture/](../../architecture); for the actual process of contributing code, see [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 
 ---
 

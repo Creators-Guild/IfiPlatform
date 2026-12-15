@@ -7,7 +7,7 @@ printed, so they don't change when accounts are deleted.
 Save it to a file:
     python manage.py research_totals --output totals.csv
 
-Design notes: docs/claude_context/research_totals.md"""
+Design notes: docs/claude/context/research_totals.md"""
 
 import csv
 import json

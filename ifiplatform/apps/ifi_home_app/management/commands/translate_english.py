@@ -1,7 +1,7 @@
 """Translates pages and snippets waiting for English with DeepL. Run every
 minute by ifiplatform-translate.timer; `--nightly` (its own timer) also
 catches up on anything missing and cleans up old rows. See
-docs/claude_context/translation_overlay.md."""
+docs/claude/context/translation_overlay.md."""
 
 from django.core.management.base import BaseCommand
 

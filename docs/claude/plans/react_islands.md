@@ -84,7 +84,7 @@ stay as they are. React only takes over marked boxes on a page
 2. **The Instagram viewer**: the most state (seen posts, layouts, video
    controls, the sheet, lazy loading). Rebuild behind the same markup and
    endpoints; keep every behaviour the user chose (see
-   `docs/claude_context/home_instagram.md`).
+   `docs/claude/context/home_instagram.md`).
 3. **Later, if they get more interactive:** the message board slideshow,
    the event and union calendars (`event_calendar.js`,
    `union_calendar.js`), the article editor tools.

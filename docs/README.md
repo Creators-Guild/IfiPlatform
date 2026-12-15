@@ -1,6 +1,6 @@
 # docs/
 
-Last updated: 2026-11-13
+Last updated: 2026-12-15
 
 Project documentation beyond the main [README.md](../README.md). Each
 folder holds one kind of document. When you add a new doc, put it in the
@@ -69,30 +69,35 @@ into one folder per app, and features that span several apps go in
 - [access_and_handover.md](operations/access_and_handover.md): accounts
   and keys, and checklists for adding, removing and handing over people
 
-## contributing/ — how to contribute
+## setup/ — get the site running on your computer
 
-Guides for contributors beyond the basics in
+In the order you need them.
+
+- [get_the_code.md](setup/get_the_code.md): the first step: install
+  Git, then contributors fork and collaborators clone the main repo
+- [setup_with_docker.md](setup/setup_with_docker.md): first-time
+  setup with Docker (recommended)
+- [setup_without_docker.md](setup/setup_without_docker.md): the
+  Python + SQLite setup, for when Docker won't work
+- [docker_guide.md](setup/docker_guide.md): everything after the
+  first start: how Docker works here, restart or rebuild, everyday tasks,
+  and fixing problems
+
+## guides/ — working on the site
+
+For everyone who works on the site, beyond the basics in
 [CONTRIBUTING.md](../CONTRIBUTING.md). More are planned (reviewing,
 writing content, writing docs, testing), see [Planned docs](#planned-docs)
 below.
 
-- [how_this_project_works.md](contributing/how_this_project_works.md):
+- [how_this_project_works.md](guides/how_this_project_works.md):
   for beginners: Django in plain words, the folders, and where to change
   what
-- [get_the_code.md](contributing/get_the_code.md): the first step:
-  contributors fork, collaborators clone the main repo
-- [setup_with_docker.md](contributing/setup_with_docker.md): first-time
-  setup with Docker (recommended)
-- [docker_guide.md](contributing/docker_guide.md): everything after the
-  first start: how Docker works here, restart or rebuild, everyday tasks,
-  and fixing problems
-- [collaborators.md](contributing/collaborators.md): for people with
+- [everyday_commands.md](guides/everyday_commands.md): migrations,
+  tests, translations and the admin pages
+- [collaborators.md](guides/collaborators.md): for people with
   write access: cloning the main repo and using `origin` instead of
   `upstream`
-- [setup_without_docker.md](contributing/setup_without_docker.md): the
-  Python + SQLite setup, for when Docker won't work
-- [everyday_commands.md](contributing/everyday_commands.md): migrations,
-  tests, translations and the admin pages
 
 ## research/ — the master's thesis research
 
@@ -103,12 +108,13 @@ below.
 
 - [figma_links.md](design/figma_links.md): Figma files
 
-## claude_context/ and claude_references/ — for AI agents
+## claude/ — for AI agents
 
-`claude_context/` holds notes written for AI agents working on the code.
-`claude_references/` holds AI-drafted starting points for docs that still
-need to be finished by hand. Neither folder is documentation for people,
-so the docs here don't link to them.
+`claude/` holds notes, plans and drafts written by and for AI agents:
+`context/` (why the code looks the way it does), `plans/` (work in
+progress) and `drafts/` (first drafts of docs that still
+need to be finished by hand). None of it is documentation for people,
+so the docs here don't link to it.
 
 ## Rules
 
@@ -125,10 +131,10 @@ so the docs here don't link to them.
    `docs/`.
 4. **Developers or editors?** `architecture/` is for developers. How-tos
    for editors, such as setting up a menu in the Wagtail admin, go in
-   `contributing/content_guide.md`.
+   `guides/content_guide.md`.
 5. **These docs are the source of truth.** Never link to
-   `claude_context/` from a doc for people. Only the main README may link
-   to `claude_references/`. You may use the claude notes as source
+   `claude/` from a doc for people. Only the main README may link
+   to its drafts. You may use the claude notes as source
    material, but rewrite what you take for people.
 6. **Keep the overview current:** a PR that adds an app, a page type or an
    external service also updates
@@ -168,14 +174,14 @@ nobody can recover without them.
 - [ ] `GOVERNANCE.md` (repo root): the roles (moved from CONTRIBUTING.md),
   how someone becomes Collaborator or Committer, how decisions are made,
   and what happens when the current maintainers leave.
-- [ ] `contributing/code_review.md`: checklist and tone for reviewers, and
+- [ ] `guides/code_review.md`: checklist and tone for reviewers, and
   what a PR needs before it can be approved.
-- [ ] `contributing/content_guide.md`: for non-developers: writing and
+- [ ] `guides/content_guide.md`: for non-developers: writing and
   translating articles in the Wagtail admin, setting up menus, editor
   terms, images.
-- [ ] `contributing/writing_docs.md`: finished version of the AI draft
-  `claude_references/writing_guidelines.md`.
-- [ ] Finished version of the AI draft `claude_references/community_goals.md`,
+- [ ] `guides/writing_docs.md`: finished version of the AI draft
+  `claude/drafts/writing_guidelines.md`.
+- [ ] Finished version of the AI draft `claude/drafts/community_goals.md`,
   either in the main README's "About" section or as its own doc.
 - [x] `.github/pull_request_template.md`: what changed, why, linked
   issue, how it was tested. There are issue templates but no PR template.
@@ -211,7 +217,7 @@ nobody can recover without them.
   profiles and editor terms, and how `EditorTermsGateMiddleware` enforces
   them.
 - [ ] `architecture/study_app/flashcards.md`: decks and cards.
-- [ ] `contributing/testing.md`: running tests, writing new ones, and
+- [ ] `guides/testing.md`: running tests, writing new ones, and
   adding a new app to the test list in `ci.yml`.
 - [ ] `operations/privacy_and_data.md`: which personal data is stored,
   where, and for how long (for example, unverified accounts are deleted

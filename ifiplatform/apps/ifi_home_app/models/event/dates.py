@@ -1,7 +1,7 @@
 """Date-range and month-grouping helpers, with no ORM access -- shared
 by EventIndexPage, the calendar and UnionPage.
 
-Design rationale/history: docs/claude_context/event_models.md"""
+Design rationale/history: docs/claude/context/event_models.md"""
 
 from datetime import date, timedelta
 from itertools import groupby
@@ -43,7 +43,7 @@ def group_events_by_day(events_list):
     `time_tag` is taken from the group's first event, not recomputed from
     the date -- an event already in progress reports "today" even though
     the group is keyed by its start date. See
-    docs/claude_context/home_eventsbox.md.
+    docs/claude/context/home_eventsbox.md.
     """
     return [
         {

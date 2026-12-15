@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/article_layout.md */
+/* Design rationale: docs/claude/context/article_layout.md */
 .article-page {
   display: flow-root;
   text-align: var(--content-alignment, left);

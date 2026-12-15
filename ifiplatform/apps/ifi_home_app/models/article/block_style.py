@@ -1,6 +1,6 @@
 """Per-block style overrides and their effective-value resolution.
 
-Design rationale/history: docs/claude_context/article_block_style.md"""
+Design rationale/history: docs/claude/context/article_block_style.md"""
 
 from django.db import models
 
@@ -102,7 +102,7 @@ BLOCK_STYLE_DEFAULTS = {
         "shadow_custom_color": "",
     },
 }
-# Alias, not a copy -- see docs/claude_context/article_block_style.md.
+# Alias, not a copy -- see docs/claude/context/article_block_style.md.
 BLOCK_STYLE_DEFAULTS["column_title"] = BLOCK_STYLE_DEFAULTS["heading"]
 
 
@@ -430,7 +430,7 @@ class ArticleBlockStyle(models.Model):
     Keyed by translation_key (shared across every locale copy of one
     article), not by a specific ArticlePage row.
 
-    Design rationale/history: docs/claude_context/article_block_style.md"""
+    Design rationale/history: docs/claude/context/article_block_style.md"""
 
     translation_key = models.UUIDField()
     block_id = models.CharField(

@@ -5,7 +5,7 @@
 #
 # The username goes into origin's address, and your computer's login manager
 # logs in as it. Commit name and email are saved for this repo only.
-# More, and why there's no gh: docs/claude_context/ifi_account.md
+# More, and why there's no gh: docs/claude/context/ifi_account.md
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 
@@ -34,7 +34,7 @@ show() {
 https_origin_repo() {
     local url
     url="$(git config --get remote.origin.url || true)"
-    [[ -n "$url" ]] || die "There's no origin here. Clone your fork first: docs/contributing/get_the_code.md"
+    [[ -n "$url" ]] || die "There's no origin here. Clone your fork first: docs/setup/get_the_code.md"
     [[ "$url" == https://* ]] || die "origin uses SSH, and with SSH your key decides the account, not ifi." \
         "Switch origin to HTTPS first:" \
         "  git remote set-url origin https://github.com/$(repo_of origin).git"

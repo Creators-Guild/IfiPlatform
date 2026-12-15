@@ -3,7 +3,7 @@ who triggered it by hand, union<->organization mismatches, and events
 Peoply has dropped. The sync itself lives in
 management/commands/sync_peoply_events.py.
 
-Design rationale/history: docs/claude_context/event_models.md"""
+Design rationale/history: docs/claude/context/event_models.md"""
 
 from django.conf import settings
 from django.db import models

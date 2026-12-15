@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/header.md */
+/* Design rationale: docs/claude/context/header.md */
 button.profile-trigger {
   flex-shrink: 0;
   display: flex;

@@ -1,6 +1,6 @@
 // Arrows and progress bar for the homepage's >OUTPUT box. Without this
 // script the covers still swipe (CSS scroll-snap); the controls stay hidden.
-// Design rationale: docs/claude_context/home_magazinebox.md
+// Design rationale: docs/claude/context/home_magazinebox.md
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-magazinebox]").forEach((box) => {
     const strip = box.querySelector(".home-magazinebox-strip");

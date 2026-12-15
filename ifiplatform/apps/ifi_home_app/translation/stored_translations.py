@@ -2,7 +2,7 @@
 functions; parameters are called `page`, but menus, menu links and
 messages work too.
 
-Design rationale: docs/claude_context/translation_overlay.md"""
+Design rationale: docs/claude/context/translation_overlay.md"""
 
 from collections import defaultdict
 

@@ -3,7 +3,7 @@ publish/save), translating what's waiting (`manage.py translate_english`,
 every minute), the nightly catch-up, and filling in one object's missing
 English. Parameters are called `page`, but snippets work too.
 
-Design rationale: docs/claude_context/translation_overlay.md"""
+Design rationale: docs/claude/context/translation_overlay.md"""
 
 import logging
 import time

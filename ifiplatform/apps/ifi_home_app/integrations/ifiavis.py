@@ -2,7 +2,7 @@
 has no API or feed we can use (see docs/to_fix.md), so this parses the data
 Next.js embeds in the page. Consumed by sync_output_magazine.
 
-Design rationale: docs/claude_context/home_magazinebox.md"""
+Design rationale: docs/claude/context/home_magazinebox.md"""
 
 import json
 import re

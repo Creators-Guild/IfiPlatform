@@ -3,7 +3,7 @@ other Instagram accounts through Business Discovery, as the Ifi Creators'
 Guild business account (settings.INSTAGRAM_*). Consumed by
 sync_instagram_posts.
 
-Design rationale: docs/claude_context/home_instagram.md"""
+Design rationale: docs/claude/context/home_instagram.md"""
 
 from dataclasses import dataclass
 from datetime import datetime, timezone

@@ -3,7 +3,7 @@
 Last updated: 2026-11-02
 Covers: ifiplatform/apps/research_app/totals.py, ifiplatform/apps/research_app/models.py, ifiplatform/apps/research_app/github_api.py, ifiplatform/apps/research_app/management/commands/research_totals.py, ifiplatform/apps/research_app/fake_data.py, ifiplatform/apps/research_app/management/commands/seed_research_data.py
 
-Phase 1 of `docs/claude_plans/research_data_collection.md`: whole-site
+Phase 1 of `docs/claude/plans/research_data_collection.md`: whole-site
 monthly totals, no consent, no new database. Data handling rules for the
 research are in `docs/research/data_handling.md`.
 

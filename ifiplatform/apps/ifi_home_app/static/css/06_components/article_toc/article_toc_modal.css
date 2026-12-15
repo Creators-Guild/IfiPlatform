@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/article_toc.md */
+/* Design rationale: docs/claude/context/article_toc.md */
 .toc-modal {
   z-index: 1000;
   display: flex;

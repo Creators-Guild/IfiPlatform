@@ -1,6 +1,6 @@
 # Setup without Docker (Python + SQLite)
 
-Last updated: 2026-11-02
+Last updated: 2026-12-15
 
 Only use this if Docker is too heavy for your laptop or won't install. The
 recommended setup is [Setup with Docker](setup_with_docker.md).
@@ -148,9 +148,9 @@ still needs Git Bash installed).
 If you ever delete the venv and make a new one, run `./ifi install` again.
 
 ## Next
-- New to Django? Read [How this project works](how_this_project_works.md).
+- New to Django? Read [How this project works](../guides/how_this_project_works.md).
 - Make your first change: [Make a change, step by step](../../CONTRIBUTING.md#2-make-a-change-step-by-step).
-- Commands you'll use often: [everyday_commands.md](everyday_commands.md).
+- Commands you'll use often: [everyday_commands.md](../guides/everyday_commands.md).
 
 ## Extra: open the site on your phone (same Wi-Fi)
 Useful for testing the mobile layout on a real device. This only works with

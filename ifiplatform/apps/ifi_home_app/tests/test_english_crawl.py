@@ -3,7 +3,7 @@
 piece, no /en/ page may show a Norwegian title, menu label or other plain
 text piece. Code that reads around the model fields (.values("title"),
 raw SQL, a cached dict built under /nb/) shows Norwegian on /en/; this
-finds it. See docs/claude_context/translation_overlay.md."""
+finds it. See docs/claude/context/translation_overlay.md."""
 
 import re
 from html.parser import HTMLParser

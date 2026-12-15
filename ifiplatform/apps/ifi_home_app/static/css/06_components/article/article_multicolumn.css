@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/article_body_css.md */
+/* Design rationale: docs/claude/context/article_body_css.md */
 .multi-col-grid {
   display: flex;
   flex-wrap: wrap;

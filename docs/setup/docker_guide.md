@@ -1,6 +1,6 @@
 # Docker guide
 
-Last updated: 2026-11-02
+Last updated: 2026-12-15
 
 Everything about the Docker setup after the first start: how it works, when
 to restart or rebuild, everyday tasks, and fixing problems. Starting for the
@@ -201,6 +201,7 @@ The Docker database is also reachable from your own computer at `localhost:5433`
 - **"An error occurred setting up the container":** find the real error first. Click **More Actions…** in the popup, or open **View → Output** and pick **Dev Containers**, or run `docker build -f Dockerfile.dev -t ifiplatform-web:dev .` in a terminal on your own computer, in the repo folder. The error is near the end.
 - **The error says `additional privileges requested` or `failed to execute bake`:** your copy of the repo is older than the fix for newer Docker versions (common on Windows). Get the latest code (`ifi update`, or `git fetch upstream` and rebase), then try again. Stuck on an old branch? Build the image yourself in a terminal on your own computer, in the repo folder, then Reopen in Container: `docker build -f Dockerfile.dev -t ifiplatform-web:dev .` The same error with `docker compose up --build` outside VS Code has the same cure: run that `docker build` first, then `docker compose up -d`.
 - **The log says `Could not connect to WSL`, `Read-only file system` or `No space left on device` right after "Installing VS Code Server" (Windows):** you can ignore those lines. VS Code tries something in Docker Desktop's own WSL, fails, and carries on. Look further down for the real error.
+- **`permission denied` and `docker.sock` (Linux):** your user isn't allowed to use Docker yet. Run `sudo usermod -aG docker $USER`, log out and in again, and try again. See [Setup with Docker, Linux](setup_with_docker.md#1-install-the-tools).
 - **"Port 8000 is already in use":** another `runserver` is running on your computer. Stop it (Ctrl+C in its terminal) and try again.
 - **Docker Desktop won't start (Windows):** it needs WSL2 and virtualization. Run `wsl --install` in PowerShell as administrator and restart. If Docker still complains, turn on virtualization in your computer's BIOS/UEFI settings (called "Intel VT-x", "AMD-V" or "SVM"). Docker Desktop's error message usually says which one is missing.
 
@@ -216,7 +217,7 @@ The Docker database is also reachable from your own computer at `localhost:5433`
 - **Something else is wrong and you don't know what:** run `ifi check`. It checks your setup (Git name, remotes, GitHub login, branch, the site) and says how to fix each ❌.
 
 **It's slow, or Docker won't work at all**
-- **Everything is slow (Windows):** projects cloned to a Windows drive like `C:\` are slow in Docker. Clone inside WSL instead, see [Get the code](get_the_code.md).
+- **Everything is slow (Windows):** projects cloned to a Windows drive like `C:\` are slow in Docker. Clone inside WSL instead, see [A faster site on Windows](get_the_code.md#optional-a-faster-site-on-windows).
 - **Docker is too slow or won't install:** use the [setup without Docker](setup_without_docker.md) instead.
 
 ## More

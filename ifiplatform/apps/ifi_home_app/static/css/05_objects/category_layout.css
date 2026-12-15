@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/category_page.md */
+/* Design rationale: docs/claude/context/category_page.md */
 .union-group-row {
   display: flex;
   flex-wrap: wrap;

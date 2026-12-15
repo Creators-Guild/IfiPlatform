@@ -168,7 +168,7 @@ elif [[ -n "$origin_url" ]]; then
                 else
                     bad "Not logged in to GitHub." \
                         "Run 'git push' once in VS Code's terminal and click Allow in the popup." \
-                        "More: docs/contributing/get_the_code.md#log-in-to-github-once"
+                        "More: docs/setup/get_the_code.md#log-in-to-github-once"
                 fi
                 ;;
             denied)
@@ -179,7 +179,7 @@ elif [[ -n "$origin_url" ]]; then
                         "                         git remote add origin https://github.com/${user:-<your-username>}/$repo_name.git"
                 else
                     bad "Logged in as ${user:-another account}, which can't push to $origin_repo." \
-                        "Wrong account? See docs/contributing/get_the_code.md#log-in-to-github-once"
+                        "Wrong account? See docs/setup/get_the_code.md#log-in-to-github-once"
                 fi
                 ;;
             notfound) bad "GitHub can't find $origin_url. Did you fork the repo? Is the username right?" ;;

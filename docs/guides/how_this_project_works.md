@@ -1,6 +1,6 @@
 # How this project works (for beginners)
 
-Last updated: 2026-10-26
+Last updated: 2026-12-15
 
 This is a big project, but you only need a small part of it to fix an
 issue. This page tells you where things are and explains the words

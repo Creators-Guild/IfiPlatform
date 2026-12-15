@@ -2,7 +2,7 @@
 banner ("not translated yet") and the editor-facing nudges run on. Built on
 english_overlay.translation_status(); parameters are Norwegian pages.
 
-Design rationale: docs/claude_context/translation_nudge.md"""
+Design rationale: docs/claude/context/translation_nudge.md"""
 
 from datetime import timedelta
 

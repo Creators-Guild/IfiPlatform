@@ -20,7 +20,7 @@ class ArticleStyle(models.Model):
     translations of "the same" article. Keyed by translation_key, shared
     across every locale copy of one article. See ArticlePage.style.
 
-    Design rationale/history: docs/claude_context/article_style_and_page_mixins.md"""
+    Design rationale/history: docs/claude/context/article_style_and_page_mixins.md"""
 
     translation_key = models.UUIDField(unique=True)
 
@@ -205,7 +205,7 @@ class ArticleStyle(models.Model):
     )
 
     # 2/8 reproduce hero_image's original fixed shadow exactly at strength=1
-    # -- see docs/claude_context/article_style_and_page_mixins.md.
+    # -- see docs/claude/context/article_style_and_page_mixins.md.
     @property
     def hero_image_box_shadow_offset(self):
         return 2 * self.hero_image_box_shadow_strength

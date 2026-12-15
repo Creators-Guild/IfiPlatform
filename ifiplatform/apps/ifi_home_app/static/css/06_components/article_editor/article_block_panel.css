@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/article_editor_css.md */
+/* Design rationale: docs/claude/context/article_editor_css.md */
 .block-style-mini-panel {
   position: fixed;
   z-index: 2010;

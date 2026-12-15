@@ -2,7 +2,7 @@
 an English slug for pages, and "Machine-translate now". Works for pages and
 translated snippets; a menu group also lists its links' pieces.
 
-Design rationale: docs/claude_context/translation_overlay.md"""
+Design rationale: docs/claude/context/translation_overlay.md"""
 
 from django.contrib import messages
 from django.contrib.auth import get_user_model

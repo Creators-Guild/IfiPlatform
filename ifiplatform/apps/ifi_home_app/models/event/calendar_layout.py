@@ -2,7 +2,7 @@
 colored blocks for the calendar grid. Pure functions: no ORM, no
 models imported.
 
-Design rationale/history: docs/claude_context/event_models.md"""
+Design rationale/history: docs/claude/context/event_models.md"""
 
 
 def _event_start_minutes(event):
@@ -54,7 +54,7 @@ def hour_range_for_events(events):
 
 def build_calendar_days(events, day_range=None, hour_range=None):
     """Lays `events` out for a week-calendar view -- see
-    docs/claude_context/event_models.md for the full layout algorithm.
+    docs/claude/context/event_models.md for the full layout algorithm.
 
     `day_range`, if given, is an explicit list of dates (e.g. a fixed
     Mon-Sun week) to always produce a column for, even ones with no events
@@ -164,13 +164,13 @@ def _resolve_calendar_color(event):
 def _pct(numerator, denominator):
     # Plain string, not a float -- Django's locale-aware {{ }} rendering
     # would break this inline style="...%" value. See
-    # docs/claude_context/event_models.md before changing this.
+    # docs/claude/context/event_models.md before changing this.
     return f"{numerator / denominator * 100:.4f}"
 
 
 def _cluster_overlapping(events, start_minutes, end_minutes):
     """Partitions start-time-sorted `events` into clusters of transitively
-    overlapping events. See docs/claude_context/event_models.md."""
+    overlapping events. See docs/claude/context/event_models.md."""
     clusters = []
     current = []
     current_max_end = None
@@ -190,7 +190,7 @@ def _cluster_overlapping(events, start_minutes, end_minutes):
 
 def _assign_columns(cluster, start_minutes, end_minutes):
     """Greedy interval-graph coloring within one cluster of overlapping
-    events. See docs/claude_context/event_models.md."""
+    events. See docs/claude/context/event_models.md."""
     columns_end = []
     column_of = {}
     for event in cluster:

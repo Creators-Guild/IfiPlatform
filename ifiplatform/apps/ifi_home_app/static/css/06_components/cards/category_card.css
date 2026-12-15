@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/cards.md */
+/* Design rationale: docs/claude/context/cards.md */
 .category-card {
   position: relative;
   display: flex;

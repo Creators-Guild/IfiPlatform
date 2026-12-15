@@ -1,6 +1,6 @@
 # Translations
 
-Last updated: 2026-10-13
+Last updated: 2026-12-15
 
 How the site is shown in Norwegian and English: page content, menus and
 messages (written by editors), and the fixed texts in templates and code
@@ -185,7 +185,7 @@ translation system, not the tables above:
 1. Mark the text: `{% trans "Upcoming events" %}` in templates,
    `_("Upcoming events")` in Python.
 2. Update the `.po` files and compile them. The commands are in
-   [everyday_commands.md](../../contributing/everyday_commands.md#translations).
+   [everyday_commands.md](../../guides/everyday_commands.md#translations).
 
 Write these texts in English and add the Norwegian in
 `ifiplatform/locale/nb/`.

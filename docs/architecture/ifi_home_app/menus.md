@@ -1,6 +1,6 @@
 # Menus
 
-Last updated: 2026-10-13
+Last updated: 2026-12-15
 
 How the site's menus are stored, edited and turned into HTML. Menus are
 Wagtail snippets. Read the [architecture overview](../overview.md) first if
@@ -25,7 +25,7 @@ from the page tree.** A new page does not show up in any menu until an
 editor adds it to one. Editors can rename groups, reorder links, point a
 link at any page or external address, and reuse one group in several
 menus. A step-by-step guide for editors is planned as
-`contributing/content_guide.md`.
+`guides/content_guide.md`.
 
 The top header (`templates/partials/header.html`) is **not** a menu in
 this sense. Its links (Home, Study, Your Page, Log in and the profile

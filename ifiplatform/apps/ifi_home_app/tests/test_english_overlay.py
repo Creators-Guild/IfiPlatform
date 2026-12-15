@@ -1,7 +1,7 @@
 # pylint: disable=C0114,C0115,C0116
 """English overlay (translate on read, database guard, storage, cleanup,
 English slugs, English preview) -- see
-docs/claude_context/translation_overlay.md."""
+docs/claude/context/translation_overlay.md."""
 
 from django.contrib.auth import get_user_model
 from django.db import connection, transaction

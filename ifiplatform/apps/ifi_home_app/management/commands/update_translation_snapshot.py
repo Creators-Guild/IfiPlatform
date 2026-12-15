@@ -2,7 +2,7 @@
 
 Run it when the rename protection test asks you to: after adding a
 translated field or block, or after removing one on purpose. See
-docs/claude_context/translation_overlay.md."""
+docs/claude/context/translation_overlay.md."""
 
 import json
 

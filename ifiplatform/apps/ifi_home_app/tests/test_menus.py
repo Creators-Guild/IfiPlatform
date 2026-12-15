@@ -22,7 +22,7 @@ from ifi_home_app.translation.english_overlay import english
 
 
 class MenuTests(TestCase):
-    """models/menus.py -- see docs/claude_context/menus.md."""
+    """models/menus.py -- see docs/claude/context/menus.md."""
 
     def setUp(self):
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
