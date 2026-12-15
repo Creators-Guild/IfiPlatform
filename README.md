@@ -19,8 +19,8 @@ Two steps, and both end with the site running at http://localhost:8000.
 **1. Get the code:** [Get the code](docs/setup/get_the_code.md). Most people are **contributors** and fork the repo. Collaborators with write access clone it directly.
 
 **2. Run the site.** Pick one:
-- 🐳 **[Setup with Docker](docs/setup/setup_with_docker.md) (recommended).** One click installs everything: Python, the packages, a database and test content.
-- 🐍 **[Setup without Docker](docs/setup/setup_without_docker.md).** Plain Python and SQLite, for laptops where Docker is too heavy or won't install.
+- 🐳 **[Setup with Docker](docs/setup/setup_with_docker.md) (recommended).** Sets up Python, the packages, a database and test content for you. *The first setup takes longer, mostly waiting for downloads, and it needs about 10 GB of disk space and 8 GB of memory.*
+- 🐍 **[Setup without Docker](docs/setup/setup_without_docker.md).** Plain Python and SQLite. *Much lighter, but you do each step yourself.*
 
 Not sure which? Docker, unless your laptop has less than 8 GB of memory.
 
