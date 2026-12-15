@@ -1,6 +1,6 @@
 """Models for the research. For now only the saved monthly totals.
 
-Design notes: docs/claude_context/research_totals.md"""
+Design notes: docs/claude/context/research_totals.md"""
 
 from django.db import models
 

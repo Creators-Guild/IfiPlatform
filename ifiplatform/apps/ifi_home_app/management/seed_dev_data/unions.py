@@ -83,7 +83,7 @@ class UnionSeedMixin:
         to via EventPage.related_unions. Returns {title: nb UnionPage}.
 
         Navet alone also gets a full sitting_members spread plus fake
-        contact/social data -- see docs/claude_context/article_unions.md."""
+        contact/social data -- see docs/claude/context/article_unions.md."""
         union_category = StudentUnionCategoryPage.objects.get(
             slug="studentforeninger", locale=nb_locale
         )

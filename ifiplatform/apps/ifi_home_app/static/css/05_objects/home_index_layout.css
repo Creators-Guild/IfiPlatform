@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/home_layout.md */
+/* Design rationale: docs/claude/context/home_layout.md */
 .home-layout .maincontent {
     display: grid;
     grid-template:

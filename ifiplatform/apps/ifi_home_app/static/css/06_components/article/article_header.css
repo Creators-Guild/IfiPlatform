@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/article_header.md */
+/* Design rationale: docs/claude/context/article_header.md */
 .article-header {
   text-align: var(--title-alignment, left);
   padding-bottom: 1.5rem;

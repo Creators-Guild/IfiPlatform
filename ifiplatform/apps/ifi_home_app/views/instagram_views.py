@@ -3,7 +3,7 @@ step 1 checks what Instagram needs, step 2 sends the request, which admins
 answer in the "Instagram account requests" snippet. Plain form posts, so it
 works without JavaScript.
 
-Design rationale: docs/claude_context/home_instagram.md"""
+Design rationale: docs/claude/context/home_instagram.md"""
 
 import subprocess
 import sys

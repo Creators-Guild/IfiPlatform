@@ -2,7 +2,7 @@
 or snippet), EnglishSlug (a page's English address part), WaitingForEnglish
 (objects DeepL still has to translate) and TranslationSettings.
 
-Design rationale: docs/claude_context/translation_overlay.md"""
+Design rationale: docs/claude/context/translation_overlay.md"""
 
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType

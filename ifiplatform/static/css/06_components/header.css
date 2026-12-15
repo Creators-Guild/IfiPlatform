@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/header.md */
+/* Design rationale: docs/claude/context/header.md */
 .header-bar {
   background: var(--color-bg-dark);
   padding: 2px 2rem 1rem;

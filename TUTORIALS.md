@@ -3,8 +3,8 @@
 New to some of this? You don't need to know everything before you start. Pick the topic you need for the task in front of you.
 
 **Read these first:** they're short and explain this project in plain words.
-- [How this project works](docs/contributing/how_this_project_works.md): Django, the folders, and where to change what
-- [Docker guide](docs/contributing/docker_guide.md): what the container is, what runs where, and when to restart or rebuild
+- [How this project works](docs/guides/how_this_project_works.md): Django, the folders, and where to change what
+- [Docker guide](docs/setup/docker_guide.md): what the container is, what runs where, and when to restart or rebuild
 
 ## Git and GitHub
 Needed for every contribution: cloning, branches, commits and pull requests.
@@ -15,7 +15,7 @@ Needed for every contribution: cloning, branches, commits and pull requests.
 - GitHub Desktop (recommended if you'd rather click than type commands) | Getting started: https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop
 
 ## Docker and Dev Containers
-The recommended setup runs the project in Docker. You don't need to understand Docker to use it, but these help when something goes wrong. Start with our [Docker guide](docs/contributing/docker_guide.md).
+The recommended setup runs the project in Docker. You don't need to understand Docker to use it, but these help when something goes wrong. Start with our [Docker guide](docs/setup/docker_guide.md).
 
 - VS Code | Developing inside a container: https://code.visualstudio.com/docs/devcontainers/containers
 - Docker | Get started: https://docs.docker.com/get-started/

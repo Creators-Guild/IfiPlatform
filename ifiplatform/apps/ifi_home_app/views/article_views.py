@@ -1,7 +1,7 @@
 """API endpoints backing the on-page style panels on article pages
 (padding/alignment/font size).
 
-Design rationale/history: docs/claude_context/article_views.md"""
+Design rationale/history: docs/claude/context/article_views.md"""
 
 import json
 
@@ -53,7 +53,7 @@ TEXT_COLOR_FIELDS = {
 EXCLUDE_FROM_GLOBAL_ALIGNMENT_FIELD = {"exclude_from_global_alignment"}
 
 # Per-block-type allow-list for save_block_style. See
-# docs/claude_context/article_views.md for what each entry means.
+# docs/claude/context/article_views.md for what each entry means.
 BLOCK_STYLE_FIELDS = {
     "heading": {"side_padding", "alignment", "font_size"}
     | BOX_FIELDS
@@ -102,7 +102,7 @@ BLOCK_STYLE_FIELDS = {
 def save_quick_style(request, page_id):
     """Upsert onto the page's shared ArticleStyle row. Live immediately, no
     Wagtail revision/publish. apply_alignment_to_blocks and reset_header are
-    the two destructive exceptions -- see docs/claude_context/article_views.md."""
+    the two destructive exceptions -- see docs/claude/context/article_views.md."""
     page = get_object_or_404(ArticlePage, pk=page_id)
 
     if not page.can_edit_in_editor_mode(request.user):
@@ -337,7 +337,7 @@ def save_block_style(request, page_id):
         )
 
     # "" is a real value for these, not "unset" -- see
-    # docs/claude_context/article_views.md.
+    # docs/claude/context/article_views.md.
     for color_field, custom_field in (
         ("box_border_color", "box_border_custom_color"),
         ("box_bg_color", "box_bg_custom_color"),
@@ -510,7 +510,7 @@ def save_toc_icon_style(request, page_id):
 def publish_page(request, page_id):
     """Publish the latest draft revision of one ArticlePage from its
     front-end URL, bypassing wagtail-admin. See
-    docs/claude_context/article_views.md."""
+    docs/claude/context/article_views.md."""
     page = get_object_or_404(ArticlePage, pk=page_id)
 
     if not page.can_publish_in_editor_mode(request.user):

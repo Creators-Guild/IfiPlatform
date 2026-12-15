@@ -4,7 +4,7 @@ The English editor (its URL, the "English" buttons on pages and snippets,
 the read-only "Stored English" list -- see translation/english_editor.py),
 the translate-now nudges (see translation/nudge.py), the translated
 snippets' registration, the sync-owned >OUTPUT issues snippet
-(docs/claude_context/home_magazinebox.md), and hiding what's left of wagtail-localize's admin
+(docs/claude/context/home_magazinebox.md), and hiding what's left of wagtail-localize's admin
 -- add further hooks here rather than starting new files, unless a hook is
 specific enough to a single feature area to warrant its own module."""
 

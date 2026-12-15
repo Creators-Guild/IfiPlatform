@@ -3,7 +3,7 @@
 # it again whenever it stops, so while it runs this only has to stop it
 # (procps, installed in Dockerfile.dev, gives pkill). The server runs as the
 # user app, so pkill and a new server run as app too (sudo -u app):
-# docs/claude_context/dev_container_users.md The pattern matches the
+# docs/claude/context/dev_container_users.md The pattern matches the
 # python processes only, not the loop's own `sh -c` command line, which also
 # contains "manage.py runserver". If no server is running (start-up failed),
 # it starts one in this terminal instead.

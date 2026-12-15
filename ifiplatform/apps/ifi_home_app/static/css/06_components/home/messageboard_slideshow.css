@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/messageboard.md */
+/* Design rationale: docs/claude/context/messageboard.md */
 .messageboard {
   position: relative;
   height: 20rem;

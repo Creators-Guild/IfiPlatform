@@ -1,7 +1,7 @@
 """Shows translated fields in English while English is active ("translate
 on read") and keeps English out of the database (guard A).
 
-Design rationale: docs/claude_context/translation_overlay.md"""
+Design rationale: docs/claude/context/translation_overlay.md"""
 
 import logging
 import re

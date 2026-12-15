@@ -1,6 +1,6 @@
 """Lookups for the events tagged with a given union.
 
-Design rationale/history: docs/claude_context/event_models.md"""
+Design rationale/history: docs/claude/context/event_models.md"""
 
 from django.db import models
 from django.utils import timezone
@@ -21,7 +21,7 @@ def _tags_union(event, union):
 
 def upcoming_events_for_union(union):
     """Live, still-upcoming events tagging `union` in related_unions,
-    regardless of role. See docs/claude_context/event_models.md."""
+    regardless of role. See docs/claude/context/event_models.md."""
     today = timezone.localdate()
     candidates = (
         EventPage.objects.live()

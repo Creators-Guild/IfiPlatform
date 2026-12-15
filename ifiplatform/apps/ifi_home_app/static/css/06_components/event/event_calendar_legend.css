@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/event_calendar.md */
+/* Design rationale: docs/claude/context/event_calendar.md */
 .event-calendar-legend {
   display: flex;
   flex-wrap: wrap;

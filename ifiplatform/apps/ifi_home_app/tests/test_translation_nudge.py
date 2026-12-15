@@ -29,7 +29,7 @@ User = get_user_model()
 
 class TranslationNudgeTests(TestCase):
     """translation/status.py + translation/nudge.py -- see
-    docs/claude_context/translation_nudge.md."""
+    docs/claude/context/translation_nudge.md."""
 
     def setUp(self):
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")

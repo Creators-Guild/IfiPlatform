@@ -1,7 +1,7 @@
 """Forms for the public "Suggest an account to show here" page of the homepage's Ifi
 Instagram feed (home_views.instagram_request).
 
-Design rationale: docs/claude_context/home_instagram.md"""
+Design rationale: docs/claude/context/home_instagram.md"""
 
 import re
 

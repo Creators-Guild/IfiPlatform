@@ -2,8 +2,8 @@
 
 Last updated: 2026-10-13
 
-> **Note:** This is a Claude-authored plan kept in `docs/claude_references/`
-> (see [readme.md](readme.md)). It is the working plan for the
+> **Note:** This is a Claude-authored plan kept in `docs/claude/drafts/`
+> (see [docs/claude/README.md](../README.md)). It is the working plan for the
 > `task/nb-as-source-of-truth` branch, not a finished doc. Once built, the
 > real explanation goes in `docs/architecture/shared/translations.md`.
 
@@ -502,7 +502,7 @@ The model attribute is called `translated_fields`, not
 attribute itself and keeps syncing the two trees until the switch-over,
 so reusing that name would break the current sync.
 | 3b | **Done 2026-10-13** (see Step 3b results). Rehearsal on a copy of the production database |
-| 4 | **Done 2026-10-13** (see Step 4 results). Remove dead code; docs (contributor doc `docs/architecture/shared/translations.md`, `docs/operations/prod_server.md` + management_commands.md for the two translate timers and `translate_english`, claude_context notes, `to_fix.md`) |
+| 4 | **Done 2026-10-13** (see Step 4 results). Remove dead code; docs (contributor doc `docs/architecture/shared/translations.md`, `docs/operations/prod_server.md` + management_commands.md for the two translate timers and `translate_english`, docs/claude/context notes, `to_fix.md`) |
 
 ### Step 3 rehearsal results (2026-10-12, prod copy)
 

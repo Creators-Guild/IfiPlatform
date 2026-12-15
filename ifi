@@ -29,7 +29,7 @@ case "${1:-help}" in
             # Git Bash would turn /workspace into a Windows path without this.
             export MSYS_NO_PATHCONV=1
             # -u dev: the container's own user is app, which runs the site
-            # (docs/claude_context/dev_container_users.md).
+            # (docs/claude/context/dev_container_users.md).
             exec docker compose exec "$tty" -u dev -w "$workdir" web ifi "$@"
         fi
         ;;

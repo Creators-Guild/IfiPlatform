@@ -8,7 +8,7 @@ DEBUG on. Re-running replaces the earlier fake data.
     python manage.py research_totals --github-file fake_github.json --output totals.csv
     python manage.py seed_research_data --remove
 
-Design notes: docs/claude_context/research_totals.md"""
+Design notes: docs/claude/context/research_totals.md"""
 
 import csv
 import json

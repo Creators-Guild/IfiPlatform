@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/messageboard.md */
+/* Design rationale: docs/claude/context/messageboard.md */
 .messageboard-modal {
   z-index: 1000;
   display: none;

@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/cards.md */
+/* Design rationale: docs/claude/context/cards.md */
 .tool-grid {
   display: flex;
   flex-wrap: wrap;

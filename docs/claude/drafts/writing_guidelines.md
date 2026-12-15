@@ -2,7 +2,7 @@
 
 Last updated: 2026-08-15
 
-> **Note:** This is a Claude-authored draft kept as inspiration in `docs/claude_references/`. It is *not* the final doc — write the real version by hand, using this as a starting point rather than publishing it as-is.
+> **Note:** This is a Claude-authored draft kept as inspiration in `docs/claude/drafts/`. It is *not* the final doc — write the real version by hand, using this as a starting point rather than publishing it as-is.
 
 Guidelines for writing documentation in this repo — READMEs, CONTRIBUTING-style guides, `docs/` files, issue write-ups. Aimed squarely at students, many of whom are writing project documentation, or contributing to a real codebase, for the first time.
 
@@ -39,7 +39,7 @@ Concretely: spell out acronyms/jargon the first time (or link to where they're e
 
 - Root-level docs (`README.md`, `CONTRIBUTING.md`, `TUTORIALS.md`) — things every contributor needs, regardless of what they're working on.
 - `docs/architecture/`, `docs/design/` — technical/visual references tied to a specific area.
-- `docs/claude_references/` — AI-drafted starting points kept as inspiration, not meant to be the final, authoritative version of anything. If you rewrite one into something real, move the result out of that folder. See [readme.md](readme.md) in this folder for the full convention.
+- `docs/claude/drafts/` — AI-drafted starting points kept as inspiration, not meant to be the final, authoritative version of anything. If you rewrite one into something real, move the result out of that folder. See [docs/claude/README.md](../README.md#drafts) for the full convention.
 - New top-level topic docs go directly under `docs/`.
 
 ## File naming
@@ -50,7 +50,7 @@ Lowercase `snake_case.md`, matching the existing files in `docs/` (e.g. `communi
 
 - Read it once as if you're the target reader — a student who just found this repo. Does it actually make sense without the context you already have in your head?
 - Cross-check any commands/paths you wrote actually work (copy-paste them if you can, rather than typing from memory).
-- If in doubt about tone or whether something needs more explanation, ask — see the Questions section in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- If in doubt about tone or whether something needs more explanation, ask — see the Questions section in [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 
 ---
 

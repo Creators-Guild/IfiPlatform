@@ -1,6 +1,6 @@
 # Architecture overview
 
-Last updated: 2026-11-13
+Last updated: 2026-12-15
 
 A map of how IfiPlatform fits together: which app does what, how pages are
 organized, and what happens between a browser request and the HTML that
@@ -335,8 +335,8 @@ How Django matches URLs in general is in the
 There is one settings file: `ifiplatform/ifiplatform_project/settings.py`.
 Anything that differs between your machine and production comes from the
 `.env` file in `ifiplatform/`. The setup steps are in
-[contributing/setup_with_docker.md](../contributing/setup_with_docker.md) and
-[contributing/setup_without_docker.md](../contributing/setup_without_docker.md),
+[setup/setup_with_docker.md](../setup/setup_with_docker.md) and
+[setup/setup_without_docker.md](../setup/setup_without_docker.md),
 and the production keys are in
 [operations/prod_server.md](../operations/prod_server.md#environment-variables).
 
@@ -356,7 +356,7 @@ written in Norwegian. On `/en/` the same pages show English text, which
 DeepL fills in after publishing and editors can correct.
 Texts in templates and Python code are translated with Django's own
 `{% trans %}` / `_()` and the files in `ifiplatform/locale/`.
-[contributing/everyday_commands.md](../contributing/everyday_commands.md#translations)
+[guides/everyday_commands.md](../guides/everyday_commands.md#translations)
 shows the commands. Both are explained in
 [shared/translations.md](shared/translations.md).
 

@@ -1,6 +1,6 @@
 """ArticlePage, CategoryPage and ArticleIndexPage.
 
-Design rationale/history: docs/claude_context/article_pages.md"""
+Design rationale/history: docs/claude/context/article_pages.md"""
 
 from django.conf import settings
 from django.db import models
@@ -41,7 +41,7 @@ def _split_categories_by_season(categories):
 
 def _articles_including_drafts_for_editor(queryset, listing_page, user):
     """`queryset` with draft articles included too if `user` can edit
-    `listing_page`. See docs/claude_context/article_pages.md."""
+    `listing_page`. See docs/claude/context/article_pages.md."""
     if listing_page.permissions_for_user(user).can_edit():
         return queryset
     return queryset.live()
@@ -105,7 +105,7 @@ class ArticlePage(
         help_text="Which identity to credit the author under, if they've set a nickname.",
     )
     # Written by account_app's delete_account_view once author goes NULL --
-    # see docs/claude_context/article_pages.md for the fallback chain.
+    # see docs/claude/context/article_pages.md for the fallback chain.
     author_display_name = models.CharField(max_length=150, blank=True)
     published_date = models.DateField()
     show_on_homepage = models.BooleanField(
@@ -141,7 +141,7 @@ class ArticlePage(
 
     @classmethod
     def can_create_at(cls, parent):
-        """See docs/claude_context/article_pages.md (hub-index gating)."""
+        """See docs/claude/context/article_pages.md (hub-index gating)."""
         if not super().can_create_at(parent):
             return False
         if isinstance(parent, ArticleIndexPage):
@@ -157,7 +157,7 @@ class ArticlePage(
 
     @property
     def display_author_name(self):
-        """See docs/claude_context/article_pages.md for the full fallback
+        """See docs/claude/context/article_pages.md for the full fallback
         chain once `author` is deleted."""
         if self.author_id:
             if self.author_attribution == "nickname":
@@ -174,7 +174,7 @@ class ArticlePage(
 
     def route(self, request, path_components):
         """A draft article stays reachable at its normal URL for anyone
-        with edit rights. See docs/claude_context/article_pages.md."""
+        with edit rights. See docs/claude/context/article_pages.md."""
         if not path_components and not self.live:
             if self.can_edit_in_editor_mode(request.user):
                 return RouteResult(self)
@@ -205,7 +205,7 @@ class ArticlePage(
         return bool(self.toc_entries)
 
     def get_context(self, request, *args, **kwargs):
-        """See docs/claude_context/article_pages.md for what each context
+        """See docs/claude/context/article_pages.md for what each context
         key is for and the title/meta/intro pseudo-id styling."""
         context = super().get_context(request, *args, **kwargs)
         context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)

@@ -3,7 +3,7 @@ counts: nothing here returns or prints who did something. People are told
 apart by ID while counting, and only the number of them is kept. Settled
 months are saved (freeze_settled), so they never change later.
 
-Design notes: docs/claude_context/research_totals.md"""
+Design notes: docs/claude/context/research_totals.md"""
 
 from collections import defaultdict
 from datetime import datetime, timedelta

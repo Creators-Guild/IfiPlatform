@@ -2,7 +2,7 @@
 other (a category whose only children are unions), but not with the
 Article/Category cluster in pages.py beyond one-directional queries.
 
-Design rationale/history: docs/claude_context/article_unions.md"""
+Design rationale/history: docs/claude/context/article_unions.md"""
 
 from datetime import date, timedelta
 
@@ -260,7 +260,7 @@ class UnionPage(
     def open_positions(self):
         """sitting_members entries flagged open/opening_soon -- independent
         of filled_positions, so one entry can appear in both (see
-        docs/claude_context/article_unions.md)."""
+        docs/claude/context/article_unions.md)."""
         return [
             block
             for block in self.sitting_members
@@ -303,7 +303,7 @@ class UnionPage(
         The two query helpers are imported locally: event.queries imports
         EventPage, which imports the article models this file belongs to.
         The calendar/date helpers import nothing, so they load normally at
-        the top -- see docs/claude_context/article_unions.md."""
+        the top -- see docs/claude/context/article_unions.md."""
         context = super().get_context(request, *args, **kwargs)
         from ..event.queries import events_for_union_between, upcoming_events_for_union
 
@@ -386,7 +386,7 @@ class StudentUnionCategoryPage(
     )
 
     # Editor-curated groupings shown above the automatic "All unions"
-    # listing -- see docs/claude_context/article_unions.md.
+    # listing -- see docs/claude/context/article_unions.md.
     union_groups = StreamField(
         [
             ("group", union_group_block()),
@@ -435,7 +435,7 @@ class StudentUnionCategoryPage(
     def get_context(self, request, *args, **kwargs):
         """Split live unions into active/retired/unknown, plus automatic
         program_unions/other_unions groupings. See
-        docs/claude_context/article_unions.md."""
+        docs/claude/context/article_unions.md."""
         context = super().get_context(request, *args, **kwargs)
         context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)
         context["english_editor_url"] = self.english_editor_url(request.user)

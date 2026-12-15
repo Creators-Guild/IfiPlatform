@@ -24,7 +24,7 @@ def _make_union(sitting_members, **kwargs):
 class FilledAndOpenPositionsTests(TestCase):
     """UnionPage.filled_positions/open_positions -- independent filters
     over the same sitting_members list, not a partition. See
-    docs/claude_context/article_unions.md."""
+    docs/claude/context/article_unions.md."""
 
     def test_plain_filled_position_is_only_in_filled_positions(self):
         union = _make_union(

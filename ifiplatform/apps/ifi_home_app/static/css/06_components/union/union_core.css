@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/union_page.md */
+/* Design rationale: docs/claude/context/union_page.md */
 .union-core {
     background-color: var(--color-card-bg);
     border: 2px solid var(--color-border);

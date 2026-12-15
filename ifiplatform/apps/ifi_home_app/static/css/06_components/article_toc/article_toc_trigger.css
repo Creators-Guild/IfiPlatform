@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/article_toc.md */
+/* Design rationale: docs/claude/context/article_toc.md */
 .article-page--has-toc {
   padding-left: calc(var(--toc-icon-size, 1.3rem) + 2.2rem);
 }

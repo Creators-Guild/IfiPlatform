@@ -25,7 +25,7 @@ services:
     image: ifiplatform-web:dev
     container_name: ifiplatform-web
     # The site runs as app, not dev. VS Code's terminals still open as dev
-    # (remoteUser in devcontainer.json). Why: docs/claude_context/dev_container_users.md
+    # (remoteUser in devcontainer.json). Why: docs/claude/context/dev_container_users.md
     user: app
     depends_on:
       db:

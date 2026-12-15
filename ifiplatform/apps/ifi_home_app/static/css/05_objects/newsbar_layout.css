@@ -1,4 +1,4 @@
-/* Design rationale/history: docs/claude_context/newsbar_layout.md */
+/* Design rationale/history: docs/claude/context/newsbar_layout.md */
 
 .newsbar-heading {
   margin: 1rem 1em 0;
@@ -10,14 +10,14 @@ matches the .newsbar-layout grid below centering its cards as a group. */
 .newsbar-heading--news {
   text-align: center;
   /* always exactly one line, truncated with an ellipsis rather than
-  wrapped -- see docs/claude_context/newsbar_layout.md */
+  wrapped -- see docs/claude/context/newsbar_layout.md */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 /* 1fr, not a fixed max card width -- see
-docs/claude_context/newsbar_layout.md for why a fixed max always leaves
+docs/claude/context/newsbar_layout.md for why a fixed max always leaves
 dead space and this doesn't. */
 .newsbar-layout {
   display: grid;
@@ -26,14 +26,14 @@ dead space and this doesn't. */
   tracks flush-left instead of centered. */
   justify-content: center;
   /* start, not grid's default stretch -- see
-  docs/claude_context/newsbar_layout.md */
+  docs/claude/context/newsbar_layout.md */
   align-items: start;
   gap: 1rem;
   padding: 0.5em 0.1em;
 }
 
 /* height/aspect-ratio/width here are all load-bearing, not decorative --
-see docs/claude_context/newsbar_layout.md for what each one guards
+see docs/claude/context/newsbar_layout.md for what each one guards
 against. */
 .newsbar-layout .articlecard {
   height: auto;
@@ -85,7 +85,7 @@ of this variant's own intentionally compact height. */
   }
 
   /* drops the base rule's aspect-ratio lock entirely at this width -- see
-  docs/claude_context/newsbar_layout.md for why. */
+  docs/claude/context/newsbar_layout.md for why. */
   .newsbar-layout .articlecard {
     aspect-ratio: unset;
     height: auto;
@@ -93,7 +93,7 @@ of this variant's own intentionally compact height. */
 }
 
 /* 45rem breakpoint and the list-toggle mechanism: see
-docs/claude_context/newsbar_layout.md */
+docs/claude/context/newsbar_layout.md */
 @media (max-width: 45rem) {
   .newsbar-layout .articlecard--list {
     grid-column: 1 / -1;

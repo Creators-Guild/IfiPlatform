@@ -1,6 +1,6 @@
 # ifi: checks by hand
 
-Last updated: 2026-11-02
+Last updated: 2026-12-15
 
 `tools/ifi/tests/run` checks ifi against a fake GitHub. This list is for what
 it can't fake: real GitHub logins, VS Code's pop-ups, Docker, and Windows.
@@ -77,7 +77,7 @@ Do it before ifi moves to a new repo, and after big changes.
 
 | ✓ | Do | You should see |
 | --- | --- | --- |
-| ☐ | Follow `docs/contributing/setup_without_docker.md` | The site at http://localhost:8000 |
+| ☐ | Follow `docs/setup/setup_without_docker.md` | The site at http://localhost:8000 |
 | ☐ | `./ifi install`, new terminal, activate the venv | `ifi` works; Tab completes `ifi up` to `ifi update`; the branch shows in the prompt |
 | ☐ | Venv active, in `ifiplatform/`: `python manage.py mig`, Tab | `migrate` after about a second |
 | ☐ | `./ifi install` again | "ifi was already in venv. Updated it." |

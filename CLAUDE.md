@@ -1,11 +1,11 @@
 # Notes for AI agents
 
-## Design notes (`docs/claude_context/`)
+## Design notes (`docs/claude/context/`)
 
 - Before editing a file, check its module docstring or top comment for a
-  `docs/claude_context/...` pointer. If there is one, read that note first.
+  `docs/claude/context/...` pointer. If there is one, read that note first.
 - Before writing or changing a note, read
-  `docs/claude_context/readme_claude.md` and follow its conventions: a
+  `docs/claude/README.md` and follow its conventions: a
   one-line pointer in the source file, `Last updated:` and `Covers:` at
   the top, and nothing a human doc already explains.
 - **Stale check.** Each note starts with `Last updated:` and `Covers:`.
@@ -19,17 +19,18 @@
 
 ## Human docs
 
-- Everything in `docs/` except the `claude_*` folders is for people.
+- Everything in `docs/` except `docs/claude/` is for people.
   Before adding or changing one, read `docs/README.md` and follow its
   rules: the right folder, a `Last updated:` date, a line in its list for
   a new doc, ticking off "Planned docs", and updating
   `docs/architecture/overview.md` when a change adds an app, a page type
   or an external service.
-- Drafts of human docs go in `docs/claude_references/` (read its
-  `readme.md` first). Plans go in `docs/claude_plans/` and are deleted
+- Drafts of human docs go in `docs/claude/drafts/` (read the drafts
+  section in `docs/claude/README.md` first). Plans go in
+  `docs/claude/plans/` and are deleted
   when done.
 - Human docs never link to the claude folders. The one exception is the
-  root `README.md`'s link to `docs/claude_references/`.
+  root `README.md`'s link to the drafts section of `docs/claude/README.md`.
 
 ## Commits
 
@@ -43,7 +44,7 @@
   write the field with raw SQL. Migrations that touch `Revision.content`
   must filter on `content_type`, never `base_content_type`.
   Data-consolidating migrations are forward-only: don't test-reverse them
-  on SQLite. Details: `docs/claude_context/migrations.md`.
+  on SQLite. Details: `docs/claude/context/migrations.md`.
 - The home templates crash with `ValueError` if the info-articles or news
   `ArticleIndexPage` is missing in a locale (this happened to prod `nb` in
   Aug 2026). The `{% if %}` guards were deliberately deferred. Don't add

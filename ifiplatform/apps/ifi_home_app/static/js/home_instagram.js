@@ -10,7 +10,7 @@
 //   at the first hidden post instead of opening the rest of the list;
 // - the viewer hides posts this browser has seen (switch in the pill at
 //   the top, with the position and how many are hidden).
-// Design rationale: docs/claude_context/home_instagram.md
+// Design rationale: docs/claude/context/home_instagram.md
 
 // Where "Show more" opens the viewer instead of the rest of the list: every
 // screen (user, 2026-11-15). A media query such as "(max-width: 45rem)"

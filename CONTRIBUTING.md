@@ -44,7 +44,7 @@ Do this for every change. There are two ways to do the Git parts. Pick the one y
    **Using the `ifi` commands?** `ifi fix-issue <issue number>` does this step for you and names the branch from the issue. In step 6, `ifi save "message"` adds and commits your changes (it asks before adding new files, and ends the commit message with a `Made-with: ifi` line so we can count how many people use ifi), and in step 7 `ifi pull-request` pushes and prints the pull request link. Your branch fell behind `main`? `ifi update`. Something odd? `ifi check`.
 
 3. **Make your change.**
-   Not sure which file to open? See [Where do I change…?](docs/contributing/how_this_project_works.md#where-do-i-change). The site at http://localhost:8000 reloads when you save.
+   Not sure which file to open? See [Where do I change…?](docs/guides/how_this_project_works.md#where-do-i-change). The site at http://localhost:8000 reloads when you save.
 
 4. **Run the quick tests.**
 
@@ -65,7 +65,7 @@ Do this for every change. There are two ways to do the Git parts. Pick the one y
 
    `git add .` adds every file `git status` listed in step 5, so do that check first.
 
-   Asked to log in, or "Please tell me who you are"? See [Log in to GitHub](docs/contributing/get_the_code.md#log-in-to-github-once).
+   Asked to log in? See [Log in to GitHub](docs/setup/get_the_code.md#log-in-to-github-once). "Please tell me who you are"? See [Tell Git who you are](docs/setup/get_the_code.md#tell-git-who-you-are-once).
 
 7. **Open a pull request.**
    Click **Compare & pull request** on GitHub. The description box is filled with a short template: write what you changed and why, add `Closes #<issue number>`, and tick the checklist.
@@ -146,7 +146,7 @@ Example: tests for the login page are **Type: Task** with the labels `test` and 
 | Role | Who | Can |
 | --- | --- | --- |
 | **Contributor** (you) | Anyone | Fork the repo, open issues and pull requests |
-| **Collaborator** ([guide](docs/contributing/collaborators.md)) | Trusted IFI-Creators' Guild members | Push branches to the main repo and manage issues |
+| **Collaborator** ([guide](docs/guides/collaborators.md)) | Trusted IFI-Creators' Guild members | Push branches to the main repo and manage issues |
 | **Committer** | The core team | Review and merge into the main repo |
 
 - **Pull requests are merged** from current students at the Department of Informatics (UiO), or from people approved by IFI-Creators' Guild.

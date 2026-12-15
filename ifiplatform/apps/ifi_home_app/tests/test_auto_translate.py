@@ -1,7 +1,7 @@
 # pylint: disable=C0114,C0115,C0116
 """DeepL client, automatic translation (waiting table, every-minute and
 nightly runs), the English editor and the read-only list -- see
-docs/claude_context/translation_overlay.md."""
+docs/claude/context/translation_overlay.md."""
 
 from datetime import timedelta
 from unittest import mock

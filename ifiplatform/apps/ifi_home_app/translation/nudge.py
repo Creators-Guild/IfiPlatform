@@ -3,7 +3,7 @@ DeepL isn't on its way: a warning message after publishing and on the edit
 view, a dashboard panel, and a "Needs translation" button in the explorer,
 each linking to the English editor. All run on status.py.
 
-Design rationale: docs/claude_context/translation_nudge.md"""
+Design rationale: docs/claude/context/translation_nudge.md"""
 
 from wagtail.admin import messages
 from wagtail.admin.ui.components import Component

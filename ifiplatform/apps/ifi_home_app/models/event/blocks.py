@@ -1,6 +1,6 @@
 """StreamField blocks used by EventPage.
 
-Design rationale/history: docs/claude_context/event_models.md"""
+Design rationale/history: docs/claude/context/event_models.md"""
 
 from django.utils.translation import gettext_lazy as _
 from wagtail import blocks

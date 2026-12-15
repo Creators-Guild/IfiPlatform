@@ -2,7 +2,7 @@
 are written by sync_output_magazine from ifiavis.no; admins can only hide
 one.
 
-Design rationale: docs/claude_context/home_magazinebox.md"""
+Design rationale: docs/claude/context/home_magazinebox.md"""
 
 from django.db import models
 

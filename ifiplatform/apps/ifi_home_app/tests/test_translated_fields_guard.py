@@ -2,7 +2,7 @@
 """Automatic guards for the English overlay: every model declares
 translated_fields, renaming a translated place can't silently orphan its
 English, and wagtail-localize stays behind page_segments.py. See
-docs/claude_context/translation_overlay.md."""
+docs/claude/context/translation_overlay.md."""
 
 import ast
 import json

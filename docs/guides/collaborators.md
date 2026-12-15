@@ -1,6 +1,6 @@
 # For collaborators
 
-Last updated: 2026-10-27
+Last updated: 2026-12-15
 
 You're a **collaborator** if you have write access to the main repo. Then
 you don't need a fork: you clone the main repo and push your branches
@@ -8,7 +8,7 @@ straight to it. Everything else (issues, pull requests, reviews) works the
 same as for everyone else in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Not sure if you have write access? You probably don't. Use the normal
-[fork setup](get_the_code.md#contributor-fork-and-clone).
+[fork setup](../setup/get_the_code.md#contributor-fork-and-clone).
 
 ## What's different
 
@@ -23,10 +23,10 @@ Not sure if you have write access? You probably don't. Use the normal
 
 ## Set up
 
-1. [Get the code as a collaborator](get_the_code.md#collaborator-clone):
+1. [Get the code as a collaborator](../setup/get_the_code.md#collaborator-clone):
    clone the main repo, no fork.
-2. Run the site with [Docker](setup_with_docker.md) or
-   [without Docker](setup_without_docker.md), as everyone else does.
+2. Run the site with [Docker](../setup/setup_with_docker.md) or
+   [without Docker](../setup/setup_without_docker.md), as everyone else does.
 
 ## Every command, with origin
 

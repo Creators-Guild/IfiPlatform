@@ -7,7 +7,7 @@ get_url_parts()), so every page type and plain Page objects (breadcrumbs,
 child lists) get English addresses under /en/, and connects the redirects
 for moved pages and changed Norwegian slugs.
 
-Design rationale: docs/claude_context/translation_overlay.md"""
+Design rationale: docs/claude/context/translation_overlay.md"""
 
 from contextlib import contextmanager
 from contextvars import ContextVar

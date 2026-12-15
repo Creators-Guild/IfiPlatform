@@ -3,7 +3,7 @@ StudentUnionCategoryPage's union_groups -- leaves with no dependency on any
 page model. Functions, not shared instances, since Wagtail block instances
 aren't safe to reuse across multiple StreamField/StreamBlock definitions.
 
-Design rationale/history: docs/claude_context/article_blocks.md"""
+Design rationale/history: docs/claude/context/article_blocks.md"""
 
 from wagtail import blocks
 from wagtail.images.blocks import ImageChooserBlock
@@ -29,7 +29,7 @@ def article_image_block():
 
 
 def article_paragraph_block():
-    """A rich text block. See docs/claude_context/article_blocks.md for
+    """A rich text block. See docs/claude/context/article_blocks.md for
     why this is a StructBlock, not a bare RichTextBlock."""
     return blocks.StructBlock(
         [
@@ -249,7 +249,7 @@ def _body_content_blocks():
 def _iter_toc_entries(body_stream):
     """Recursively walks a body StreamValue yielding (level, text) pairs
     for the table of contents: top-level headings, and multi_column column
-    titles (treated as h3s). See docs/claude_context/article_blocks.md."""
+    titles (treated as h3s). See docs/claude/context/article_blocks.md."""
     for block in body_stream:
         if block.block_type == "heading":
             yield block.value["level"], block.value["text"]

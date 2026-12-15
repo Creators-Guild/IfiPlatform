@@ -58,7 +58,7 @@ find_django_python() {
         fi
     done
     "$DJANGO_PY" -c 'import django' >/dev/null 2>&1 ||
-        die "Can't find a Python with Django. Make the venv first: docs/contributing/setup_without_docker.md"
+        die "Can't find a Python with Django. Make the venv first: docs/setup/setup_without_docker.md"
 }
 
 # Colours only on a terminal, so pipes and logs get plain text.
@@ -363,7 +363,7 @@ login_tool() {
 }
 
 # Why the computer gave no login for account $1, and what to do, for the
-# tool it uses. $2: gh's selected account, if known. Always exits. Background: docs/claude_context/ifi_account.md
+# tool it uses. $2: gh's selected account, if known. Always exits. Background: docs/claude/context/ifi_account.md
 explain_account_login() {
     local name="$1" where="in this terminal"
     in_container && where="on your computer, not in the container"
@@ -399,7 +399,7 @@ explain_account_login() {
                     "" "  gh auth switch --user $name" \
                     "Then" "ifi account switch $name" \
                     "Keep your usual account?" "nothing to do" \
-                    "More help?" "docs/contributing/docker_guide.md#another-github-account-in-the-container"
+                    "More help?" "docs/setup/docker_guide.md#another-github-account-in-the-container"
                 ;;
         esac
     } >&2
@@ -436,7 +436,7 @@ explain_git_error() {
         die "You're not logged in to GitHub here." \
             "In VS Code: run 'git push' once in the VS Code terminal and click Allow in the" \
             "popup, then log in in the browser. Without VS Code: push from a terminal on" \
-            "your own computer instead. More: docs/contributing/get_the_code.md#log-in-to-github-once"
+            "your own computer instead. More: docs/setup/get_the_code.md#log-in-to-github-once"
     fi
 
     if [[ "$kind" == denied ]]; then
@@ -456,7 +456,7 @@ explain_git_error() {
             "  Mac:        Keychain Access -> search github.com -> delete it" \
             "  Windows:    Credential Manager -> Windows Credentials -> remove git:https://github.com" \
             "Or push as another account: ifi account switch <name>" \
-            "More: docs/contributing/get_the_code.md#log-in-to-github-once"
+            "More: docs/setup/get_the_code.md#log-in-to-github-once"
     fi
 
     if [[ "$kind" == notfound ]]; then

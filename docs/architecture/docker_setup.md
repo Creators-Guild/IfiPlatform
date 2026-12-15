@@ -1,11 +1,11 @@
 # Docker setup
 
-Last updated: 2026-10-26
+Last updated: 2026-12-15
 
 How the local Docker setup is built and why. To start it, see
-[contributing/setup_with_docker.md](../contributing/setup_with_docker.md). For day-to-day
+[setup/setup_with_docker.md](../setup/setup_with_docker.md). For day-to-day
 use and troubleshooting, see
-[contributing/docker_guide.md](../contributing/docker_guide.md). It is for local
+[setup/docker_guide.md](../setup/docker_guide.md). It is for local
 development only. Servers use a separate Docker setup (`Dockerfile`,
 `compose.prod.yml`), described in
 [operations/docker_server.md](../operations/docker_server.md). The real
@@ -73,7 +73,7 @@ your own computer show up right away and `runserver` reloads.
   the local image name on Docker Hub if the build failed. Outside VS Code,
   `docker compose up --build` still builds through Compose, so on Windows
   it can hit the same bake error (see the
-  [Docker guide](../contributing/docker_guide.md#if-something-goes-wrong)).
+  [Docker guide](../setup/docker_guide.md#if-something-goes-wrong)).
 - **Commands stay the same.** Students work inside the container
   (VS Code's terminal, or `docker compose exec -u dev web bash`), so the
   README's `python manage.py ...` commands work unchanged. `py` is
@@ -147,7 +147,7 @@ your own computer show up right away and `runserver` reloads.
   `.claude/settings.json`. Personal ones go in
   `.claude/settings.local.json`, which Git ignores. The extension
   isn't installed for everyone; students who want it add it themselves
-  (see [contributing/docker_guide.md](../contributing/docker_guide.md)).
+  (see [setup/docker_guide.md](../setup/docker_guide.md)).
 - **Code isn't copied into the image.** It's shared in instead, so the image
   only needs rebuilding when `requirements.txt` changes.
 

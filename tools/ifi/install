@@ -31,7 +31,7 @@ if [[ -z "$venv" ]]; then
         "  python -m venv venv      (python3 on a Mac or Linux, py on Windows)" \
         "Then run ./ifi install again. With Docker outside VS Code, that's all:" \
         "no pip install, the site's Python is in the container." \
-        "More: docs/contributing/setup_without_docker.md"
+        "More: docs/setup/setup_without_docker.md"
 fi
 
 bin="$venv/bin"

@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.querySelector(".messageboard-modal");
   if (modal) {
     // the scrolling element -- .messageboard-modal-panel itself no longer
-    // scrolls (see docs/claude_context/messageboard.md), only this
+    // scrolls (see docs/claude/context/messageboard.md), only this
     // inner wrapper does.
     const modalScroll = modal.querySelector(".messageboard-modal-scroll");
     const modalTitle = modal.querySelector(".messageboard-modal-title");

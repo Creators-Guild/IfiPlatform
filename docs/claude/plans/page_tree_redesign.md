@@ -46,12 +46,12 @@ recreate a page as a new type. Two tools:
   3. `wagtailcore_page.content_type_id` → new type
   4. `wagtailcore_revision.content_type_id` → new type, filtered on
      `content_type` + `object_id` (never `base_content_type`, see
-     claude_context/migrations.md). Revision JSON can stay: Wagtail takes
+     docs/claude/context/migrations.md). Revision JSON can stay: Wagtail takes
      the type from the live page (`with_content_json`), and revisions
      find their page through these columns
   5. `wagtailcore_pagelogentry`, `wagtailcore_workflowstate` (if any),
      `ifi_home_app_segmenttranslation`: same content type update
-  Before writing: read claude_context/migrations.md.
+  Before writing: read docs/claude/context/migrations.md.
 
 ## Step 1: SiteRootPage + UnionIndexPage, unions move
 
@@ -138,7 +138,7 @@ Tests:
   swapped pages.
 - Docs per step: overview.md tree, articles.md, unions_and_tools.md,
   menus.md, events.md (EventIndexPage parent), translations.md if needed,
-  claude_context notes (article_pages, article_unions, event_models,
+  docs/claude/context notes (article_pages, article_unions, event_models,
   translation_overlay), to_fix.md entry (remove when done).
 - Open question: a ToolIndexPage only if tools stop being sorted into
   categories (UiO / Ifi verktøy).

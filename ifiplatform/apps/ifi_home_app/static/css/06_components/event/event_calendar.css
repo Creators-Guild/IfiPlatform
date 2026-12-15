@@ -1,4 +1,4 @@
-/* Design rationale: docs/claude_context/event_calendar.md */
+/* Design rationale: docs/claude/context/event_calendar.md */
 .union-calendar-nav {
   display: grid;
   grid-template-columns: 1.5rem 19rem 1.5rem;

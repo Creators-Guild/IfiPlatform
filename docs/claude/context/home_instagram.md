@@ -371,7 +371,7 @@ accounts while the app was in Development mode.
   strings, newest `SEEN_KEPT` = 500) and `ifi-instagram-hide-seen`
   ("on"/"off", on by default). Every read and write is in `try`: blocked
   storage just means nothing is hidden. A login-synced list is for later
-  (user), see `docs/claude_plans/instagram_more_posts.md`.
+  (user), see `docs/claude/plans/instagram_more_posts.md`.
 - Seen = a viewer card (`data-post`) at least half on screen for
   `SEEN_AFTER` (1 s), via the `seenCards` observer; closing the dialog
   stops pending timers (ratio drops to 0).

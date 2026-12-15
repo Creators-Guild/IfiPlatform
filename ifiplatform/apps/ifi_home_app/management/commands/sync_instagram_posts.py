@@ -12,7 +12,7 @@ account requests decided over six months ago are deleted.
 Without a token in .env it does nothing more. Runs hourly 07-23 from the sync-instagram-posts
 systemd timer.
 
-Design rationale: docs/claude_context/home_instagram.md"""
+Design rationale: docs/claude/context/home_instagram.md"""
 
 import io
 import signal

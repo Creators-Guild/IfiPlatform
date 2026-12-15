@@ -1,6 +1,6 @@
 # Docker server
 
-Last updated: 2026-10-14
+Last updated: 2026-12-15
 
 How to set up and run a server with Docker. Today this runs the Halloween
 mock site. The real site (`ifiplattform.no`) still runs the old setup in
@@ -8,7 +8,7 @@ mock site. The real site (`ifiplattform.no`) still runs the old setup in
 until it moves over.
 
 This setup is for **servers only**. Local development uses the dev Docker
-setup in [contributing/docker_guide.md](../contributing/docker_guide.md). Never run
+setup in [setup/docker_guide.md](../setup/docker_guide.md). Never run
 this one on your own computer (see [HTTPS and HSTS](#https-and-hsts)).
 
 ## How it works
