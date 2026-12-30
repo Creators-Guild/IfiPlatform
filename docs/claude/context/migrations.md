@@ -1,6 +1,6 @@
 # ifi_home_app migrations — gotchas
 
-Last updated: 2026-09-29
+Last updated: 2026-12-29
 Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py
 
 Lessons from real data-loss bugs in this app's migrations. The migrations

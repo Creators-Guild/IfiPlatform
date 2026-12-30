@@ -1,6 +1,6 @@
 # title_banner.css — design rationale
 
-Last updated: 2026-09-22
+Last updated: 2026-12-29
 Covers: ifiplatform/apps/ifi_home_app/static/css/06_components/category/title_banner.css
 
 Covers `ifi_home_app/static/css/06_components/category/title_banner.css`.

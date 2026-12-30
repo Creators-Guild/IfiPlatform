@@ -1,9 +1,10 @@
 # React islands (Claude plan, draft)
 
-Last updated: 2026-11-17
+Last updated: 2026-12-30
 
-**Status: draft, parked.** The user wants to add React later and rebuild
-some parts with it (2026-11-17). Nothing here is decided. Ask the user
+**Status: draft, needed before semester start** for the Editor mode panel
+(see `architecture_roadmap.md`, 2026-12-30). The user wants to add React and
+rebuild some parts with it (2026-11-17). Nothing here is decided. Ask the user
 before each decision marked **Decide**. Delete this file when it's built
 or dropped.
 

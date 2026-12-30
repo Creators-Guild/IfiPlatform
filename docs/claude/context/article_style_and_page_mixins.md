@@ -1,6 +1,6 @@
 # models/article/style.py and models/page_mixins.py — design notes
 
-Last updated: 2026-10-13
+Last updated: 2026-12-29
 Covers: ifiplatform/apps/ifi_home_app/models/article/style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
 
 Context for future Claude sessions. Not a human-facing doc.

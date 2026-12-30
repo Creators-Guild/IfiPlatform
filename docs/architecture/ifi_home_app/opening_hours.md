@@ -1,6 +1,6 @@
 # Opening hours box
 
-Last updated: 2026-11-14
+Last updated: 2026-12-30
 
 How the home page shows whether IFI's places (Ole-Johan Dahls hus, the
 library, Ole-Johan Spiseri and Escape) are open right now. Read
@@ -73,6 +73,6 @@ Tests are in `tests/test_opening_hours.py`.
 ## Known gaps
 
 - Only whole closed days, not changed hours on a date (for example shorter
-  hours in the exam period). Listed in [to_fix.md](../../to_fix.md).
+  hours in the exam period). Listed in [wishlist.md](../../wishlist.md).
 - An Escape event only matches if its location on the site says "Escape".
   The Peoply sync stores Peoply's street address instead when one is set.

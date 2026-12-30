@@ -1,11 +1,11 @@
 # To fix
 
-Last updated: 2026-11-17
+Last updated: 2026-12-30
 
-Known problems found while writing the docs, waiting to be turned into
-GitHub issues. When you create an issue for one, delete it here. Paths are
-inside `ifiplatform/apps/ifi_home_app/` unless they start with another
-folder.
+Bugs and work that has to be done, waiting to be turned into GitHub issues.
+Features we'd like but have no plan for are in [wishlist.md](wishlist.md).
+When you create an issue for one, delete it here. Paths are inside
+`ifiplatform/apps/ifi_home_app/` unless they start with another folder.
 
 ## Bugs
 
@@ -30,19 +30,6 @@ folder.
   `management/commands/sync_peoply_events.py`.
 
 ## Features
-
-- [ ] **Let admins set the Editor mode defaults in the Wagtail admin.**
-  Today the defaults are hard-coded in two places: `BLOCK_STYLE_DEFAULTS`
-  in `models/article/block_style.py` (per block type) and the field
-  `default=` values on `ArticleStyle` in `models/article/style.py` (whole
-  article). Changing them needs a developer and a deploy. Idea: a Wagtail
-  settings model (`BaseGenericSetting`, under Settings in the admin) that
-  holds the defaults, read by `_effective_block_styles()`, the reset
-  buttons and `ArticleStyle.quick_style_defaults()`. Doing this also fixes
-  the "two reset buttons disagree" bug above, since both would read the
-  same values. Decide first whether changing a default should also change
-  articles that already use it (they do today, since an empty field means
-  "use the default").
 
 - [ ] **Redesign the page tree: one page type per job.** Today
   `ArticleIndexPage` is the site root ("hub"), the info index and the news
@@ -114,19 +101,6 @@ folder.
   a stable form. Fix: contact the ifiavis team, then replace the page
   reader with a Sanity query.
 
-- [ ] **Opening hours: changed hours on a date.** The opening hours box
-  only knows the normal week and whole closed days (`LocationClosure`).
-  Shorter hours in the exam period or on a single day can't be entered.
-  Fix: a date-range override with its own time slots that replaces the
-  week. Where: `models/opening_hours.py`.
-- [ ] **Opening hours: live data for Escape.** Escape's hours are typed in
-  by hand and marked as not guaranteed. When Escape's planned API exists,
-  use it in `opening_hours_now()` in `models/opening_hours.py`.
-- [ ] **Ifi Instagram: filter by type.** The Instagram section on the
-  home page shows posts from unions, student democracy, the university,
-  media and humour accounts in one feed. Each post has a tag with its
-  type, but visitors can't choose to see only one type. Fix: type buttons
-  above the feed, using each account's type.
 - [ ] **Ifi Instagram: posts deleted on Instagram stay on our site.** The
   sync only reads each account's 12 newest posts, so a stored post that is
   deleted on Instagram stays in the feed until newer posts push it out,
