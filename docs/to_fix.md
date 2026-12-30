@@ -28,59 +28,72 @@ When you create an issue for one, delete it here. Paths are inside
   in `models/article/unions.py`.
 - [ ] **`--after` is read as midnight UTC**, not Oslo midnight. Where:
   `management/commands/sync_peoply_events.py`.
+- [ ] **Wagtail's publishing schedule never runs.** The page editor lets you
+  set when a page goes live and when it expires, but Wagtail only acts on
+  those dates when its `publish_scheduled` command runs, and nothing runs
+  it: there's no timer in `deploy/systemd/` and nothing in the Docker setup
+  (`compose.prod.yml`). So a scheduled page never goes live or expires by
+  itself. Fix: a timer that runs `manage.py publish_scheduled` every few
+  minutes, in both setups. Note that Wagtail's expiry unpublishes a page,
+  so its address stops working.
+- [ ] **Most Peoply events at Escape don't count as events at Escape.**
+  The opening hours box finds today's events at a place by comparing the
+  event's place with the place's "event location" ("Escape"). But the
+  Peoply sync stores the street address when Peoply has one
+  (`freeformAddress or locationName`), so the event's place becomes
+  "Gaustadalléen 23B, 0373 Oslo". In 2026, 26 of Cybernetisk Selskab's 38
+  events at Escape had an address, so the box didn't show them. Fix: also
+  keep Peoply's `locationName` and match on it. Where:
+  `management/commands/sync_peoply_events.py`, `location_status()` in
+  `models/opening_hours.py`.
 
 ## Features
 
 - [ ] **Redesign the page tree: one page type per job.** Today
   `ArticleIndexPage` is the site root ("hub"), the info index and the news
-  index, told apart by its `section` field, and student unions sit inside
-  the info articles although they have their own events, calendar, board
-  and Peoply link. The goal:
+  index, told apart by its `section` field, and student unions and tools
+  sit inside the info articles although they are lists of their own. The
+  goal (decided December 2026):
   ```
-  SiteRootPage           the site root; structural only, never shown
+  SiteRootPage           the site root; never shown
   ├── InfoIndexPage      once
-  │   └── CategoryPage → ArticlePage, ToolPage
-  ├── NewsIndexPage      once
-  │   └── CategoryPage → ArticlePage
+  │   ├── CategoryPage   folders, can nest
+  │   └── ArticlePage
+  ├── NewsIndexPage      once; news is one list of articles
   ├── EventIndexPage     once (as today)
-  │   └── EventPage
-  └── UnionIndexPage     once; replaces StudentUnionCategoryPage
-      └── UnionPage
+  ├── UnionIndexPage     once; replaces StudentUnionCategoryPage
+  ├── ToolIndexPage      once; replaces the "Verktøy" categories
+  └── LocationIndexPage  once; places, added later (see below)
   ```
   What it involves:
-  - **New page types**: `SiteRootPage` (only under Wagtail's root, once,
-    children only the four indexes) and `InfoIndexPage`,
-    `NewsIndexPage`, `UnionIndexPage` (only under `SiteRootPage`,
-    `max_count_per_parent = 1`). Each declares `translated_fields`; update
-    `translated_fields.json` with `update_translation_snapshot`.
   - **Wagtail can't change a page's type**, and recreating the index
     pages would give them new ids. Stored English (`SegmentTranslation`,
     keyed by content type + id), `EnglishSlug`, `Site.root_page`, menu
-    links and page choosers all point at those ids. Prefer a data
-    migration that swaps the type in place: add the new type's row with
-    the same `page_ptr_id`, drop the old type's row, update
-    `content_type` on the page and on its `SegmentTranslation` rows. Ids
-    and URLs then stay the same. Forward-only; rehearse on a copy of the
-    production database and take a backup first.
-  - **Unions move** under `SiteRootPage`, so every union URL changes.
-    Wagtail's redirects app creates redirects for the old URLs in both
-    languages; check Settings → Redirects (Peoply links to union pages).
-    Remove the union index from the `subpage_types` of `CategoryPage` and
-    the info index, and replace the purple union category card on
-    category pages with a link to the unions page.
-  - **Remove `section`** and everything that reads it:
-    `get_section_index()` (the home page finds the news index),
-    `category_section` (article cards), `ArticlePage.can_create_at()`
-    (blocks articles under the hub), and the breadcrumbs (skip the root by
-    type instead).
-  - Update `seed_dev_data`, the menus, the home templates (they crash if
-    an index is missing, see the project rules), the dashboard guide
+    links and page choosers all point at those ids. So the types are
+    swapped in place by forward-only data migrations, rehearsed on a copy
+    of the production database with a backup taken first.
+  - **Pages move** (unions, tools, the articles in "Siste nytt") with
+    one-off commands after the deploy, so Wagtail creates redirects in
+    both languages. Menu links are deleted together with the page they
+    point at, so the commands point them at the new index pages before
+    removing an emptied category.
+  - **Removed:** `section` and everything that reads it; the purple union
+    card on category pages; `CategoryPage.color` (pages use the site's
+    accent colour); `show_nested_tools`; the old home tables `NewsItem`,
+    `StudentUnion` and `IfiTool` with the dummy data the home page creates.
+  - **Two releases:** first the root, unions, tools and the colour; then
+    the info and news indexes, `section`, "Siste nytt" and the old home
+    tables.
+  - **After them, as issues:** news is current for 30 days (or until an
+    optional "Show until" date) and then moves to an "Earlier news" list;
+    an "Also show in" field so an article can show in more categories.
+  - **Location pages** (one page per place, with opening hours and
+    upcoming events) come after semester start, as their own piece of
+    work.
+  - Update `seed_dev_data`, the menus, the dashboard guide
     (`templates/wagtailadmin/home/guide.html` describes the tree), and
-    `overview.md`, `articles.md`, `unions_and_tools.md`, `menus.md`.
-  - Open question: should tools get their own `ToolIndexPage` too? Today
-    they sit under categories ("Verktøy").
-  - Do it in two steps (root + unions first, then info/news), each with
-    its own rehearsal on a copy of the production database.
+    `overview.md`, `articles.md`, `unions_and_tools.md`, `menus.md`,
+    `events.md`, `opening_hours.md`.
 
 - [ ] **Tidy the link fields in the menu group editor.** (The broken
   "Links" panel was fixed by renaming `prefix` to `label_prefix`.) Each
@@ -185,6 +198,12 @@ those features launch.
 
 ## Translations
 
+- [ ] **Every page says it's in English.**
+  `ifiplatform/templates/global_base.html` has `<html lang="en">` typed in,
+  so Norwegian pages tell screen readers and search engines they're English.
+  A screen reader then reads the Norwegian text with an English voice. Fix:
+  `{% get_current_language as LANGUAGE_CODE %}` and
+  `<html lang="{{ LANGUAGE_CODE }}">`.
 - [ ] **The Editor mode "On/Off" label is always English.**
   `static/js/article_editor_mode.js` replaces the translated text with
   hard-coded English.

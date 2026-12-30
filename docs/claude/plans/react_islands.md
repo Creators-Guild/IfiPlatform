@@ -71,8 +71,9 @@ stay as they are. React only takes over marked boxes on a page
   (ESLint/Prettier, like Black for Python), the build, and a test runner
   (Vitest + Testing Library) for the islands.
 - **Deploy** (`deploy/deploy.sh`): `npm ci && npm run build` before
-  `collectstatic`, or build in CI and ship the output.
-  **Decide:** build on the server (needs Node there) or in CI.
+  `collectstatic`. Decided (user, 2026-12-30): build on the current
+  server, with Node installed there, until production moves to Docker;
+  then the Docker image builds it.
 - **Docker dev setup:** a Node service running the Vite dev server next to
   Django.
 
@@ -103,6 +104,6 @@ they are: rebuilding them gains nothing.
 ## Open questions for the user
 
 - TypeScript or JavaScript?
-- Build on the server or in CI?
+- ~~Build on the server or in CI?~~ On the server until Docker (2026-12-30).
 - Translations through props or a catalogue?
 - Which island first: opening hours (recommended) or the Instagram viewer?

@@ -72,7 +72,7 @@ with `ifiplatform/` or `docs/`.
 - **Box:** Look Plain/Boxed; Border On/Off (the shadow follows the border,
   except on cards, which have their own Shadow On/Off); Corners
   Square/Small/Medium/Large (0/6/12/24px); Background White (`#ffffff`),
-  Light (`#fffff9`, swatch drawn creamier), Transparent (checkerboard; not for
+  Off-white (`#fffff9`, swatch drawn creamier), Transparent (checkerboard; not for
   Whole article), site colours, Custom; Border colour Auto (black on light,
   white on dark), colours, Custom, shown only when the border is on. Border
   thickness, padding and shadow are fixed by the site (home page box style).
@@ -120,7 +120,7 @@ image's own settings.
   Keys: block ids (nested blocks too), `"title"` (title area), `"page"` (whole
   article). Values hold only non-default choices, e.g.
   `{"align": "center", "look": "boxed", "bg": "custom", "bg_hex": "#ff8800",
-  "text": "turq", "contrast": 3, "text_hex": "#0b8f6c"}`.
+  "text": "turquoise", "contrast": 3, "text_hex": "#0b8f6c"}`.
 - Not in `translated_fields`, so Norwegian and English share it. Part of every
   revision, so draft and publish need no extra code. Copying a block in Wagtail
   doesn't copy its style (accepted).
@@ -131,9 +131,30 @@ image's own settings.
   setting would read from here.
 - Saving drops keys whose block id is no longer in the body.
 
+### Colour names (decided 2026-12-30)
+- **Saved by colour, not by role.** A name means that colour in every
+  theme. Themes change the site around the article (header, links,
+  buttons, page background), never what an editor picked, so what the
+  editor sees and checks for readability is what visitors get. Auto and
+  Transparent are the choices that adapt.
+- **The names:** English, lower case, full words, never shown to editors
+  (the panel shows translated labels): `turquoise` (Turkis), `pink` (Rosa),
+  `purple` (Lilla), `black` (Svart), `white` (Hvit), `offwhite` (`#fffff9`,
+  "Off-white", Kremhvit); plus `auto`, `transparent` (Gjennomsiktig) and
+  `custom` (Egendefinert, with the hex in the matching `*_hex` key).
+- The same names are the CSS class suffixes (`bg-turquoise`,
+  `text-offwhite`).
+- Adding a colour later: add it to `style_schema.py` and
+  `article_styles.css`. Renaming one means migrating `styles` on every page
+  and revision: avoid it.
+- If dark mode comes (a wish, `docs/wishlist.md`): black or white text with
+  no box would be shown as Auto. A display rule, no change to saved data.
+- The event calendar colours (`EventPage.calendar_color`) keep their own
+  names: a separate pastel set in its own field.
+
 ### Rendering
 - A template tag (e.g. `{% block_style block_id block_type %}`) outputs
-  classes (`align-center look-boxed corners-small bg-turq …`) plus CSS custom
+  classes (`align-center look-boxed corners-small bg-turquoise …`) plus CSS custom
   properties only for custom or contrast-shifted colours (`--bg`, `--text`,
   `--border`). No inline declarations: same pattern as `--content-bg` in
   `docs/claude/context/article_style_and_page_mixins.md`.
@@ -220,7 +241,7 @@ JSONField is stored inside `Revision.content` before writing `styles` there.
    | box enabled, border visible | Boxed, Border On/Off |
    | card box shadow enabled | card Shadow On/Off (other blocks: dropped) |
    | radius (rem) | nearest Square/Small/Medium/Large |
-   | box, background, border, text colour | same name (`bg-light` → Light); hex → Custom |
+   | box, background, border, text colour | `turq` → `turquoise`, `bg-light` → `offwhite`, the others the same; hex → Custom |
    | header box | title area box (title/byline/intro boxes dropped) |
    | hero position, width, box | the new top image's alignment, nearest width (16rem/24rem/Wide), box |
    | article card width, list style | nearest width, List row |
@@ -234,7 +255,16 @@ JSONField is stored inside `Revision.content` before writing `styles` there.
 
 ## Steps
 
-Each step is one pull request; most can be split into issues.
+**Timing (user, 2026-12-30): all steps before semester start (by Sunday 10
+January 2027), done by the project lead and Claude, right after the page
+tree releases.** Reasons: before many contributors arrive, and the user
+wants to write a lot of articles soon, on the new content model. The panel
+is no longer split into contributor issues. If the switch-over isn't
+safely rehearsed by 10 January, it moves into the first days of semester
+instead of being rushed; the clean-up (step 7) may slip too. The dates
+are in `architecture_roadmap.md`.
+
+Each step is one pull request.
 
 1. **Rendering tests first:** every body block type renders, the title area,
    table-of-contents entries (including column titles), the English overlay of
@@ -246,13 +276,15 @@ Each step is one pull request; most can be split into issues.
    the `styles` field, the template tag, `article_styles.css`, the save
    endpoint. Tests: permissions, validation, pruning, draft vs live, admin save
    keeps styles.
-4. **The panel** in React, behind a setting so it only runs where switched on.
-   Good issues: each control, the selection layer, the bottom sheet, Vitest
-   tests.
+4. **The panel** in React, behind a setting so it only runs where switched on:
+   each control, the selection layer, the bottom sheet, Vitest tests.
 5. **Report** on a production copy; set the thresholds.
 6. **Switch-over** (one release): content changes, content and style
    migrations, templates render from `styles`, new panel on, old panel off.
-   Dry-run on a prod copy first.
+   Dry-run on a prod copy first. It puts the first React code on the live
+   site before production moves to Docker. Decided (user, 2026-12-30):
+   Node on the current server, and `deploy/deploy.sh` builds the React code
+   before `collectstatic`; both go when production moves to Docker.
 7. **Clean-up of the article-only parts:** delete `article_block_style.js`
    and `article_quick_style.js`; the partials
    `article_block_style_mini_panel.html`, `article_quick_style_panel.html`,
@@ -283,10 +315,14 @@ Each step is one pull request; most can be split into issues.
 
 - `manage.py test ifi_home_app` after steps 3, 6 and 7 (article rendering,
   permissions, translation guards, golden segments, English crawl).
-- Migration dry-run on a production copy: every `ArticlePage` renders 200 in
-  Norwegian and English; before/after screenshots of a sample; the Wagtail
-  admin opens and saves converted articles without losing content (the bug
-  0090 fixed).
+- Migration dry-run on a production copy with `deploy/rehearse.sh`
+  (`safety_net.md`): `check_pages` finds no errors in Norwegian and
+  English, and its editor check finds no converted article whose editor
+  text differs from the live page (the bug 0090 fixed); before/after
+  screenshots of a sample (how, decided when this step starts); the
+  editor check's save test clean. Optional: with `--keep`, open a few
+  converted articles in the browser (the editor's JavaScript isn't
+  checked otherwise).
 - By hand in dev: style blocks, Save draft (a private window still shows the
   old look), Publish, Undo, unsaved-changes warning, keyboard (Tab to the name
   tags, Esc), phone width, readability tag.
