@@ -7,7 +7,7 @@ set of named choices saved as a Wagtail draft, a React panel, and the article
 content changes that go with it (grid, Custom text, hero image as a normal
 block). Decided with the project lead on 2026-12-29/30 in an interactive
 prototype (https://claude.ai/artifact/BnyVBCyrWpQ7ghvk443PYi, private).
-Banners on index/category pages are parked (see the end). Delete this file
+Banners on index/category pages come after semester start (see the end). Delete this file
 when the last step is deployed.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
@@ -23,9 +23,9 @@ with `ifiplatform/` or `docs/`.
   publish), and free sliders let editors make unreadable or inconsistent pages.
 - Fixes these `docs/to_fix.md` entries: two reset buttons disagree; Editor
   mode defaults hard-coded in two places; some style save endpoints accept any
-  number; style rows never cleaned up; outdated `ArticleStyle` help texts;
-  the On/Off label is always English (fixed on articles; banner pages wait
-  for the banner redo).
+  number; style rows never cleaned up; outdated `ArticleStyle` help texts.
+  (The always-English On/Off label is fixed earlier, by the React setup's
+  first island.)
 
 ## Decisions (approved by the user)
 
@@ -116,20 +116,26 @@ image's own settings.
 ## Design
 
 ### Where styles live
-- `ArticlePage.styles = JSONField(default=dict, blank=True)`, no FieldPanel.
-  Keys: block ids (nested blocks too), `"title"` (title area), `"page"` (whole
-  article). Values hold only non-default choices, e.g.
+- `styles = JSONField(default=dict, blank=True)`, no FieldPanel, from a
+  `StylesMixin` (abstract model in `models/page_mixins.py`). Built for any
+  page (decided 2026-12-30): `ArticlePage` uses it now, the index and
+  category pages get it for their banners later (`architecture_roadmap.md`,
+  Banners). Keys on articles: block ids (nested blocks too), `"title"`
+  (title area), `"page"` (whole article); on banner pages: `"banner"`.
+  Values hold only non-default choices, e.g.
   `{"align": "center", "look": "boxed", "bg": "custom", "bg_hex": "#ff8800",
   "text": "turquoise", "contrast": 3, "text_hex": "#0b8f6c"}`.
 - Not in `translated_fields`, so Norwegian and English share it. Part of every
   revision, so draft and publish need no extra code. Copying a block in Wagtail
   doesn't copy its style (accepted).
 - One schema, `models/article/style_schema.py` (new): per block type the
-  allowed keys, choices and defaults. Used to validate saves, to render, and
+  allowed keys, choices and defaults (the banner becomes one more type),
+  and per page type which keys it has. Used to validate saves, to render, and
   sent to the panel as JSON (`json_script`) so the panel builds its controls
   from it. It's the single source of defaults; a later admin-editable defaults
   setting would read from here.
-- Saving drops keys whose block id is no longer in the body.
+- Saving drops keys whose block id is no longer in the body. Fixed keys
+  (`title`, `page`, `banner`) stay.
 
 ### Colour names (decided 2026-12-30)
 - **Saved by colour, not by role.** A name means that colour in every
@@ -170,7 +176,8 @@ image's own settings.
   `static/css/06_components/article/article_image.css` go.
 
 ### Saving and publishing
-- One endpoint, `POST api/articles/<id>/styles/`, replaces `save_quick_style`,
+- One endpoint, `POST api/pages/<id>/styles/` (any page with `StylesMixin`;
+  banners use it later), replaces `save_quick_style`,
   `save_block_style`, `save_header_style`, `save_hero_image_style` and
   `save_toc_icon_style` (`views/article_views.py`). Body: the whole styles
   object. Permission: `can_edit_in_editor_mode`. Anything not in the schema →
@@ -178,11 +185,12 @@ image's own settings.
   `save_revision(user=request.user)`.
 - Keep `publish_page` and `unpublish_page`. Publish publishes the latest
   revision, so it also publishes unpublished Wagtail edits (as today).
-- Editor mode stays a switch in the browser. On articles it moves into the
-  React top bar and reads and writes the same `localStorage` key
-  (`ifiEditorMode`) as today's `article_editor_mode.js`, which banner pages
-  keep using, so the switch is the same across pages; its label becomes
-  translatable. The page always renders the live styles; for
+- Editor mode stays a switch in the browser: the React island the React
+  setup builds first (decided 2026-12-30), on every page that has the
+  switch. It keeps the `localStorage` key `ifiEditorMode` and the
+  `editor-mode-on` class on `<body>`, which the banner editing CSS reads.
+  On articles the panel's top bar uses the same switch component. The page
+  always renders the live styles; for
   editors the template also includes the latest revision's styles as JSON.
   With Editor mode on, the panel applies the draft styles; off restores the
   live look. Blocks that exist only in an unpublished draft aren't on the
@@ -269,9 +277,9 @@ Each step is one pull request.
 1. **Rendering tests first:** every body block type renders, the title area,
    table-of-contents entries (including column titles), the English overlay of
    the body, editor-only context for editors vs visitors.
-2. **React setup** (`react_islands.md`). Decide first: TypeScript or
-   JavaScript, build on the server or in CI, translations through props or a
-   catalogue. Tooling only.
+2. **React setup** (`react_islands.md`), all decided 2026-12-30:
+   TypeScript, translations through props, built on the current server
+   until Docker. Tooling, plus the Editor mode switch as the first island.
 3. **Style foundations** (nothing visible): `style_schema.py`, `colors.py`,
    the `styles` field, the template tag, `article_styles.css`, the save
    endpoint. Tests: permissions, validation, pruning, draft vs live, admin save
@@ -302,8 +310,7 @@ Each step is one pull request.
    **Kept until banners are redone,** because the category, index and
    union-category pages use them for banner editing: `banner_style.js`,
    `title_banner.js`, `article_unsaved_changes.js` (`banner_style.js` calls
-   `window.ifiUnsavedChanges`), `article_editor_mode.js`,
-   `article_editor_mode_toggle.html`, `article_unsaved_changes_modal.html`,
+   `window.ifiUnsavedChanges`), `article_unsaved_changes_modal.html`,
    `banner_style_panel.html`, `save_banner_style`, `PageBannerStyle`, and the
    CSS the banner panel reuses (`article_quick_style.css`,
    `article_block_panel.css`, `article_color_picker.css`,
@@ -327,10 +334,11 @@ Each step is one pull request.
   old look), Publish, Undo, unsaved-changes warning, keyboard (Tab to the name
   tags, Esc), phone width, readability tag.
 
-## Parked: banners
+## Banners
 
-`PageBannerStyle` and `banner_style.js` on category, index and union-category
-pages stay as they are. Decided: title size Small/Normal/Large (Normal =
-today's 2.75rem). Open: default colour (category colour or Transparent) and
-the dots (same pattern every visit or new each load; automatic colour or a
-choice). The prototype has a sample category page for this.
+Decided 2026-12-30, built after semester start: see
+`architecture_roadmap.md` (Banners). What it needs from this plan, built
+now: the `styles` field from `StylesMixin`, the `api/pages/<id>/styles/`
+endpoint, and a schema that knows page types. Until then
+`PageBannerStyle` and `banner_style.js` on category, index and
+union-category pages stay as they are.

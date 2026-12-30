@@ -33,10 +33,10 @@ issues.
 | --- | --- | --- |
 | 1. Safety net | `check_pages`: opens every page in Norwegian and English, compares before and after, and checks that the Wagtail editor loads the same text visitors see. `deploy/rehearse.sh`: a rehearsal on a copy of production, on the server. Tests for what the page tree changes. Releases deployed by hand. Every deploy ends with `check_pages`. | `safety_net.md` |
 | 2. Page tree | One page type per job: `SiteRootPage`, `InfoIndexPage`, `NewsIndexPage`, `UnionIndexPage`, `ToolIndexPage`; `section` and the category colour removed; news one list; old home tables deleted. Two releases. | `page_tree_redesign.md` |
-| 3. React setup | Vite + django-vite, Node in CI, the dev container and (until Docker) the current server, one small example island to copy. | `react_islands.md` |
+| 3. React setup | Vite + django-vite, Node in CI, the dev container and (until Docker) the current server, one small example island to copy (the Editor mode switch). | `react_islands.md` |
 | 4. Editor mode | Named choices in one `styles` field, React panel, grid, hero image as a block. Replaces about 7,400 lines. All of it before semester start (user, 2026-12-30). | `editor_mode_redesign.md` |
 | 5. Production on Docker | The real site moves to the Docker setup the Halloween site used. React gets built inside the image, and Node leaves the server. | `docker_servers.md` (phase 2) |
-| 6. Banners | Banner styling for the new index pages, on the new panel. The last old editor code goes. | not written (parked) |
+| 6. Banners | Every index and category page can have a banner: simple pictures for the three main categories, abstract shapes for the rest, or an uploaded image. Styled on the new panel and saved in `styles`. The last old editor code goes. | decided 2026-12-30 (see Decisions); a plan when it starts |
 | 7. Folders | Files sorted by feature (articles, unions, tools, events, home) inside `ifi_home_app`. | not written |
 | 8. Home page menus | The menus on the home page repeat each other and follow no system. Give them one. | not written (later) |
 | 9. Union pages | A redesign of the union pages. | not written (later) |
@@ -55,7 +55,7 @@ issues.
 | Editor mode storage | Safety net | Adds the `styles` field and the save endpoint. |
 | Editor mode panel | React setup, Editor mode storage | The panel is an island that saves through the new endpoint. |
 | Editor mode switch-over | Page tree, the panel, a React build on the server | Page tree and Editor mode both change `models/article/pages.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The panel is the first React code on the live site; until production moves to Docker, the current server gets Node and `deploy/deploy.sh` builds it (user, 2026-12-30). |
-| Banners | Page tree, Editor mode switch-over | Banners sit on the index pages the page tree replaces, and reuse the new panel. Until then banner editing keeps `article_unsaved_changes.js`, `article_editor_mode.js`, the switch and four editor CSS files. |
+| Banners | Page tree, Editor mode switch-over | Banners sit on the index pages the page tree replaces, and reuse the new panel, its `styles` field and save address (built for any page, decided 2026-12-30). Until then banner editing keeps `article_unsaved_changes.js` and four editor CSS files. |
 | Folders | Page tree; best after the Editor mode clean-up | Folders follow the new tree, and deleted files don't need moving. |
 | Home page menus | Page tree | Menus link to the index pages that the page tree changes. |
 | Union pages | Page tree | The union pages move and their index is rebuilt in page tree release 1; redesign them after that, not twice. |
@@ -93,9 +93,11 @@ articles soon, on the new content model. Target dates:
    Rehearse, deploy, run `flatten_news`, check the redirects and menus.
 4. **React setup** (by 6 January): Vite, CI, the dev container, Node and a
    build step on the current server (`deploy/deploy.sh`,
-   `docs/operations/server_setup.md`), the example island.
+   `docs/operations/server_setup.md`), the example island (the Editor
+   mode switch).
 5. **Editor mode storage** (by 6 January): step 3 of its plan. The colour
-   names it saves were decided on 2026-12-30.
+   names it saves were decided on 2026-12-30. Built for any page
+   (`StylesMixin`, `api/pages/<id>/styles/`), so banners plug in later.
 6. **Editor mode report** on a production copy (6 January); the user sets
    the "nearest choice" thresholds.
 7. **Editor mode content changes and migrations** (by 8 January): grid,
@@ -124,10 +126,12 @@ slip: union, category and index pages are where many issues land.
 
 ### After that
 
-- **Banners:** decide the open banner choices first (the prototype has a
-  sample category page), then build them on the new panel and delete the last
-  old editor code. With Editor mode done before semester, this can start any
-  time after semester start; when is open.
+- **Banners** (decided 2026-12-30, after semester start):
+  - Issues: the banner in `style_schema.py`, its template and the shapes;
+    the banner's section in the panel; drawing the three pictures as SVG.
+  - The project lead and Claude: the banner image field, moving today's
+    banners (a report on the production copy first, then rehearsed), and
+    deleting the last old editor code.
 - **Folders:** in a quiet week, announced in advance, with no big pull
   requests open, since moving files breaks open pull requests.
 - **Home page menus, Union pages, Cards, Tool pages** and **Colours:** not
@@ -158,7 +162,7 @@ Wait with these; a part fixes them or rewrites the code they're in:
 | Two reset buttons disagree; endpoints accept any number; article style rows never cleaned up; `ArticleStyle` help texts | Editor mode (code deleted) |
 | Headings with the same text get the same id | Editor mode (`_iter_toc_entries` is rewritten for the grid; fix it there) |
 | Images with text can't get an English version | Editor mode (the image block changes) |
-| Editor mode On/Off label always English | Editor mode on articles, Banners on index pages |
+| Editor mode On/Off label always English | React setup (the first island is the switch) |
 | `save_banner_style` says "auto"; banner style rows never cleaned up | Banners |
 | The page tree entry; `section` help text; union groups show retired unions; two union headings in Norwegian; template comments about union and tool cards | Page tree |
 | Tool card markup is copied | Page tree release 1 (the tool cards leave category pages) |
@@ -186,19 +190,11 @@ Asked when the part starts. My recommendation first.
   deployed by hand, text only, the editor check with a save test,
   `check_pages` after every deploy), see `safety_net.md`.
 - **Page tree:** all decided 2026-12-30, see `page_tree_redesign.md`.
-- **React setup:**
-  - TypeScript or JavaScript? TypeScript: the panel passes a lot of
-    structured data (schema, styles), and types show contributors what each
-    value holds.
-  - Translations through props or a catalogue? Props: each island gets its
-    strings from the template's `{% trans %}`, with no extra view.
-  - Build where? Decided 2026-12-30: in CI and the dev container; on the
-    current server with Node until production moves to Docker, then inside
-    the Docker image.
-  - The example island? The Editor mode On/Off switch: tiny, fixes the
-    "always English" label on every page, and the panel builds on it.
-    (`react_islands.md` suggests opening hours, which is bigger and changes
-    how the box behaves.)
+- **React setup:** all decided 2026-12-30, see `react_islands.md`:
+  TypeScript; translations through props; built in CI and the dev
+  container, on the current server with Node until production moves to
+  Docker, then inside the Docker image; the first island is the Editor
+  mode On/Off switch.
 - **Editor mode:** the "nearest choice" thresholds, after the report (6 January).
 - **Colours:** visual: https://claude.ai/artifact/BxV2aR4QjR69XypnoRvQnt
   - Decided 2026-12-30: the names Editor mode saves. Saved by colour, not by
@@ -233,7 +229,35 @@ Asked when the part starts. My recommendation first.
       `on-button`, `highlight`
     - messages: `error`, `warning`, `success`
 - **Production on Docker:** when, after semester start.
-- **Banners:** default colour, dots, and which choices.
+- **Banners:** all decided 2026-12-30. Visual:
+  https://claude.ai/artifact/WzaaZxJRLSEU6KbPpGnPPc
+  - **Saved like article styles:** in the page's `styles` field (key
+    `"banner"`), a draft until Publish, the same panel. Editor mode's
+    storage is built for any page now (`StylesMixin`,
+    `api/pages/<id>/styles/`, a schema that knows page types), so banners
+    plug in without renaming. `PageBannerStyle` goes, and with it both
+    banner `to_fix.md` entries.
+  - **Figures:** a choice: Shapes (default), Social, Practical, Academic,
+    None. Sosialt, Praktisk and Akademisk are set to their picture once.
+    Adding a picture later is one SVG in `static/images/banners/` and one
+    line in the list of pictures. Claude's drafts are placeholders; drawing
+    them is an issue.
+  - **Shapes:** worked out on the server from the page's id: each page its
+    own mix, the same every visit, no script (`title_banner.js` and the
+    dots go). Shapes never use the banner's own colour.
+  - **Uploaded image:** a banner image field in Wagtail's page editor (it's
+    content), for every page with a banner, the main categories too. It
+    replaces the colour and the figures; the title sits over it with a dark
+    shade.
+  - **The other choices:** Banner On/Off (off by default), Colour (Site
+    colour by default, so themes change it; the palette; Custom), Height
+    Short/Medium/Tall, Title size Small/Normal/Large, Title colour Auto or
+    a colour. Width and free numbers go.
+  - **Which pages:** every index and category page (Info, News, Unions,
+    Tools, Categories, later Places), through one shared mixin.
+  - **Moving today's banners:** colour codes that match a palette colour
+    get its name, others become Custom; height and title size to the
+    nearest step; width dropped; figures start as Shapes.
 - **Folders:** folders inside `ifi_home_app` or separate Django apps? Folders
   inside the app. Moving models to another app changes their content types
   and table names, which stored English, revisions and log entries point at:

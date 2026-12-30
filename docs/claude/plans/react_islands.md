@@ -1,12 +1,31 @@
-# React islands (Claude plan, draft)
+# React islands (Claude plan)
 
 Last updated: 2026-12-30
 
-**Status: draft, needed before semester start** for the Editor mode panel
-(see `architecture_roadmap.md`, 2026-12-30). The user wants to add React and
-rebuild some parts with it (2026-11-17). Nothing here is decided. Ask the user
-before each decision marked **Decide**. Delete this file when it's built
-or dropped.
+**Status: decided, built before semester start** for the Editor mode
+panel (see `architecture_roadmap.md`). The user wants to add React and
+rebuild some parts with it (2026-11-17). The main choices were made on
+2026-12-30 (see "Decisions"). Delete this file when the setup and the
+first island are merged.
+
+## Decisions (user, 2026-12-30)
+
+- **TypeScript.** Types catch mistakes in VS Code before the page loads,
+  show contributors what each island receives, and help most in the
+  Editor mode panel (schema, styles). Switching later would mean
+  rewriting every file.
+- **Translations through props.** The template translates with
+  `{% trans %}` and passes the strings in the island's props, so
+  translators keep the same `.po` files and `makemessages`. Django's
+  string collector can't read TypeScript (gettext 0.23 here), which rules
+  out a catalogue without extra tools. The panel's choice labels come
+  from `style_schema.py`.
+- **Build:** in CI and the dev container; on the current server with Node
+  until production moves to Docker, then inside the Docker image.
+- **First island: the Editor mode On/Off switch.** Small, only editors see
+  it, fixes the always-English label (`docs/to_fix.md`), and the panel's
+  top bar reuses it. Opening hours waits: the location pages move it in
+  January.
 
 ---
 
@@ -36,7 +55,6 @@ stay as they are. React only takes over marked boxes on a page
    templates (`{% vite_asset 'islands/main.tsx' %}`). In development, the
    Vite dev server hot-reloads; in production, the build writes hashed
    files and a manifest that `collectstatic` picks up.
-   **Decide:** TypeScript or plain JavaScript.
 2. **Where the code lives:** one `frontend/` folder at the repo root
    (`package.json`, `vite.config`, `src/islands/<name>/`), building into
    a static folder Django already collects.
@@ -57,10 +75,8 @@ stay as they are. React only takes over marked boxes on a page
    (`api/...` in `ifi_home_app/urls.py`), like `api/instagram/posts/`, but
    returning JSON. Islands fetch them on load or poll them when live data
    matters.
-5. **Translations:** keep Django as the source. Either pass each island's
-   strings in its props, or expose a JSON catalogue with Django's
-   `JavaScriptCatalog` view and a tiny `t()` helper.
-   **Decide:** props or catalogue.
+5. **Translations:** keep Django as the source. Each island gets its
+   strings in its props, translated by the template.
 6. **Styles:** keep the existing CSS files and class names, so islands
    look like the rest of the site and the CSS rules in `CLAUDE.md` still
    apply. No CSS-in-JS.
@@ -75,21 +91,31 @@ stay as they are. React only takes over marked boxes on a page
   server, with Node installed there, until production moves to Docker;
   then the Docker image builds it.
 - **Docker dev setup:** a Node service running the Vite dev server next to
-  Django.
+  Django, started with the rest.
+- **Setup without Docker:** needs Node installed and `npm run dev` in a
+  second terminal. Say so in the root `README.md` and the setup docs.
 
 ## What to convert, in order
 
-1. **Opening hours** (first, small): badges that update by the minute
-   ("Open" → "Card needed" → "Closed") without a reload, which the box
-   can't do today. Good test of the whole setup: props from the server,
-   translations, no-JS fallback.
-2. **The Instagram viewer**: the most state (seen posts, layouts, video
-   controls, the sheet, lazy loading). Rebuild behind the same markup and
-   endpoints; keep every behaviour the user chose (see
-   `docs/claude/context/home_instagram.md`).
-3. **Later, if they get more interactive:** the message board slideshow,
-   the event and union calendars (`event_calendar.js`,
-   `union_calendar.js`), the article editor tools.
+1. **The Editor mode switch** (with the setup): replaces
+   `article_editor_mode.js` and `article_editor_mode_toggle.html` on every
+   page that has the switch. Keeps the `localStorage` key `ifiEditorMode`,
+   the `editor-mode-on` class on `<body>` (the editor CSS reads it) and
+   the existing CSS classes. Its "On"/"Off" come through props, which
+   fixes the always-English label: tick that `to_fix.md` entry and update
+   the context notes that mention the old script.
+2. **The Editor mode panel** (`editor_mode_redesign.md`): its top bar
+   reuses the switch.
+3. **Later:**
+   - Opening hours, after the location pages (January) have moved it:
+     badges that update by the minute ("Open" → "Card needed" →
+     "Closed") without a reload.
+   - The Instagram viewer: the most state (seen posts, layouts, video
+     controls, the sheet, lazy loading). Rebuild behind the same markup
+     and endpoints; keep every behaviour the user chose (see
+     `docs/claude/context/home_instagram.md`).
+   - If they get more interactive: the message board slideshow, the event
+     and union calendars (`event_calendar.js`, `union_calendar.js`).
 
 Plain scripts that just toggle something (menus, the beta notice) stay as
 they are: rebuilding them gains nothing.
@@ -101,9 +127,7 @@ they are: rebuilding them gains nothing.
 - Bigger first download for pages with islands, unless code-splitting is
   kept tight.
 
-## Open questions for the user
+## Details for when the part starts
 
-- TypeScript or JavaScript?
-- ~~Build on the server or in CI?~~ On the server until Docker (2026-12-30).
-- Translations through props or a catalogue?
-- Which island first: opening hours (recommended) or the Instagram viewer?
+The folder (`frontend/` at the repo root, or inside `ifiplatform/`), the
+lint setup, and how strict TypeScript is.
