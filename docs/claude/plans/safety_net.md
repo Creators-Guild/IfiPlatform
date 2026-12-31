@@ -1,12 +1,16 @@
 # Safety net (Claude plan)
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 Part 1 of `architecture_roadmap.md`: the checks and the release routine
 that every risky change before semester start relies on (page tree
 releases 1 and 2, the Editor mode switch-over). Decided with the project
 lead on 2026-12-30. Delete this file when the pieces below are merged and
 the release how-to is in `docs/operations/`.
+
+Status (2026-12-31): pieces 1–3 are written on the branch
+`task/safetynet-before-big-changes` (pull request 1), not merged yet. The
+code is in `management/check_pages/`.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `ifiplatform/`, `deploy/` or `docs/`.
@@ -72,19 +76,22 @@ earlier run.
 - **Menus, saved once per language** (decided 2026-12-30): the sidemenu,
   the home dropmenus and the homepage shortcuts (the `Menu` keys in
   `models/menus.py`), as visitors see them: each group's title and
-  address, and each link's label and address, in order. Read from the
-  rendered HTML (the menu templates get a `data-pagecheck-menu="<key>"`
-  attribute), so the English labels come through the overlay as on the
-  site. A menu is the same on every page, so it's taken from the first
-  page that shows it: the home page for the dropmenus and shortcuts, a
-  content page for the sidemenu. Why: deleting a page deletes the menu
-  links to it (`MenuGroupLink.page` is `on_delete=CASCADE`), and moving or
+  address, and each link's label and address, in order. Read with
+  `get_menu()`, the function the menu templates call, under the language
+  and, for English, `english()`, so no template markers are needed. The
+  home page's menus are left out of its text (`data-pagecheck-skip`), so
+  a menu change shows once. Why: deleting a page deletes the menu links
+  to it (`MenuGroupLink.page` is `on_delete=CASCADE`), and moving or
   renaming a page changes a link's address or label.
 - **Pages are matched by page id and language, not by address,** because
   the page tree keeps page ids while addresses change.
 - **Errors:** status 500, exceptions (with the traceback, no local
-  variables), 404 for a live page. Listed at the end; the command exits
-  non-zero if there are any.
+  variables), 404 or 400 for a live page or a listed address. Listed at
+  the end; the command exits non-zero if there are any. Broken internal
+  links are listed too, but only count as errors in `--compare` when
+  they're new.
+- **Internal links** are those inside `<main>`, plus the menus. Links to
+  `/static/`, `/media/` and `/documents/` are files and aren't opened.
 - **`--compare BEFORE.json`** lists, most serious first:
   1. new errors
   2. pages that are gone, and whether their old address now redirects
@@ -102,6 +109,7 @@ earlier run.
      in the page tree releases don't hide real text changes
   10. new pages
 - **Time:** a few hundred pages in two languages; expect a minute or two.
+  The dev database (172 pages, 366 requests) took 27 seconds.
 
 ### 2. The editor check (`check_pages --editor-check`)
 
@@ -112,16 +120,19 @@ ends in `_rehearsal` or it runs inside the tests.
   editor terms gate lets superusers through).
 - For every page: open its Wagtail edit view (`wagtailadmin_pages:edit`).
   It must answer 200 with no exception.
-- Load `page.get_latest_revision_as_object()` and compare its text with the
-  live page: title, plain-text fields, and StreamField and rich text as
-  plain text (Wagtail's `get_searchable_content()` gives that). Any
-  difference is listed.
+- Compare the latest revision (`get_latest_revision().as_object()`)
+  with the live page: everything the page's edit form shows (its fields
+  and inline child objects), with StreamField and rich text as plain text
+  (Wagtail's `get_searchable_content()`). Any difference is listed.
+  Wagtail's editor itself loads the live page when there are no
+  unpublished changes, but drafts, "Revert" and history build on the
+  revisions.
 - Pages with unpublished changes (`has_unpublished_changes`) are listed
   separately: a difference there is expected, but read the list anyway.
 - This is the 0089 case: the live page right, the revision wrong.
 - **Save test, without a browser** (decided 2026-12-30). Most of what
   happens when an editor clicks Save runs in Python on the server, so the
-  check runs it on every page's latest revision:
+  check runs it on what the editor loads for every page:
   - the blocks' own validation (`stream_block.clean()` for each
     StreamField) and the page's `full_clean()`: finds required fields left
     empty and choices that no longer exist, which would make Save fail
@@ -131,7 +142,10 @@ ends in `_rehearsal` or it runs inside the tests.
     runs when the editor opens and saves a page. The text, links and
     formatting (counted per kind, so harmless differences in how the HTML
     is written don't count) must be the same afterwards. This is where
-    formatting the editor doesn't support gets dropped.
+    formatting the editor doesn't support gets dropped. Rich text the
+    converter can't read at all crashes the edit view: listed as "Save
+    would fail". (It found `<br>` without a slash in the seeded company
+    presentations; fixed in `seed_dev_data/events.py`.)
 
   Pages that would fail to save, or change when saved, are listed.
 - Not covered: the editor's JavaScript. The edit view sends each
@@ -149,11 +163,11 @@ ends in `_rehearsal` or it runs inside the tests.
   editor check finds no errors; two runs on the same data compare as
   "no changes". The second test catches things that change on every
   run and need the skip marker.
-- **Page-type tests** for what the page tree changes, written against
-  meaning rather than exact HTML: breadcrumbs, child lists and cards on
-  index, category and union pages, menu links pointing at the right page,
-  the news on the home page. First list what the 266 existing
-  `ifi_home_app` tests already cover, and add only what's missing.
+- **Page-type tests** (`test_page_types.py`, slow) for what the page tree
+  changes, written against meaning rather than exact HTML: breadcrumbs,
+  child lists on index, category and union index pages, the news on the
+  home page. Menu links pointing at the right page were already covered
+  (`test_menus.py`, 14 tests); nothing else covered the rest.
 - **Block tests** (every body block type, the title area, the table of
   contents, the English overlay of the body) are not part of this plan.
   They are step 1 of `editor_mode_redesign.md` (about 6 January).
@@ -177,7 +191,8 @@ changes the live folder, database, media or cache:
    `docs/operations/backups_and_recovery.md`). Unpack the media archive
    into a scratch folder.
 5. Its own checkout and virtualenv under `/home/ubuntu/rehearsal/`, first
-   at the deployed commit (the live folder's `HEAD`).
+   at the deployed commit (the live folder's `HEAD`), with `collectstatic`
+   into the checkout's own `staticfiles/`.
 6. Its own environment, which wins over `.env` (`load_dotenv()` doesn't
    override variables that are already set): `DB_NAME` and `MEDIA_ROOT`
    point at the copies; `DEEPL_API_KEY`, `INSTAGRAM_ACCESS_TOKEN` and
@@ -185,8 +200,8 @@ changes the live folder, database, media or cache:
    other timers only run against the live database.
 7. `check_pages --save before.json` on the deployed commit.
 8. Check out the branch, `pip install -r requirements.txt` (the npm build
-   too, once React is set up), `migrate`, then the one-off command if one
-   was given.
+   too, once React is set up), `collectstatic`, `migrate`, then the one-off
+   command if one was given.
 9. `check_pages --compare before.json --editor-check`.
 10. Save the reports and the command's output under
     `/home/ubuntu/rehearsals/<date>_<branch>/`. The reports hold page text,

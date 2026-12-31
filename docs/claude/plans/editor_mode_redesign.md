@@ -7,8 +7,8 @@ set of named choices saved as a Wagtail draft, a React panel, and the article
 content changes that go with it (grid, Custom text, hero image as a normal
 block). Decided with the project lead on 2026-12-29/30 in an interactive
 prototype (https://claude.ai/artifact/BnyVBCyrWpQ7ghvk443PYi, private).
-Banners on index/category pages come after semester start (see the end). Delete this file
-when the last step is deployed.
+Banners on index/category pages come after semester start (see the end).
+Delete this file when the last step is deployed.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `ifiplatform/` or `docs/`.
@@ -142,7 +142,7 @@ image's own settings.
   theme. Themes change the site around the article (header, links,
   buttons, page background), never what an editor picked, so what the
   editor sees and checks for readability is what visitors get. Auto and
-  Transparent are the choices that adapt.
+  Transparent are the choices that adapt (banners add Site colour later).
 - **The names:** English, lower case, full words, never shown to editors
   (the panel shows translated labels): `turquoise` (Turkis), `pink` (Rosa),
   `purple` (Lilla), `black` (Svart), `white` (Hvit), `offwhite` (`#fffff9`,
@@ -197,6 +197,25 @@ image's own settings.
   page, so they can be styled once published.
 - Wagtail's edit view loads the latest revision on every request, so an
   admin save keeps styles saved on the page in between. Pin this with a test.
+- **Style-only saves and publishes are marked** (decided 2026-12-30), so
+  the research totals can tell them apart. Both Wagtail calls take a log
+  action name:
+  - Saving: `save_revision(user=..., log_action="ifi.styles_save")`, a log
+    entry linked to the new revision.
+  - Publishing: if every revision since the live one was a style save,
+    `revision.publish(user=..., log_action="ifi.styles_publish")`;
+    otherwise the normal `wagtail.publish`.
+  - Register both with the `register_log_actions` hook, with translated
+    labels ("Styles saved", "Styles published"), so the page history shows
+    them.
+  - `research_app/totals.py`, in the same pull request: leave revisions
+    with an `ifi.styles_save` entry out of `people_saved_draft`.
+    `people_published` already counts only `wagtail.publish`. So the
+    numbers keep meaning what they meant before, when styling wasn't
+    recorded. Counting styling as its own kind would be new data: check
+    the Sikt notice first.
+  - Side effect: Wagtail's "Aging pages" report takes the last publisher
+    from `wagtail.publish`, so it ignores style-only publishes.
 
 ### The panel (React island)
 - One island, `editor-panel`, set up as in `docs/claude/plans/react_islands.md`
@@ -269,7 +288,7 @@ tree releases.** Reasons: before many contributors arrive, and the user
 wants to write a lot of articles soon, on the new content model. The panel
 is no longer split into contributor issues. If the switch-over isn't
 safely rehearsed by 10 January, it moves into the first days of semester
-instead of being rushed; the clean-up (step 7) may slip too. The dates
+instead of being rushed; the clean-up (step 8) may slip too. The dates
 are in `architecture_roadmap.md`.
 
 Each step is one pull request.
@@ -278,22 +297,26 @@ Each step is one pull request.
    table-of-contents entries (including column titles), the English overlay of
    the body, editor-only context for editors vs visitors.
 2. **React setup** (`react_islands.md`), all decided 2026-12-30:
-   TypeScript, translations through props, built on the current server
-   until Docker. Tooling, plus the Editor mode switch as the first island.
+   TypeScript, translations through props. Tooling, plus the Editor mode
+   switch as the first island, which goes live with it: Node on the current
+   server, and `deploy/deploy.sh` builds the React code before the backup
+   and `migrate`, so a failed build stops the deploy before anything
+   changes. Both go when production moves to Docker.
 3. **Style foundations** (nothing visible): `style_schema.py`, `colors.py`,
    the `styles` field, the template tag, `article_styles.css`, the save
-   endpoint. Tests: permissions, validation, pruning, draft vs live, admin save
-   keeps styles.
-4. **The panel** in React, behind a setting so it only runs where switched on:
+   endpoint, the style-only marks and the research totals change (see
+   "Saving and publishing"). Tests: permissions, validation, pruning, draft
+   vs live, admin save keeps styles, the marks, the totals leaving
+   style-only saves out.
+4. **Report** on a production copy; set the thresholds.
+5. **Content changes and migrations:** grid, Custom text, the hero image as
+   a block, the card image; the content and style migrations; templates
+   render from `styles`. Built and rehearsed here, released with step 7.
+6. **The panel** in React, behind a setting so it only runs where switched on:
    each control, the selection layer, the bottom sheet, Vitest tests.
-5. **Report** on a production copy; set the thresholds.
-6. **Switch-over** (one release): content changes, content and style
-   migrations, templates render from `styles`, new panel on, old panel off.
-   Dry-run on a prod copy first. It puts the first React code on the live
-   site before production moves to Docker. Decided (user, 2026-12-30):
-   Node on the current server, and `deploy/deploy.sh` builds the React code
-   before `collectstatic`; both go when production moves to Docker.
-7. **Clean-up of the article-only parts:** delete `article_block_style.js`
+7. **Switch-over** (one release): steps 5 and 6 together, new panel on, old
+   panel off. Dry-run on a prod copy first.
+8. **Clean-up of the article-only parts:** delete `article_block_style.js`
    and `article_quick_style.js`; the partials
    `article_block_style_mini_panel.html`, `article_quick_style_panel.html`,
    `article_save_bar.html`, `_block_box_style.html`,
@@ -316,11 +339,13 @@ Each step is one pull request.
    `article_block_panel.css`, `article_color_picker.css`,
    `article_unsaved_changes.css`, all in
    `static/css/06_components/article_editor/`). The banner redo removes them
-   or moves banners onto the new panel.
+   or moves banners onto the new panel. The switch's own CSS
+   (`.editor-mode-toggle`) moves out of `article_quick_style.css` into the
+   switch island's CSS at the React setup, so that file can go.
 
 ## Verification
 
-- `manage.py test ifi_home_app` after steps 3, 6 and 7 (article rendering,
+- `manage.py test ifi_home_app` after steps 3, 7 and 8 (article rendering,
   permissions, translation guards, golden segments, English crawl).
 - Migration dry-run on a production copy with `deploy/rehearse.sh`
   (`safety_net.md`): `check_pages` finds no errors in Norwegian and

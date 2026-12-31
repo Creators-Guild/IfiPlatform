@@ -86,10 +86,13 @@ stay as they are. React only takes over marked boxes on a page
 - **CI** (`.github/workflows/ci.yml`): add Node, `npm ci`, a lint step
   (ESLint/Prettier, like Black for Python), the build, and a test runner
   (Vitest + Testing Library) for the islands.
-- **Deploy** (`deploy/deploy.sh`): `npm ci && npm run build` before
-  `collectstatic`. Decided (user, 2026-12-30): build on the current
-  server, with Node installed there, until production moves to Docker;
-  then the Docker image builds it.
+- **Deploy** (`deploy/deploy.sh`): `npm ci && npm run build` before the
+  backup and `migrate` (collectstatic picks up the output later), so a
+  failed build stops the deploy before anything changes. Decided (user,
+  2026-12-30): build on the current server, with Node installed there,
+  until production moves to Docker; then the Docker image builds it. The
+  switch island goes live with the setup, so Node must be on the server
+  before that deploy.
 - **Docker dev setup:** a Node service running the Vite dev server next to
   Django, started with the rest.
 - **Setup without Docker:** needs Node installed and `npm run dev` in a
@@ -101,7 +104,10 @@ stay as they are. React only takes over marked boxes on a page
    `article_editor_mode.js` and `article_editor_mode_toggle.html` on every
    page that has the switch. Keeps the `localStorage` key `ifiEditorMode`,
    the `editor-mode-on` class on `<body>` (the editor CSS reads it) and
-   the existing CSS classes. Its "On"/"Off" come through props, which
+   the existing CSS classes. Move the switch's own CSS
+   (`.editor-mode-toggle`) out of `article_quick_style.css` into the
+   island's CSS file: that file goes with the banner clean-up. Its
+   "On"/"Off" come through props, which
    fixes the always-English label: tick that `to_fix.md` entry and update
    the context notes that mention the old script.
 2. **The Editor mode panel** (`editor_mode_redesign.md`): its top bar

@@ -1,6 +1,6 @@
 # Plan: research data collection for the master's thesis
 
-Last updated: 2026-11-13
+Last updated: 2026-12-30
 
 Hanna's thesis asks how a student-run open-source platform turns passive
 users into contributors. The data collection is approved by Sikt. A change
@@ -413,6 +413,11 @@ free) and the commit history (through the same API, so it works where
   the last complete month.
 - The totals rules: nothing per person, nothing printed that names
   anyone, and 1–4 shown as `<5`.
+- Style-only saves and publishes from the new Editor mode (from its
+  switch-over, January 2027) are marked `ifi.styles_save` and
+  `ifi.styles_publish` and left out of the totals, so the numbers keep
+  meaning what they meant before (decided 2026-12-30;
+  `editor_mode_redesign.md`).
 - Bots (`dependabot`, `github-actions[bot]`) and the Peoply sync (which
   publishes with no user) don't count.
 - `--no-github` skips the GitHub columns. `GITHUB_TOKEN` is optional, only

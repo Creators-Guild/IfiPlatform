@@ -9,7 +9,7 @@ sessionStorage-based scroll restore across a real reload couldn't reliably
 compensate). Keep the outer id="union-calendar" stable -- it's what
 outerHTML gets replaced onto.
 {% endcomment %}
-<div class="union-calendar-section" id="union-calendar">
+<div class="union-calendar-section" id="union-calendar" data-pagecheck-skip>
     <h2>{% trans "Events calendar" %}</h2>
     <div class="union-calendar-nav">
         <a href="{{ union_calendar.prev_url }}" aria-label="{% trans 'Previous week' %}">&lsaquo;</a>

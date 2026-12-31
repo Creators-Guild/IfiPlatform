@@ -132,7 +132,8 @@ Models (`models/article/`, or wherever the folders part puts them later):
   union_groups). Stored English rows don't move (same content type id),
   but `translation/translated_fields.json` keys by model name →
   `manage.py update_translation_snapshot`.
-- `ToolIndexPage` (new): intro, general_info; under `SiteRootPage`, once;
+- `ToolIndexPage` (new): intro, general_info, no banner until the Banners
+  part (decided 2026-12-30); under `SiteRootPage`, once;
   `subpage_types = ["ifi_home_app.ToolPage"]`. Shows the tools grouped by
   a new `ToolPage.group` choice (like UiO tools and Ifi tools; the choices
   come from the tool categories on production, checked before writing).

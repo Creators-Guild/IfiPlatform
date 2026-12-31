@@ -24,8 +24,9 @@ must be:
 
 Decided by the user (2026-12-30): **structure first.** Before semester
 start, do the changes that would make issues written against today's code go
-stale. The Editor mode panel and the to-do leftovers become contributor
-issues.
+stale. Later that day the user moved all of Editor mode, the panel included,
+before semester start (see Timeline). The to-do leftovers and the parts after
+semester start become contributor issues.
 
 ## The parts
 
@@ -51,17 +52,17 @@ issues.
 | Part | Needs first | Why |
 | --- | --- | --- |
 | Page tree | Safety net | Forward-only migrations change page types; rehearse on a production copy. |
-| React setup | nothing | Tooling only. |
+| React setup | nothing | Tooling, plus the Editor mode switch island: the first React code on the live site. So the current server gets Node, and `deploy/deploy.sh` builds the React code before the backup and `migrate`, so a failed build stops the deploy before anything changes (user, 2026-12-30). Both go when production moves to Docker. |
 | Editor mode storage | Safety net | Adds the `styles` field and the save endpoint. |
 | Editor mode panel | React setup, Editor mode storage | The panel is an island that saves through the new endpoint. |
-| Editor mode switch-over | Page tree, the panel, a React build on the server | Page tree and Editor mode both change `models/article/pages.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The panel is the first React code on the live site; until production moves to Docker, the current server gets Node and `deploy/deploy.sh` builds it (user, 2026-12-30). |
+| Editor mode switch-over | Page tree, the panel, React setup | Page tree and Editor mode both change `models/article/pages.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The React build on the server is in place from the React setup. |
 | Banners | Page tree, Editor mode switch-over | Banners sit on the index pages the page tree replaces, and reuse the new panel, its `styles` field and save address (built for any page, decided 2026-12-30). Until then banner editing keeps `article_unsaved_changes.js` and four editor CSS files. |
 | Folders | Page tree; best after the Editor mode clean-up | Folders follow the new tree, and deleted files don't need moving. |
 | Home page menus | Page tree | Menus link to the index pages that the page tree changes. |
 | Union pages | Page tree | The union pages move and their index is rebuilt in page tree release 1; redesign them after that, not twice. |
 | Cards | Page tree; match Editor mode | The index and category page templates that draw cards change in both page tree releases. Editor mode already decided how cards inside articles look (`editor_mode_redesign.md`), so the redesign starts from that. |
 | Tool pages | Page tree | Tools get their own section (`ToolIndexPage`) in the page tree. |
-| Location pages | Page tree | The "Steder" section sits under `SiteRootPage`. Built on the shared article base so Editor mode covers it; if it lands before the Editor mode switch-over, the switch-over converts place pages too. Moving the opening hours is a forward-only migration: rehearse on a production copy. |
+| Location pages | Page tree, Editor mode switch-over | The "Steder" section sits under `SiteRootPage`. Built on the shared article base after the Editor mode switch-over, so place pages start on the new content model and styles. Moving the opening hours is a forward-only migration: rehearse on a production copy. |
 | Colours | nothing (the names Editor mode saves were decided first, 2026-12-30) | Editor mode saves colour names (like `turquoise`) in the `styles` field; the palette must keep those names. Cards and Banners use the new palette. |
 | Leftovers | the part that rewrites the same code (see below) | So nobody fixes code that is about to be rewritten. |
 
@@ -69,7 +70,7 @@ issues.
 
 ```
 Before semester   Safety net → Page tree release 1 → Page tree release 2 → React setup
-                  → Editor mode (storage → report → content and migrations → panel → switch-over → clean-up)
+                  → Editor mode (tests → storage → report → content and migrations → panel → switch-over → clean-up)
 Jan – Feb         Location pages (right after semester start) · Production on Docker
                   Contributors: news behaviour, leftovers, location page parts
 After that        Banners → Folders; Home page menus, Union pages, Cards, Tool pages, Colours (plan them first)
@@ -92,10 +93,12 @@ articles soon, on the new content model. Target dates:
    "Siste nytt" flattened, old home tables deleted (by 5 January).
    Rehearse, deploy, run `flatten_news`, check the redirects and menus.
 4. **React setup** (by 6 January): Vite, CI, the dev container, Node and a
-   build step on the current server (`deploy/deploy.sh`,
-   `docs/operations/server_setup.md`), the example island (the Editor
-   mode switch).
-5. **Editor mode storage** (by 6 January): step 3 of its plan. The colour
+   build step on the current server (`deploy/deploy.sh`, before the backup
+   and `migrate`; `docs/operations/server_setup.md`), the example island
+   (the Editor mode switch). Node must be on the server before this is
+   deployed: the switch goes live with it.
+5. **Editor mode rendering tests, then storage** (by 6 January): steps 1
+   and 3 of its plan. The colour
    names it saves were decided on 2026-12-30. Built for any page
    (`StylesMixin`, `api/pages/<id>/styles/`), so banners plug in later.
 6. **Editor mode report** on a production copy (6 January); the user sets
@@ -105,7 +108,10 @@ articles soon, on the new content model. Target dates:
    style migrations; templates render from `styles`.
 8. **The panel** (by 9 January).
 9. **Rehearse and switch over** (10 January).
-10. **Clean-up and write the issues** (10 January).
+10. **Clean-up** (10 January).
+
+The free leftover issues don't depend on anything: write them earlier, in
+the waits during rehearsals, so they're ready on 11 January.
 
 If time runs out: the clean-up can slip into the first semester week (the
 old code is switched off by then), and the switch-over moves into the
@@ -196,6 +202,9 @@ Asked when the part starts. My recommendation first.
   Docker, then inside the Docker image; the first island is the Editor
   mode On/Off switch.
 - **Editor mode:** the "nearest choice" thresholds, after the report (6 January).
+  Decided 2026-12-30: style-only saves and publishes are marked, so the
+  research totals can leave them out (see `editor_mode_redesign.md`,
+  "Saving and publishing").
 - **Colours:** visual: https://claude.ai/artifact/BxV2aR4QjR69XypnoRvQnt
   - Decided 2026-12-30: the names Editor mode saves. Saved by colour, not by
     role (themes change the site around articles); full words
@@ -253,8 +262,14 @@ Asked when the part starts. My recommendation first.
     colour by default, so themes change it; the palette; Custom), Height
     Short/Medium/Tall, Title size Small/Normal/Large, Title colour Auto or
     a colour. Width and free numbers go.
+  - **Site colour** follows the theme's accent, so unlike the other
+    colours it's chosen by role. It's a choice that adapts, like Auto and
+    Transparent. As the default nothing is saved; its stored name is
+    decided when banners are built.
   - **Which pages:** every index and category page (Info, News, Unions,
-    Tools, Categories, later Places), through one shared mixin.
+    Tools, Categories, later Places), through one shared mixin. The tool
+    index, new in page tree release 1, has no banner until then (decided
+    2026-12-30), so there's one fewer old banner to move.
   - **Moving today's banners:** colour codes that match a palette colour
     get its name, others become Custom; height and title size to the
     nearest step; width dropped; figures start as Shapes.

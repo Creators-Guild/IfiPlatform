@@ -1,6 +1,6 @@
 {% load i18n static article_tags %}
 {% get_shortcut_columns as columns %}
-<nav id="home-shortcuts">
+<nav id="home-shortcuts" data-pagecheck-skip>
   {% for column in columns %}
     <div class="shortcut-column">
       {% for group in column %}
