@@ -1,6 +1,6 @@
 # Server setup
 
-Last updated: 2026-11-13
+Last updated: 2027-01-01
 
 How to build the production server from zero, for example if the VM is
 lost or has to be replaced. Follow the steps in order. For how the
@@ -32,8 +32,8 @@ In the NREC dashboard:
    `dualStack` (public IPv4 and IPv6), and your SSH key pair.
 2. **Security group:** allow only ports 22 (SSH), 80 (HTTP) and 443
    (HTTPS).
-3. **Backup volume:** attach the existing `ifiplattform-backups` volume if
-   it survived. It holds the backups you'll restore from in step 7.
+3. **Backup volume:** attach the existing backup volume if it
+   survived. It holds the backups you'll restore from in step 7.
    Otherwise create a new 20 GiB volume (type `mass-storage-default`) and
    attach it.
 
@@ -114,6 +114,24 @@ mkdir -p /mnt/backups/postgres /mnt/backups/media
 The last command runs **without** `sudo`, so the folders belong to
 `ubuntu`, the user the backup runs as. Folders owned by `root` make every
 backup fail with "Permission denied".
+
+### If the VM was made from a snapshot
+
+A snapshot of the old VM brings its `/etc/fstab` along, but not the backup
+volume. If you attach a different volume, the old `/mnt/backups` line still
+points at the old one, and `nofail` hides the problem: the VM boots as
+normal, but the backups fail with `/mnt/backups is not mounted`.
+
+Don't add a second line. Replace the UUID in the one that's there:
+
+```bash
+grep /mnt/backups /etc/fstab                 # the old line
+sudo blkid /dev/sdb                          # the new volume's UUID
+sudo nano /etc/fstab                         # swap the UUID
+sudo systemctl daemon-reload
+sudo mount -a
+findmnt /mnt/backups                         # should show the new volume once
+```
 
 ## 4. Create the database
 

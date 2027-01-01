@@ -3,7 +3,9 @@
 from django.db.models import Q
 from django.shortcuts import render
 from django.utils import timezone
+from ifi_home_app.models.article.pages import ARTICLE_ORDER
 from ifi_home_app.models.article_models import ArticlePage, get_section_index
+from ifi_home_app.models.event.constants import EVENT_ORDER
 from ifi_home_app.models.event.dates import group_events_by_day
 from ifi_home_app.models.event.pages import EventIndexPage, EventPage
 
@@ -39,7 +41,7 @@ def main_view(request):
         ArticlePage.objects.descendant_of(news_index_page)
         .live()
         .filter(show_on_homepage=True)
-        .order_by("-published_date")[:12]
+        .order_by(*ARTICLE_ORDER)[:12]
         if news_index_page
         else ArticlePage.objects.none()
     )
@@ -57,7 +59,7 @@ def main_view(request):
         .filter(
             Q(end_date__gte=today) | Q(end_date__isnull=True, event_date__gte=today)
         )
-        .order_by("event_date", "event_time")[:6]
+        .order_by(*EVENT_ORDER)[:6]
         if event_index
         else EventPage.objects.none()
     )

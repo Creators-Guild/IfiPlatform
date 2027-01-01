@@ -20,6 +20,7 @@ Not covered: the editor's JavaScript, which builds the StreamField forms in
 the browser."""
 
 import json
+import re
 import traceback
 from collections import Counter
 from html.parser import HTMLParser
@@ -258,8 +259,9 @@ def save_test(obj, form_class):
     return fails, changes
 
 
-def _label(page):
-    return f'"{page.title}" (page {page.id}, {type(page).__name__})'
+def _finding(page, **details):
+    label = f'"{page.title}" (page {page.id}, {type(page).__name__})'
+    return {"page": label, "page_id": page.id, **details}
 
 
 def _check_page(page, fetcher, findings):
@@ -268,7 +270,7 @@ def _check_page(page, fetcher, findings):
     result = fetcher.get(edit_url)
     if result.error or result.status != 200 or result.redirects:
         findings["edit_view_errors"].append(
-            {"page": _label(page), "status": result.status, "detail": result.error}
+            _finding(page, status=result.status, detail=result.error)
         )
     form_class = type(page).get_edit_handler().get_form_class()
     revision = page.get_latest_revision()
@@ -284,16 +286,14 @@ def _check_page(page, fetcher, findings):
                 if page.has_unpublished_changes
                 else "revision_differs"
             )
-            findings[kind].append({"page": _label(page), "fields": differ})
+            findings[kind].append(_finding(page, fields=differ))
     # what the editor loads (Page.get_latest_revision_as_object)
     loaded = revision_page if page.has_unpublished_changes and revision_page else page
     fails, changes = save_test(loaded, form_class)
     if fails:
-        findings["save_would_fail"].append({"page": _label(page), "problems": fails})
+        findings["save_would_fail"].append(_finding(page, problems=fails))
     if changes:
-        findings["save_would_change"].append(
-            {"page": _label(page), "problems": changes}
-        )
+        findings["save_would_change"].append(_finding(page, problems=changes))
 
 
 def run(host, pages=None):
@@ -315,7 +315,7 @@ def run(host, pages=None):
                 _check_page(page, fetcher, findings)
             except Exception:  # pylint: disable=broad-exception-caught
                 findings["check_errors"].append(
-                    {"page": _label(page), "detail": traceback.format_exc()}
+                    _finding(page, detail=traceback.format_exc())
                 )
     finally:
         user.delete()
@@ -325,3 +325,37 @@ def run(host, pages=None):
 def problem_count(findings):
     """How many findings are problems (unpublished changes aren't)."""
     return sum(len(findings[kind]) for kind in PROBLEM_KINDS)
+
+
+def _page_id(item):
+    """Reports saved before page_id was added only have it in the label."""
+    if "page_id" in item:
+        return item["page_id"]
+    found = re.search(r"\(page (\d+), \w+\)$", item["page"])
+    return int(found.group(1)) if found else item["page"]
+
+
+def _details(item):
+    return set(item.get("fields") or item.get("problems") or [])
+
+
+def split_new(before, after):
+    """Splits `after`'s findings into new ones and a count per kind of those
+    that `before` already had. Already there means: the same kind, the same
+    page (by id, since a release can change titles and page types), and no
+    field or problem that `before` didn't list. A page that differed in one
+    field and now differs in two more is new: that is how a migration that
+    breaks revisions (0089) would show up on an already-listed page."""
+    new, already = {"pages": after["pages"]}, {}
+    for kind in (*PROBLEM_KINDS, "unpublished_changes"):
+        known = {}
+        for item in before.get(kind, []):
+            known.setdefault(_page_id(item), set()).update(_details(item))
+        new[kind], already[kind] = [], 0
+        for item in after[kind]:
+            seen = known.get(_page_id(item))
+            if seen is not None and _details(item) <= seen:
+                already[kind] += 1
+            else:
+                new[kind].append(item)
+    return new, already

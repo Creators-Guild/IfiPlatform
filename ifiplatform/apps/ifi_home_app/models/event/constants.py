@@ -11,6 +11,11 @@ from django.utils.translation import gettext_lazy as _
 # see docs/claude/context/event_models.md.
 SITE_TIMEZONE = ZoneInfo("Europe/Oslo")
 
+# The order events are listed in. The database returns ties in any order,
+# so events starting at the same time are sorted by title, and lists don't
+# reorder themselves between page loads.
+EVENT_ORDER = ("event_date", "event_time", "title", "pk")
+
 EVENT_CALENDAR_COLOR_CHOICES = [
     ("", _("Auto (by event type)")),
     ("blue", _("Blue")),

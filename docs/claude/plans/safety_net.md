@@ -1,6 +1,6 @@
 # Safety net (Claude plan)
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 Part 1 of `architecture_roadmap.md`: the checks and the release routine
 that every risky change before semester start relies on (page tree
@@ -8,9 +8,32 @@ releases 1 and 2, the Editor mode switch-over). Decided with the project
 lead on 2026-12-30. Delete this file when the pieces below are merged and
 the release how-to is in `docs/operations/`.
 
-Status (2026-12-31): pieces 1–3 are written on the branch
-`task/safetynet-before-big-changes` (pull request 1), not merged yet. The
-code is in `management/check_pages/`.
+Status (2027-01-01): pull request 1 (pieces 1–3, with the `fetch.py`
+https fix) is merged (#98) and deployed. Pull request 2 (pieces 4–6) is
+pushed, in review. The code is in `management/check_pages/`.
+
+The dry run (`bash ~/rehearse.sh main`, 4 minutes) worked end to end,
+restore included. Visitors: no errors, no changes. Editor check, all
+already on the live site:
+- 50 EventPages: the edit view crashed on `<br>` in `intro` (synced from
+  Peoply before d380cdc, 2026-10-01). Decided: fix, in every revision too
+  ("it's nice to have history"): migration `0170_fix_event_intro_br`,
+  with `tests/test_event_intro_br_migration.py`. Stored English is
+  unaffected: segments write both spellings as `<br/>`, same hash.
+- 2 ArticlePages with empty required fields: the lead fixed them by hand.
+- 24 pages with a revision older than the live page (Peoply fields and a
+  few others written live-only). Decided (option a): rehearsals count only
+  new editor problems. `rehearse.sh` runs `--editor-check` before too, and
+  `editor_check.split_new` matches by kind and page id, with no new field
+  or problem. The data itself is in `docs/to_fix.md`.
+Both fixes are committed (60b2e27). The rehearsal of the branch with 0170
+was clean: the 50 are gone; left are the 24, one draft, and FUI Genfors
+(page 546, an empty union in `related_unions`, to fix by hand after the
+deploy). Its compare showed 8 false text changes: lists with ties in their
+sort (same date, same start time) came back in another order. Fixed with
+`ARTICLE_ORDER` and `EVENT_ORDER` (newest created first; then by title),
+tested in `tests/test_page_types.py`. Not committed yet. Next: merge pull
+request 2.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `ifiplatform/`, `deploy/` or `docs/`.
@@ -175,48 +198,59 @@ ends in `_rehearsal` or it runs inside the tests.
 ### 4. `deploy/rehearse.sh` (new, run on the server)
 
 ```
-bash deploy/rehearse.sh <branch> [one-off command and its options] [--keep]
+bash deploy/rehearse.sh [--keep] [--use-latest] <branch> [<one-off command> [its options]]
+bash deploy/rehearse.sh --serve | --drop
 ```
 
-Run from the live folder (`/home/ubuntu/IfiPlatform`), but it never
-changes the live folder, database, media or cache:
+Written (2026-12-31). Options go before the branch, so the one-off
+command's own options can't be mistaken for the script's. Fixed paths
+(`/home/ubuntu/IfiPlatform`, `/home/ubuntu/rehearsal/`), so it runs from
+anywhere and never changes the live folder, database, media or cache.
+Steps, in this order (code first, so a wrong branch stops it before any
+data is copied):
 
-1. Refuse if the scratch database name equals `DB_NAME` in the live
-   `.env`. The scratch name is fixed: `ifiplatform_rehearsal`.
-2. Check the free disk space (`df -h /`) against the newest backup's size.
-3. Take a fresh backup with `deploy/backup/backup_db.sh` (or `--use-latest`
-   to reuse the newest dump and media archive with the same timestamp).
-4. Restore it into the scratch database (`createdb -O <db_user>`,
-   `pg_restore --no-owner --role=<db_user>`, as in "Testing a restore" in
-   `docs/operations/backups_and_recovery.md`). Unpack the media archive
-   into a scratch folder.
-5. Its own checkout and virtualenv under `/home/ubuntu/rehearsal/`, first
-   at the deployed commit (the live folder's `HEAD`), with `collectstatic`
-   into the checkout's own `staticfiles/`.
-6. Its own environment, which wins over `.env` (`load_dotenv()` doesn't
-   override variables that are already set): `DB_NAME` and `MEDIA_ROOT`
-   point at the copies; `DEEPL_API_KEY`, `INSTAGRAM_ACCESS_TOKEN` and
-   `EMAIL_HOST` are empty, so nothing is sent anywhere. Peoply and the
-   other timers only run against the live database.
-7. `check_pages --save before.json` on the deployed commit.
-8. Check out the branch, `pip install -r requirements.txt` (the npm build
-   too, once React is set up), `collectstatic`, `migrate`, then the one-off
-   command if one was given.
-9. `check_pages --compare before.json --editor-check`.
-10. Save the reports and the command's output under
-    `/home/ubuntu/rehearsals/<date>_<branch>/`. The reports hold page text,
-    addresses and errors; no user data.
-11. Drop the scratch database and media, unless `--keep`.
+1. Guards: not root; scratch name `ifiplatform_rehearsal` ≠ live
+   `DB_NAME`; a lock (`flock`), so two runs, or a run and `--serve`, can't
+   overlap.
+2. The code: its own clone and virtualenv in `~/rehearsal/` (kept between
+   runs). The deployed commit (the live folder's `HEAD`) must have
+   `check_pages`; the branch must contain `origin/main`.
+3. Disk: deletes a copy kept from an earlier run, then needs the live
+   database's size + `media/` + 1 GiB free on `/`.
+4. Backup with `deploy/backup/backup_db.sh`, or `--use-latest`: the newest
+   dump and the media archive with the same timestamp.
+5. Restore (`createdb -O`, `pg_restore --no-owner --role`, as postgres) and
+   unpack media into `~/rehearsal/media/`.
+6. Deployed commit: checkout, its own `.env` (allowlist: `DEBUG=False`, a
+   random secret key, the live hosts + localhost, the scratch `DB_NAME`,
+   the live `DB_USER`/`DB_PASSWORD`/`DB_HOST`/`DB_PORT`, `MEDIA_ROOT`; no
+   other keys, so nothing is sent anywhere), `pip install`, a check that
+   Django sees the scratch database and media, `collectstatic`. Every
+   `manage.py` runs under `env -i`, so variables exported in the caller's
+   shell can't win over that `.env` (the dev container exports `DB_NAME`).
+7. `check_pages --save before.json` (problems here don't stop it).
+8. Branch: the same install steps (the npm build too, once React is set
+   up), `migrate`, the one-off command.
+9. `check_pages --compare before.json --save after.json --editor-check`.
+10. Reports and the whole log in `~/rehearsal/reports/<date>_<branch>/`.
+11. Deletes the scratch database, media copy and the checkout's cache on
+    any exit, unless `--keep`.
 
-Optional: with `--keep`, the copy can be opened in your own browser
-through an SSH tunnel (`runserver` on `127.0.0.1` in the rehearsal
-checkout, with `DEBUG=True` and `USE_POSTGRES=True`). This is for what
-the checks can't see: the look, and the editor's JavaScript at the Editor
-mode switch-over. The data is only shown to you, as on the live site, and
-never copied off the server. Check that the address bar says `localhost`
-before saving anything.
+`--serve` runs `runserver 127.0.0.1:8001` with `DEBUG=True` on a kept
+copy, for an SSH tunnel; `--drop` deletes a kept copy. For what the checks
+can't see: the look, and the editor's JavaScript at the Editor mode
+switch-over.
 
-Rehearse the branch as it will be merged: up to date with main.
+Tested on a stand-in server (stubbed `sudo`/Postgres tools, a seeded
+database as "live"): a clean run, a run with problems, a run that stops
+early, the guards, `--keep`/`--serve`/`--drop`. Not tested: the real
+`pg_dump`/`pg_restore` (the dry run is also the first real restore test).
+
+**The dry run** (step 4 below): pull request 1, with the `fetch.py` fix,
+merged and deployed. Then on the server, the script from the pushed
+branch: `git -C ~/IfiPlatform fetch origin <branch>`,
+`git -C ~/IfiPlatform show FETCH_HEAD:deploy/rehearse.sh > ~/rehearse.sh`,
+`bash ~/rehearse.sh main`.
 
 ### 5. A check after every deploy (decided 2026-12-30)
 
@@ -302,4 +336,9 @@ use it.
 5. The check after every deploy, in `deploy/deploy.sh`.
 6. The docs.
 
-One pull request for 1–3, one for 4–6.
+One pull request for 1–3, one for 4–6. Done so far: 1–3 committed; the
+`fetch.py` https fix belongs with them. 4 (the script), 5 and 6 written,
+not committed; the docs also got a line in `backups_and_recovery.md` (a
+rehearsal is a restore test) and the `incidents.md` item points at
+`releases.md`. Pull request 2 is merged only after a clean dry run, since
+it switches on the check in `deploy.sh`.

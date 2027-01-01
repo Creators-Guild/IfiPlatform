@@ -1,6 +1,6 @@
 # Custom manage.py commands
 
-Last updated: 2026-12-15
+Last updated: 2027-01-01
 
 This project's own `manage.py` commands, beyond Django's built-in ones
 (`migrate`, `createsuperuser`, `test`, `makemessages`/`compilemessages`,
@@ -394,6 +394,53 @@ sudo systemctl start sync-instagram-posts.service
 ```
 
 Locally, `seed_dev_data` adds four example posts added "by hand".
+
+### check_pages
+
+```bash
+python manage.py check_pages [--save FILE] [--compare FILE] [--editor-check]
+```
+
+Opens every live page in Norwegian and English as a visitor who isn't
+logged in, plus a short list of addresses that aren't Wagtail pages (the
+home page, `/sitemap.xml`, sign-in, the privacy and terms pages, and the
+start pages of study and Your page). It lists
+the errors: a crash (500), or a 404 or 400 on a page that should be there.
+If there are any, it ends with an error. The requests are made inside the
+command with Django's test client and no cache, so it causes no web traffic
+and never fills the visitors' cache. It takes about half a minute for 170
+pages.
+
+- `--save FILE` saves what every page showed, as JSON: address, status,
+  title, breadcrumbs, the text of the main content, images, internal links,
+  and the menus. No user data.
+- `--compare FILE` lists what changed since a saved run, most serious
+  first: new errors, pages that are gone or moved, new broken links, menu
+  changes, pages with fewer images, text changes, breadcrumb changes and
+  new pages. A gone or moved page is only a problem if its old address no
+  longer leads anywhere. Problems make the command end with an error; the
+  rest is for you to read.
+- `--editor-check` also opens every page in the Wagtail editor, as a
+  temporary superuser that it creates and deletes again. It lists pages
+  whose edit view fails, whose latest revision differs from the live page,
+  and pages that would fail to save or would change if an editor saved
+  them. It writes to the database, so it refuses to run unless the
+  database name ends in `_rehearsal`, or in the tests. With `--compare`,
+  problems that the saved run already had (if it used `--editor-check`
+  too) are only counted, not listed, and don't make it end with an error.
+
+Parts of a page that change on their own, such as opening hours, Instagram
+posts, upcoming events and "last synced" times, are marked with a
+`data-pagecheck-skip` attribute in their template and left out of the
+text. Mark anything new of that kind too, or every compare will list it.
+
+Where it runs:
+
+- at the end of every deploy (`deploy/deploy.sh`), errors only
+- in rehearsals and on release day, see [releases.md](releases.md)
+- in the tests (`tests/test_check_pages.py`)
+
+The code is in `apps/ifi_home_app/management/check_pages/`.
 
 ## account_app
 

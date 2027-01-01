@@ -176,6 +176,50 @@ class FetcherTests(TestCase):
         self.assertEqual((result.status, result.redirects), (200, []))
 
 
+def _findings(**kinds):
+    findings = {"pages": 3, "unpublished_changes": []}
+    findings.update({kind: [] for kind in editor_check.PROBLEM_KINDS})
+    findings.update(kinds)
+    return findings
+
+
+class EditorCheckSplitNewTests(SimpleTestCase):
+    def test_problems_the_saved_run_had_dont_count(self):
+        # Matched by page id: a release can change the title and page type.
+        # The saved run is from before page_id was stored, so only the label has it.
+        before = _findings(
+            revision_differs=[
+                {"page": '"A" (page 7, UnionPage)', "fields": ["peoply_url"]}
+            ]
+        )
+        after = _findings(
+            revision_differs=[
+                {
+                    "page": '"B" (page 7, InfoIndexPage)',
+                    "page_id": 7,
+                    "fields": ["peoply_url"],
+                }
+            ]
+        )
+        new, already = editor_check.split_new(before, after)
+        self.assertEqual(editor_check.problem_count(new), 0)
+        self.assertEqual(already["revision_differs"], 1)
+
+    def test_a_new_page_or_a_new_field_on_a_listed_page_counts(self):
+        before = _findings(
+            revision_differs=[{"page": "A", "page_id": 7, "fields": ["signup_url"]}]
+        )
+        after = _findings(
+            revision_differs=[
+                {"page": "A", "page_id": 7, "fields": ["body", "signup_url"]}
+            ],
+            edit_view_errors=[{"page": "C", "page_id": 8, "status": 500}],
+        )
+        new, already = editor_check.split_new(before, after)
+        self.assertEqual(editor_check.problem_count(new), 2)
+        self.assertEqual(already["revision_differs"], 0)
+
+
 class EditorCheckGuardTests(TestCase):
     @override_settings(RUNNING_TESTS=False)
     def test_refuses_on_a_database_that_isnt_a_rehearsal(self):
@@ -216,6 +260,36 @@ class CheckPagesOnSeededSiteTests(TestCase):
             self._run("--save", str(saved))
             out = self._run("--compare", str(saved))
         self.assertIn("No changes.", out)
+
+    def test_compare_counts_only_new_editor_problems(self):
+        old, new = ArticlePage.objects.live().filter(has_unpublished_changes=False)[:2]
+        Page.objects.filter(pk=old.pk).update(title="Endret bare live")
+        with tempfile.TemporaryDirectory() as folder:
+            saved = Path(folder) / "before.json"
+            with self.assertRaises(CommandError):
+                call_command(
+                    "check_pages",
+                    "--save",
+                    str(saved),
+                    "--editor-check",
+                    stdout=StringIO(),
+                    stderr=StringIO(),
+                )
+            Page.objects.filter(pk=new.pk).update(title="Også endret bare live")
+            out = StringIO()
+            with self.assertRaises(CommandError):
+                call_command(
+                    "check_pages",
+                    "--compare",
+                    str(saved),
+                    "--editor-check",
+                    stdout=out,
+                    stderr=StringIO(),
+                )
+        out = out.getvalue()
+        self.assertIn("Already in the saved run, so not counted", out)
+        self.assertIn(f"(page {new.pk}, ArticlePage)", out)
+        self.assertNotIn(f"(page {old.pk}, ArticlePage)", out)
 
     def test_editor_check_finds_a_live_page_that_differs_from_its_revision(self):
         # What migration 0089 did: the live row changed, the revisions not.

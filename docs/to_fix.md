@@ -1,6 +1,6 @@
 # To fix
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 Bugs and work that has to be done, waiting to be turned into GitHub issues.
 Features we'd like but have no plan for are in [wishlist.md](wishlist.md).
@@ -46,6 +46,19 @@ When you create an issue for one, delete it here. Paths are inside
   keep Peoply's `locationName` and match on it. Where:
   `management/commands/sync_peoply_events.py`, `location_status()` in
   `models/opening_hours.py`.
+- [ ] **24 pages have a saved version that is older than the live page.**
+  Found in the first rehearsal on a copy of the live site (1 January
+  2027): `peoply_organization_id` on 14 union pages, `signup_url` and
+  `peoply_url` on 7 events, `published_date` on 3 pages and `union_links`
+  on 1. These were written to the live page without saving a version:
+  `apply_peoply_match()` in `integrations/peoply_api.py` uses `.update()`
+  on purpose, and older code did the same (migration 0139 for
+  `union_links`). Editors normally see the live values. But reverting to
+  an older version, or publishing a draft made before the value was
+  written, brings the old value back. An empty Peoply id stops the sync
+  for that union. Rehearsals list these as already there and don't count
+  them. Fix: save a version when writing these fields, and copy the live
+  values into the latest versions once.
 
 ## Features
 

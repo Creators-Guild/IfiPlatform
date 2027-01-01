@@ -30,6 +30,7 @@ from .blocks import (
 from .calendar_layout import build_calendar_days
 from .constants import (
     EVENT_CALENDAR_COLOR_CHOICES,
+    EVENT_ORDER,
     EVENT_TYPE_CHOICES,
     SITE_TIMEZONE,
     UNION_ROLE_CHOICES,
@@ -77,9 +78,7 @@ class EventIndexPage(EnglishPreviewMixin, TranslationWarningMixin, Page):
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
-        events = list(
-            EventPage.objects.child_of(self).live().order_by("event_date", "event_time")
-        )
+        events = list(EventPage.objects.child_of(self).live().order_by(*EVENT_ORDER))
         today = timezone.localdate()
         # Same "still going" rule as is_happening_now: an event only counts
         # as past once its last day (end_date if set, else event_date) is
@@ -266,9 +265,7 @@ class EventPage(EnglishPreviewMixin, TranslationWarningMixin, Page):
 
     @cached_property
     def sub_events(self):
-        return (
-            EventPage.objects.child_of(self).live().order_by("event_date", "event_time")
-        )
+        return EventPage.objects.child_of(self).live().order_by(*EVENT_ORDER)
 
     @cached_property
     def sub_event_count(self):
