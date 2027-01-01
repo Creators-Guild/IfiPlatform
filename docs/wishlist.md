@@ -149,8 +149,8 @@ plan or an issue, take it off this list. Paths are inside
 
 - **Tool groups.** The tool page lists every tool in one list. Tools used
   to be split into "Ifi Verktøy" and "UIO Verktøy" categories. Idea: a
-  group choice on each tool (Ifi, UiO, other), with the tool page showing
-  one heading per group.
+  group or tags saved on each tool page (not category pages in the tree),
+  with the tool page showing one heading per group.
 
 ## Opening hours
 

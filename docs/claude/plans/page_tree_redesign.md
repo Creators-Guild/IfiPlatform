@@ -20,7 +20,9 @@ in steps:
    choice, 2027-01-01; groups are a wish in `docs/wishlist.md`): done
 4. category colour removed (0174), with `category_section` and
    `ArticlePage.category`, which had no readers left: done
-5. the one-off command
+5. the one-off command `move_sections_to_root` and its test: done. A
+   menu link is removed instead of re-pointed when its group already
+   links the tool index (no double "Verktøy" entries).
 6. seed, docs and notes
 
 The helper updates more tables than listed below: see
@@ -126,7 +128,8 @@ deleted after use.
 `on_delete=CASCADE` and `MenuGroup.link_page` is `SET_NULL`
 (`models/menus.py`). Before a command deletes an emptied category, it
 points every menu link and menu group heading at the new index page and
-prints what it changed. A deleted page gets no Wagtail redirect, so the
+prints what it changed. A link is removed instead if its group already
+links the new index. A deleted page gets no Wagtail redirect, so the
 command adds Norwegian and English redirects from its old addresses to the
 new index.
 
