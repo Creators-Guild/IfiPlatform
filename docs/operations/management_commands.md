@@ -240,7 +240,7 @@ sudo systemctl start sync-peoply-events.service
 ### check_peoply_union_matches
 
 ```bash
-python manage.py check_peoply_union_matches [--create-missing] [--parent-slug SLUG]
+python manage.py check_peoply_union_matches [--create-missing]
 ```
 
 Cross-checks every live, `status="active"` nb `UnionPage` against Peoply's
@@ -270,8 +270,8 @@ Read-only by default — only `--create-missing` writes anything, and even
 then it only ever creates a **draft** (`live=False`) `UnionPage` stub per
 unmatched Peoply organization, pre-filled with its `peoply_organization_id`
 and website, for an editor to review, fill in, and publish by hand rather
-than going live unattended. Stubs are created under the site's single live
-nb `StudentUnionCategoryPage`; pass `--parent-slug` if more than one exists.
+than going live unattended. Stubs are created under the union index page
+(`UnionIndexPage`).
 
 **Warnings, not logs**: like every other command here, this uses
 `self.stdout.write`/`self.style.WARNING`, not Python's `logging` module —

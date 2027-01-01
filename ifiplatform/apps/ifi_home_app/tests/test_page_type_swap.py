@@ -1,7 +1,8 @@
 # pylint: disable=C0114,C0115,C0116
 """The page tree's type swap (migrations/_page_type_swap.py) and the
 SiteRootPage it makes of the hub (0171): the page keeps its id, revisions,
-log entries and stored English, and the editor still opens it."""
+log entries and stored English, and the editor still opens it. The
+rules for where each page type may go are tested in test_page_types.py."""
 
 import importlib
 from contextlib import redirect_stdout
@@ -18,8 +19,6 @@ from django.utils import translation
 from wagtail.models import Locale, Page, PageLogEntry, Site
 
 from ifi_home_app.models import ArticleIndexPage, SegmentTranslation, SiteRootPage
-from ifi_home_app.models.event.pages import EventIndexPage
-from ifi_home_app.models.article.pages import ArticlePage
 from ifi_home_app.translation import page_segments, stored_translations
 from ifi_home_app.translation.english_overlay import english
 from ifi_home_app.translation.english_urls import set_english_slug
@@ -121,16 +120,3 @@ class SiteRootSwapTests(TestCase):
             list(Page.objects.get(pk=self.hub_id).revisions.values()), revisions
         )
         self.assertIs(Page.objects.get(pk=self.hub_id).specific_class, SiteRootPage)
-
-    def test_tree_rules(self):
-        run_migration()
-        site_root = Page.objects.get(pk=self.hub_id).specific
-        root = Page.get_first_root_node()
-        self.assertFalse(SiteRootPage.can_create_at(root))  # only one
-        self.assertFalse(SiteRootPage.can_create_at(self.info))
-        self.assertTrue(EventIndexPage.can_create_at(site_root))
-        self.assertFalse(EventIndexPage.can_create_at(self.info))
-        self.assertTrue(ArticleIndexPage.can_create_at(site_root))
-        self.assertFalse(ArticleIndexPage.can_create_at(self.info))
-        self.assertFalse(ArticlePage.can_create_at(site_root))
-        self.assertTrue(ArticlePage.can_create_at(self.info))

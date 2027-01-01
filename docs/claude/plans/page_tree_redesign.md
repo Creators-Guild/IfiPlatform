@@ -14,7 +14,7 @@ of its own.
 
 Status (2027-01-01): release 1 started on branch `task/page_tree_redesign`,
 in steps: (1) the swap helper, `SiteRootPage` and the hub swapped (0171),
-done; (2) unions; (3) tools, waiting for the list of tool categories on
+done; (2) unions: `UnionIndexPage` (0172), the union card gone, done; (3) tools, waiting for the list of tool categories on
 production; (4) category colour; (5) the one-off command; (6) seed, docs
 and notes. The helper updates more tables than listed below: see
 `docs/claude/context/migrations.md`.

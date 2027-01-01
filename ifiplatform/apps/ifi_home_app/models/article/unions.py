@@ -1,6 +1,4 @@
-"""UnionPage and StudentUnionCategoryPage -- mutually coupled with each
-other (a category whose only children are unions), but not with the
-Article/Category cluster in pages.py beyond one-directional queries.
+"""UnionPage and UnionIndexPage, the page listing every union.
 
 Design rationale/history: docs/claude/context/article_unions.md"""
 
@@ -21,7 +19,6 @@ from ..page_mixins import BannerStyleMixin, EditorModeMixin, TranslationWarningM
 from ...translation.english_overlay import EnglishPreviewMixin
 
 
-# Model for a student union's own page, published under a StudentUnionCategoryPage
 class UnionPage(
     EnglishPreviewMixin, TranslationWarningMixin, Page
 ):  # pylint: disable=too-many-ancestors
@@ -243,13 +240,8 @@ class UnionPage(
         FieldPanel("sitting_members"),
     ]
 
-    parent_page_types = ["ifi_home_app.StudentUnionCategoryPage"]
+    parent_page_types = ["ifi_home_app.UnionIndexPage"]
     subpage_types = []  # union pages have no children
-
-    @property
-    def union_category(self):
-        """The StudentUnionCategoryPage this union lives under."""
-        return self.get_parent().specific
 
     @property
     def filled_positions(self):
@@ -366,17 +358,16 @@ class UnionPage(
         return context
 
 
-# Model for the category listing all student unions
-class StudentUnionCategoryPage(
+class UnionIndexPage(
     EnglishPreviewMixin,
     EditorModeMixin,
     BannerStyleMixin,
     TranslationWarningMixin,
     Page,
 ):  # pylint: disable=too-many-ancestors
-    """A category page whose only children are student union pages."""
+    """The section listing every student union, under the site root."""
 
-    template = "info_articles/pages/studentunion_category_page.html"
+    template = "info_articles/pages/union_index_page.html"
     translated_fields = ["intro", "general_info", "union_groups"]
 
     intro = RichTextField(blank=True)
@@ -429,8 +420,9 @@ class StudentUnionCategoryPage(
         FieldPanel("union_groups"),
     ]
 
-    parent_page_types = ["ifi_home_app.ArticleIndexPage", "ifi_home_app.CategoryPage"]
+    parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = ["ifi_home_app.UnionPage"]
+    max_count_per_parent = 1
 
     def get_context(self, request, *args, **kwargs):
         """Split live unions into active/retired/unknown, plus automatic

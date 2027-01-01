@@ -1,6 +1,6 @@
 # models/article/blocks.py — design notes
 
-Last updated: 2026-08-15
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/models/article/blocks.py
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -22,7 +22,7 @@ one page-type, reusing that content type's existing card partial
 (`article_card.html`/`category_card.html`/`union_card.html`/
 `tool_card.html`) rather than duplicating that markup a third or fourth
 time across `article_index_page.html`/`article_category_page.html`/
-`studentunion_category_page.html`.
+`union_index_page.html`.
 
 ## article_paragraph_block
 

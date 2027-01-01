@@ -38,17 +38,12 @@
         {% if page.intro %}<div class="intro">{{ page.intro|richtext }}</div>{% endif %}
         {% if page.general_info %}<div class="general-info">{{ page.general_info|richtext }}</div>{% endif %}
 
-        {% if main_subcategories or union_categories %}
+        {% if main_subcategories %}
             <h2 class="section-heading">{% trans "Subcategories" %}</h2>
             <div class="category-grid">
                 {% for subcategory in main_subcategories %}
                     <a class="category-card" href="{% pageurl subcategory %}" style="--accent-color: var(--color-{{ subcategory.color }})">
                         <h2>{{ subcategory.title }}</h2>
-                    </a>
-                {% endfor %}
-                {% for union_category in union_categories %}
-                    <a class="category-card" href="{% pageurl union_category %}" style="--accent-color: var(--color-purple)">
-                        <h2>{{ union_category.title }}</h2>
                     </a>
                 {% endfor %}
             </div>

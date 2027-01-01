@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // the page's own plain (bannerless) title -- always rendered alongside
   // .title-banner now, whichever one is currently [hidden] is decided by
   // show_banner (see article_category_page.html/article_index_page.html/
-  // studentunion_category_page.html), so toggling the checkbox can flip
+  // union_index_page.html), so toggling the checkbox can flip
   // between them live instead of needing a save+reload to see anything.
   const plainTitle = document.getElementById("page-title-plain");
   if (!panel) {

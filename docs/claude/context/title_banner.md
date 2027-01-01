@@ -1,6 +1,6 @@
 # title_banner.css — design rationale
 
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/static/css/06_components/category/title_banner.css
 
 Covers `ifi_home_app/static/css/06_components/category/title_banner.css`.
@@ -50,7 +50,7 @@ cancels the accent underline from `.category-page h1` in
 which would show as a stray line inside the banner. Both selectors are the
 same specificity (0,1,1), so this only wins because `title_banner.css` is
 linked after `page_title.css` in `templates/css_links/category.html` and
-`studentunion_category.html`. Don't reorder those links or move this rule
+`union_index.html`. Don't reorder those links or move this rule
 earlier.
 
 ## `.title-banner-circle`

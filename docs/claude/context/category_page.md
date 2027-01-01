@@ -1,6 +1,6 @@
 # CategoryPage / ArticleIndexPage CSS — design rationale
 
-Last updated: 2026-09-22
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/static/css/05_objects/category_layout.css, ifiplatform/apps/ifi_home_app/static/css/06_components/category/category_header.css
 
 Covers `ifi_home_app/static/css/05_objects/category_layout.css` and
@@ -19,10 +19,10 @@ Covers `ifi_home_app/static/css/05_objects/category_layout.css` and
 - `.category-page, .article-index-page { text-align: center }`: both page
   types share the same template shape (title, intro, general info, card
   grids) and are centered, unlike `ArticlePage`'s left-aligned prose
-  (`article_layout.css`). `StudentUnionCategoryPage` uses the plain
-  `.category-page` wrapper too (`studentunion_category_page.html`).
+  (`article_layout.css`). `UnionIndexPage` uses the plain
+  `.category-page` wrapper too (`union_index_page.html`).
 - `.union-group-row` / `.union-group-row-item`: a "row" block of
-  `StudentUnionCategoryPage.union_groups` (`union_group.html`) — several
+  `UnionIndexPage.union_groups` (`union_group.html`) — several
   titled groups side by side. `flex-wrap: wrap` plus `flex: 1 1 18rem;
   min-width: 0` on the items is what makes it wrap to stacked on a narrow
   viewport instead of squeezing every group; the small `min-width` is what

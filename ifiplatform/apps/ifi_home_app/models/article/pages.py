@@ -28,7 +28,6 @@ from ..page_mixins import (
     editor_mode_allowed,
 )
 from .tools import ToolPage
-from .unions import StudentUnionCategoryPage
 from ...translation.english_overlay import EnglishPreviewMixin
 
 # The order article lists use. published_date is a date, so many articles
@@ -344,7 +343,6 @@ class CategoryPage(
     subpage_types = [
         "ifi_home_app.ArticlePage",
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.StudentUnionCategoryPage",
         "ifi_home_app.ToolPage",
     ]
 
@@ -381,9 +379,6 @@ class CategoryPage(
         context["main_subcategories"], context["seasonal_subcategories"] = (
             _split_categories_by_season(subcategories)
         )
-        context["union_categories"] = StudentUnionCategoryPage.objects.child_of(
-            self
-        ).live()
         articles = ArticlePage.objects.child_of(self)
         context["articles"] = _articles_including_drafts_for_editor(
             articles, self, request.user
@@ -440,7 +435,6 @@ class ArticleIndexPage(
     parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = [
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.StudentUnionCategoryPage",
         "ifi_home_app.ToolPage",
         "ifi_home_app.ArticlePage",
     ]
@@ -454,9 +448,6 @@ class ArticleIndexPage(
         context["main_categories"], context["seasonal_categories"] = (
             _split_categories_by_season(categories)
         )
-        context["union_categories"] = StudentUnionCategoryPage.objects.child_of(
-            self
-        ).live()
         suggested_articles = ArticlePage.objects.descendant_of(self)
         context["suggested_articles"] = _articles_including_drafts_for_editor(
             suggested_articles, self, request.user

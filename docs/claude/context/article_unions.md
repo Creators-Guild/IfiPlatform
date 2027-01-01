@@ -1,6 +1,6 @@
 # models/article/unions.py — design notes
 
-Last updated: 2026-10-12
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/management/seed_dev_data/unions.py, ifiplatform/apps/ifi_home_app/models/article/unions.py
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -13,7 +13,15 @@ symbols) from the `models.article_models` compatibility shim, which in
 turn imports from this module — a module-level import the other way would
 be circular.
 
-## StudentUnionCategoryPage.union_groups
+## UnionIndexPage: the old name
+
+Called `StudentUnionCategoryPage` until migration 0172 (page tree release
+1), which renamed it with `RenameModel`: the content type kept its id, so
+pages, revisions and stored English needed no change. Older migrations
+still use the old name. 0172 also renames its four permissions, which
+Django's `RenameModel` leaves behind.
+
+## UnionIndexPage.union_groups
 
 Editor-curated groupings (e.g. "Faglige foreninger"/"Sosiale foreninger")
 shown above the automatic "All unions" listing. `get_context()`'s own
@@ -24,7 +32,7 @@ listing, the two are independent/additive, not a partition. Reuses
 `ArticlePage`'s own body) rather than a second, parallel way of picking a
 `UnionPage`.
 
-## StudentUnionCategoryPage.get_context
+## UnionIndexPage.get_context
 
 `program_unions`/`other_unions` are both automatic, not editor-curated:
 `program_unions` is every active union with `union_type="program"`;

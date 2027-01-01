@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from wagtail.models import Locale, Page
 
-from ifi_home_app.models.article.unions import StudentUnionCategoryPage, UnionPage
+from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.event.peoply import PeoplyUnionMismatch
 
 User = get_user_model()
@@ -35,7 +35,7 @@ def _make_union_category(**kwargs):
     kwargs.setdefault("title", "Studentforeninger")
     kwargs.setdefault("slug", "studentforeninger")
     kwargs.setdefault("locale", nb_locale)
-    category = StudentUnionCategoryPage(**kwargs)
+    category = UnionIndexPage(**kwargs)
     root.add_child(instance=category)
     category.save_revision().publish()
     return category
@@ -146,8 +146,7 @@ class CreateUnionPagesForMissingOrgsActionTests(TestCase):
         self.assertIsNone(mismatch.resolved_at)
 
     @patch("ifi_home_app.admin.get_organizations")
-    def test_without_a_sole_category_nothing_is_created(self, mock_get_orgs):
-        # No StudentUnionCategoryPage created at all -- ambiguous parent.
+    def test_without_a_union_index_nothing_is_created(self, mock_get_orgs):
         mock_get_orgs.return_value = [
             {"id": "org-1", "name": "New Org", "urlId": "neworg", "websiteUrl": None}
         ]

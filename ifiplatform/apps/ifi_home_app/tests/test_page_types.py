@@ -17,11 +17,12 @@ from django.utils import translation
 from wagtail.models import Page, Site
 
 from ifi_home_app.management.check_pages.page_html import PageHTML
-from ifi_home_app.models import ArticlePage
+from ifi_home_app.models import ArticleIndexPage, ArticlePage
 from ifi_home_app.models.article.pages import ARTICLE_ORDER, get_section_index
-from ifi_home_app.models.article.unions import UnionPage
+from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.article_models import CategoryPage
-from ifi_home_app.models.event.pages import EventPage
+from ifi_home_app.models.event.pages import EventIndexPage, EventPage
+from ifi_home_app.models.site_root import SiteRootPage
 from ifi_home_app.translation.english_overlay import english
 
 HOSTS = {"testserver"}
@@ -72,6 +73,37 @@ class PageTypeTests(TestCase):
                     html = self._read(self._url(page, lang))
                     self.assertEqual(
                         html.breadcrumbs, self._expected_breadcrumbs(page, lang)
+                    )
+
+    def test_each_page_type_only_goes_where_it_belongs(self):
+        site_root = SiteRootPage.objects.get()
+        info = get_section_index("info_articles")
+        category = CategoryPage.objects.child_of(info).first()
+        union_index = UnionIndexPage.objects.get()
+        self.assertEqual(union_index.get_parent().pk, site_root.pk)
+        self.assertEqual(EventIndexPage.objects.get().get_parent().pk, site_root.pk)
+        allowed = {
+            Page.get_first_root_node(): [],  # the site root exists already
+            site_root: [ArticleIndexPage],  # the event and union index exist
+            info: [CategoryPage, ArticlePage],
+            category: [CategoryPage, ArticlePage],
+            union_index: [UnionPage],
+        }
+        page_types = [
+            SiteRootPage,
+            ArticleIndexPage,
+            EventIndexPage,
+            UnionIndexPage,
+            CategoryPage,
+            ArticlePage,
+            UnionPage,
+        ]
+        for parent, expected in allowed.items():
+            for page_type in page_types:
+                with self.subTest(parent=parent.title, page_type=page_type.__name__):
+                    self.assertEqual(
+                        page_type.can_create_at(parent.specific),
+                        page_type in expected,
                     )
 
     def test_category_pages_list_their_articles_and_subcategories(self):

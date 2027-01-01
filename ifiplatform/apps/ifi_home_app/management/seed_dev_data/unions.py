@@ -1,7 +1,8 @@
-"""Student-union seeding: the two demo unions under Sosialt, and the
-Fadderuke-hosting union roster used by events.py's sub-event seeding."""
+"""Student-union seeding: the union index under the site root with the
+demo unions, and the Fadderuke-hosting union roster used by events.py's
+sub-event seeding."""
 
-from ifi_home_app.models.article_models import StudentUnionCategoryPage, UnionPage
+from ifi_home_app.models.article_models import UnionIndexPage, UnionPage
 
 from .constants import (
     FADDERUKE_UNION_PEOPLY_IDS,
@@ -11,10 +12,10 @@ from .constants import (
 
 
 class UnionSeedMixin:
-    def _seed_student_unions(self, sosialt_category, nb_locale, seed_image):
+    def _seed_student_unions(self, site_root, nb_locale, seed_image):
         union_category = self._get_or_create_page(
-            sosialt_category,
-            StudentUnionCategoryPage,
+            site_root,
+            UnionIndexPage,
             "Studentforeninger",
             nb_locale,
         )
@@ -78,13 +79,12 @@ class UnionSeedMixin:
 
     def _seed_fadderuke_unions(self, nb_locale, seed_image):
         """Creates the minimal UnionPage per name in FADDERUKE_UNION_SPECS
-        (as children of the same Studentforeninger category Testforening
-        1/2 live under), for FADDERUKE_SUB_EVENT_UNIONS to link sub-events
+        (as children of the same union index Testforening 1/2 live under), for FADDERUKE_SUB_EVENT_UNIONS to link sub-events
         to via EventPage.related_unions. Returns {title: nb UnionPage}.
 
         Navet alone also gets a full sitting_members spread plus fake
         contact/social data -- see docs/claude/context/article_unions.md."""
-        union_category = StudentUnionCategoryPage.objects.get(
+        union_category = UnionIndexPage.objects.get(
             slug="studentforeninger", locale=nb_locale
         )
         unions = {}

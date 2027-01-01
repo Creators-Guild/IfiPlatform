@@ -1,5 +1,5 @@
 """StreamField block factories for article body content and
-StudentUnionCategoryPage's union_groups -- leaves with no dependency on any
+UnionIndexPage's union_groups -- leaves with no dependency on any
 page model. Functions, not shared instances, since Wagtail block instances
 aren't safe to reuse across multiple StreamField/StreamBlock definitions.
 
@@ -96,7 +96,7 @@ def union_card_block():
 
 def union_group_block():
     """One titled group of union cards (see
-    StudentUnionCategoryPage.union_groups) -- used standalone or nested in
+    UnionIndexPage.union_groups) -- used standalone or nested in
     a "row" of several groups shown side by side."""
     return blocks.StructBlock(
         [

@@ -13,7 +13,7 @@ class SiteRootPage(Page):  # pylint: disable=too-many-ancestors
     subpage_types = [
         "ifi_home_app.ArticleIndexPage",
         "ifi_home_app.EventIndexPage",
-        "ifi_home_app.StudentUnionCategoryPage",
+        "ifi_home_app.UnionIndexPage",
     ]
     max_count = 1
     translated_fields = []  # never shown

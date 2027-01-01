@@ -31,7 +31,7 @@ without that second import Django would stop seeing the Peoply models and
 
 ## Shape
 
-`EventIndexPage -> EventPage`, same shape as `StudentUnionCategoryPage ->
+`EventIndexPage -> EventPage`, same shape as `UnionIndexPage ->
 UnionPage`. No `EditorModeMixin`/`BannerStyleMixin` on either page yet —
 unlike `ArticlePage`/`CategoryPage`, there's no on-page style panel for
 events to plug into; add it later if that changes. `TranslationWarningMixin`

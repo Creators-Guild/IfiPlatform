@@ -13,7 +13,7 @@ from django.urls import reverse
 from wagtail.models import Locale, Page
 
 from ifi_home_app.integrations.peoply_api import get_events
-from ifi_home_app.models.article.unions import StudentUnionCategoryPage, UnionPage
+from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.event.pages import EventIndexPage, EventPage
 from ifi_home_app.models.event.peoply import (
     PeoplyRemovedEvent,
@@ -74,7 +74,7 @@ def _make_union_category(**kwargs):
     kwargs.setdefault("title", "Studentforeninger")
     kwargs.setdefault("slug", "studentforeninger")
     kwargs.setdefault("locale", nb_locale)
-    category = StudentUnionCategoryPage(**kwargs)
+    category = UnionIndexPage(**kwargs)
     root.add_child(instance=category)
     category.save_revision().publish()
     return category

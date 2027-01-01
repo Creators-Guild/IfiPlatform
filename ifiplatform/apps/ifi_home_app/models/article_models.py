@@ -44,7 +44,7 @@ from .article.pages import (
     CategoryPage,
     get_section_index,
 )
-from .article.unions import StudentUnionCategoryPage, UnionPage
+from .article.unions import UnionIndexPage, UnionPage
 from .article.tools import ToolPage
 
 __all__ = [
@@ -74,7 +74,7 @@ __all__ = [
     "ArticlePage",
     "CategoryPage",
     "get_section_index",
-    "StudentUnionCategoryPage",
+    "UnionIndexPage",
     "UnionPage",
     "ToolPage",
 ]
