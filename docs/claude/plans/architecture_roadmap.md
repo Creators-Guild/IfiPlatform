@@ -88,7 +88,8 @@ articles soon, on the new content model. Target dates:
    release how-to. Done 2027-01-01.
 2. **Page tree release 1:** root page, unions and tools moved, category
    colour removed (by 3 January). Rehearse, deploy, run
-   `move_sections_to_root`, check the redirects and menus.
+   `move_sections_to_root`, check the redirects and menus. Done
+   2027-01-01.
 3. **Page tree release 2:** info and news index pages, `section` removed,
    "Siste nytt" flattened, old home tables deleted (by 5 January).
    Rehearse, deploy, run `flatten_news`, check the redirects and menus.
