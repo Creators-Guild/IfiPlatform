@@ -8,6 +8,10 @@ if there are any.
   check_pages --editor-check           also opens every page in the editor
                                        (rehearsal databases and tests only)
 
+With --compare and --editor-check, editor problems the saved run already
+had (it needs --editor-check too) are counted, not listed, and don't make
+it fail: a rehearsal shows what the release breaks, not old problems.
+
 Requests are made in this process with Django's test Client and no cache,
 so it can run on the live server without web traffic and without touching
 the visitors' cache. The saved report holds page text, addresses and
@@ -65,8 +69,13 @@ class Command(BaseCommand):
             self._sections(sections, before)
         else:
             self._broken_links(report)
-        if "editor_check" in report:
-            self._editor_check(report["editor_check"])
+        editor_findings, already = report.get("editor_check"), None
+        if editor_findings and before and "editor_check" in before:
+            editor_findings, already = editor_check.split_new(
+                before["editor_check"], editor_findings
+            )
+        if editor_findings:
+            self._editor_check(editor_findings, already)
         if options["save"]:
             Path(options["save"]).write_text(
                 json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"
@@ -74,8 +83,8 @@ class Command(BaseCommand):
             self.stdout.write(f"\nSaved to {options['save']}.")
 
         problems = report["errors"] or any(section.problem for section in sections)
-        if "editor_check" in report:
-            problems = problems or editor_check.problem_count(report["editor_check"])
+        if editor_findings:
+            problems = problems or editor_check.problem_count(editor_findings)
         if problems:
             raise CommandError("check_pages found problems (listed above).")
 
@@ -146,7 +155,9 @@ class Command(BaseCommand):
             for line in section.lines:
                 self.stdout.write(f"  {line}")
 
-    def _editor_check(self, findings):
+    def _editor_check(self, findings, already=None):
+        """`already`: per kind, how many findings the saved run had too
+        (see editor_check.split_new). None when not comparing."""
         self.stdout.write(f"\nEditor check: {findings['pages']} pages.")
         titles = {
             "edit_view_errors": "The edit view fails",
@@ -156,8 +167,18 @@ class Command(BaseCommand):
             "save_would_change": "Save would change the content",
             "unpublished_changes": "Unpublished changes (expected to differ; read anyway)",
         }
+        new = "new " if already is not None else ""
+        if already and any(already.values()):
+            counts = "; ".join(
+                f"{titles[kind].split(' (')[0]}: {count}"
+                for kind, count in already.items()
+                if count
+            )
+            self.stdout.write(
+                f"Already in the saved run, so not counted (listed there): {counts}."
+            )
         if not editor_check.problem_count(findings):
-            self.stdout.write(self.style.SUCCESS("No problems in the editor."))
+            self.stdout.write(self.style.SUCCESS(f"No {new}problems in the editor."))
         for kind, title in titles.items():
             if not findings[kind]:
                 continue

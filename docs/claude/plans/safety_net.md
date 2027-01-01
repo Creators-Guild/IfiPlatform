@@ -1,6 +1,6 @@
 # Safety net (Claude plan)
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 Part 1 of `architecture_roadmap.md`: the checks and the release routine
 that every risky change before semester start relies on (page tree
@@ -8,15 +8,26 @@ releases 1 and 2, the Editor mode switch-over). Decided with the project
 lead on 2026-12-30. Delete this file when the pieces below are merged and
 the release how-to is in `docs/operations/`.
 
-Status (2026-12-31): pieces 1–3 are committed on the branch
-`task/safetynet-before-big-changes` (94b8726, pull request 1), not merged
-yet. The code is in `management/check_pages/`. Pieces 4–6 are written on
-the same branch, not committed. Testing `rehearse.sh` (on a stand-in
-server with a seeded database) found a bug in piece 1: `check_pages` made
-plain-http requests, because the test Client's per-request `secure=False`
-wins over its https defaults. With `DEBUG=False` every page looped on the
-https redirect. Fixed in `fetch.py`, with a test (`FetcherTests`); the fix
-must be deployed before the dry run. Next: step 4's dry run, by the lead.
+Status (2027-01-01): pull request 1 (pieces 1–3, with the `fetch.py`
+https fix) is merged (#98) and deployed. Pull request 2 (pieces 4–6) is
+pushed, in review. The code is in `management/check_pages/`.
+
+The dry run (`bash ~/rehearse.sh main`, 4 minutes) worked end to end,
+restore included. Visitors: no errors, no changes. Editor check, all
+already on the live site:
+- 50 EventPages: the edit view crashed on `<br>` in `intro` (synced from
+  Peoply before d380cdc, 2026-10-01). Decided: fix, in every revision too
+  ("it's nice to have history"): migration `0170_fix_event_intro_br`,
+  with `tests/test_event_intro_br_migration.py`. Stored English is
+  unaffected: segments write both spellings as `<br/>`, same hash.
+- 2 ArticlePages with empty required fields: the lead fixed them by hand.
+- 24 pages with a revision older than the live page (Peoply fields and a
+  few others written live-only). Decided (option a): rehearsals count only
+  new editor problems. `rehearse.sh` runs `--editor-check` before too, and
+  `editor_check.split_new` matches by kind and page id, with no new field
+  or problem. The data itself is in `docs/to_fix.md`.
+Not committed yet. Next: rehearse the branch with 0170 (the 50 should
+disappear, visitors unchanged), then merge pull request 2.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `ifiplatform/`, `deploy/` or `docs/`.

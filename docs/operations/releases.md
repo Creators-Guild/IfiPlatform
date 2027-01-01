@@ -1,6 +1,6 @@
 # Releases
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 How to release a change that can't simply be undone: a migration that only
 goes forward (it moves pages, changes page types or rewrites stored
@@ -48,10 +48,10 @@ What it does:
    points at the copy and holds only the database login, so it has no keys
    for DeepL, Instagram, email or anything else, and nothing is sent
    anywhere.
-6. Runs `check_pages --save`: the site as it is today.
+6. Runs `check_pages --save --editor-check`: the site as it is today.
 7. Checks out the branch, installs it, runs `migrate` and the one-off
    command.
-8. Runs `check_pages --compare --editor-check`.
+8. Runs `check_pages --compare --editor-check`: what changed.
 9. Deletes the copy.
 
 It never changes the live folder, database, media or cache. It takes a few
@@ -69,15 +69,17 @@ These are problems, and must be fixed before the release:
 | Errors, New errors                    | A page crashes, or is missing                                  |
 | Pages that are gone, or moved, marked PROBLEM | The old address no longer leads anywhere. Add a redirect |
 | New broken links                      | A link in a page or a menu leads nowhere                       |
-| Editor check problems                 | A page can't be opened in the editor, its saved version differs from the live page, or saving it would fail or change it |
+| New editor check problems             | A page can't be opened in the editor, its saved version differs from the live page, or saving it would fail or change it |
 
 Read the rest too, and check that every change is one you planned: menu
 changes, pages with fewer images, text changes, breadcrumb changes and
 new pages.
 
-Errors that are already on the live site show up in step 6, before the
-branch is installed. They show up again in step 8, so fix them first or
-note them in [to_fix.md](../to_fix.md).
+Problems that are already on the live site show up in step 6, before the
+branch is installed. In step 8, editor problems that step 6 already had
+are only counted ("Already in the saved run"), so the ones the release
+causes stand out. Errors for visitors count again in step 8, so fix them
+first. Note the rest in [to_fix.md](../to_fix.md).
 
 Fix, push, and rehearse again until it is clean. The reports and the
 whole log are kept in `~/rehearsal/reports/<date>_<branch>/`. They hold

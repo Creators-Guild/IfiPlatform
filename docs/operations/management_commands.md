@@ -1,6 +1,6 @@
 # Custom manage.py commands
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 This project's own `manage.py` commands, beyond Django's built-in ones
 (`migrate`, `createsuperuser`, `test`, `makemessages`/`compilemessages`,
@@ -425,7 +425,9 @@ pages.
   whose edit view fails, whose latest revision differs from the live page,
   and pages that would fail to save or would change if an editor saved
   them. It writes to the database, so it refuses to run unless the
-  database name ends in `_rehearsal`, or in the tests.
+  database name ends in `_rehearsal`, or in the tests. With `--compare`,
+  problems that the saved run already had (if it used `--editor-check`
+  too) are only counted, not listed, and don't make it end with an error.
 
 Parts of a page that change on their own, such as opening hours, Instagram
 posts, upcoming events and "last synced" times, are marked with a

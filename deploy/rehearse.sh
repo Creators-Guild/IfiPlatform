@@ -10,9 +10,10 @@
 #   --use-latest  use the newest backup instead of taking a new one
 #
 # It restores a backup into a scratch database and media folder, runs
-# check_pages --save on the deployed commit, then checks out <branch>,
-# migrates, runs the one-off command (a manage.py command) and runs
-# check_pages --compare --editor-check. Reports and the log go to
+# check_pages --save --editor-check on the deployed commit, then checks out
+# <branch>, migrates, runs the one-off command (a manage.py command) and
+# runs check_pages --compare --editor-check, where only new editor problems
+# count. Reports and the log go to
 # ~/rehearsal/reports/. Everything runs in ~/rehearsal/ with its own
 # checkout, virtualenv and .env, against the database ifiplatform_rehearsal,
 # so the live folder, database, media and cache are never changed.
@@ -261,8 +262,8 @@ step "5/8 The deployed commit"
 write_env
 use_commit "$DEPLOYED"
 
-step "6/8 check_pages on the deployed commit"
-manage check_pages --save "$OUT/before.json" \
+step "6/8 check_pages on the deployed commit, with the editor check"
+manage check_pages --save "$OUT/before.json" --editor-check \
     || echo "(Problems on the deployed commit, listed above. They are on the live site already.)"
 [ -f "$OUT/before.json" ] || die "check_pages didn't save its report."
 
@@ -278,7 +279,7 @@ step "8/8 check_pages: compared with the deployed commit, and the editor check"
 if manage check_pages --compare "$OUT/before.json" --save "$OUT/after.json" --editor-check; then
     RAN_TO_THE_END=true
     echo
-    echo "Rehearsal clean: no errors and no problems in the editor."
+    echo "Rehearsal clean: no errors and no new problems in the editor."
     echo "Still read the changes above: are they the ones you expected?"
 else
     RAN_TO_THE_END=true
