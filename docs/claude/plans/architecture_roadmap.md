@@ -1,6 +1,6 @@
 # Architecture roadmap (Claude plan)
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 The big architecture changes planned in December 2026: what each part is,
 what it needs first, and when it happens, before and after semester start
@@ -32,7 +32,7 @@ semester start become contributor issues.
 
 | Part | What changes | Plan |
 | --- | --- | --- |
-| 1. Safety net | `check_pages`: opens every page in Norwegian and English, compares before and after, and checks that the Wagtail editor loads the same text visitors see. `deploy/rehearse.sh`: a rehearsal on a copy of production, on the server. Tests for what the page tree changes. Releases deployed by hand. Every deploy ends with `check_pages`. | `safety_net.md` |
+| 1. Safety net | `check_pages`: opens every page in Norwegian and English, compares before and after, and checks that the Wagtail editor loads the same text visitors see. `deploy/rehearse.sh`: a rehearsal on a copy of production, on the server. Tests for what the page tree changes. Releases deployed by hand. Every deploy ends with `check_pages`. | done 2027-01-01; how-to in `docs/operations/releases.md` |
 | 2. Page tree | One page type per job: `SiteRootPage`, `InfoIndexPage`, `NewsIndexPage`, `UnionIndexPage`, `ToolIndexPage`; `section` and the category colour removed; news one list; old home tables deleted. Two releases. | `page_tree_redesign.md` |
 | 3. React setup | Vite + django-vite, Node in CI, the dev container and (until Docker) the current server, one small example island to copy (the Editor mode switch). | `react_islands.md` |
 | 4. Editor mode | Named choices in one `styles` field, React panel, grid, hero image as a block. Replaces about 7,400 lines. All of it before semester start (user, 2026-12-30). | `editor_mode_redesign.md` |
@@ -85,7 +85,7 @@ articles soon, on the new content model. Target dates:
 
 1. **Safety net** (by 31 December): `check_pages` with the editor check,
    the tests, `deploy/rehearse.sh` and one dry run on the server, the
-   release how-to.
+   release how-to. Done 2027-01-01.
 2. **Page tree release 1:** root page, unions and tools moved, category
    colour removed (by 3 January). Rehearse, deploy, run
    `move_sections_to_root`, check the redirects and menus.
@@ -151,7 +151,7 @@ slip: union, category and index pages are where many issues land.
 
 - One part at a time in production. Every risky migration is rehearsed on a
   production copy first (`deploy/rehearse.sh`) and released by hand, as in
-  `safety_net.md`.
+  `docs/operations/releases.md`.
 - Updates its human docs, the `docs/claude/context` notes it touches, and
   `to_fix.md`, in the same pull request.
 - Where it adds a pattern, it ends with a short how-to for contributors:
@@ -171,7 +171,6 @@ Wait with these; a part fixes them or rewrites the code they're in:
 | Editor mode On/Off label always English | React setup (the first island is the switch) |
 | `save_banner_style` says "auto"; banner style rows never cleaned up | Banners |
 | The page tree entry; `section` help text; union groups show retired unions; two union headings in Norwegian; template comments about union and tool cards | Page tree |
-| Tool card markup is copied | Page tree release 1 (the tool cards leave category pages) |
 | Most Peoply events at Escape don't count as events at Escape | Location pages (the "Place" field replaces matching by name) |
 | Move the real site to Docker; limited server access; uploads over 1 MB fail; Gunicorn's 30-minute timeout | Production on Docker |
 | Tidy the link fields in the menu group editor; menus aren't cached | Home page menus |
@@ -194,7 +193,7 @@ Asked when the part starts. My recommendation first.
 
 - **Safety net:** all decided 2026-12-30 (rehearsals on the server, releases
   deployed by hand, text only, the editor check with a save test,
-  `check_pages` after every deploy), see `safety_net.md`.
+  `check_pages` after every deploy). Done; see `docs/operations/releases.md`.
 - **Page tree:** all decided 2026-12-30, see `page_tree_redesign.md`.
 - **React setup:** all decided 2026-12-30, see `react_islands.md`:
   TypeScript; translations through props; built in CI and the dev

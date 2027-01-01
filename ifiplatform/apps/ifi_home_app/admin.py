@@ -17,7 +17,7 @@ from .integrations.peoply_api import (
 )
 from .models import StudentUnion
 from .models.instagram import InstagramSyncLog
-from .models.article.unions import StudentUnionCategoryPage, UnionPage
+from .models.article.unions import UnionIndexPage, UnionPage
 from .models.event.peoply import (
     PeoplyOrgsWithoutUnion,
     PeoplyRemovedEvent,
@@ -284,20 +284,14 @@ class PeoplyOrgsWithoutUnionAdmin(_PeoplyUnionMismatchAdmin):
         # ever bubbling a stack trace to a 500 page.
         try:
             nb_locale = Locale.objects.get(language_code="nb")
-            categories = StudentUnionCategoryPage.objects.live().filter(
-                locale=nb_locale
-            )
-            count = categories.count()
-            if count != 1:
+            parent = UnionIndexPage.objects.live().first()
+            if parent is None:
                 self.message_user(
                     request,
-                    f"Can't auto-create: expected exactly one live nb StudentUnionCategoryPage, "
-                    f"found {count}. Use `python manage.py check_peoply_union_matches "
-                    "--create-missing --parent-slug ...` instead.",
+                    "Can't auto-create: there is no live union index page.",
                     level=messages.ERROR,
                 )
                 return
-            parent = categories.first()
             orgs_by_id = {org["id"]: org for org in get_organizations()}
         except (requests.RequestException, Locale.DoesNotExist) as exc:
             self.message_user(

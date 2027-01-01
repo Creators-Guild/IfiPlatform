@@ -4,7 +4,7 @@
 {% block title %}{{ page.title }}{% endblock %}
 
 {% block section_css %}
-    {% include "css_links/studentunion_category.html" %}
+    {% include "css_links/union_index.html" %}
 {% endblock section_css %}
 
 {% block page_css %}
@@ -39,7 +39,7 @@
         {% if page.general_info %}<div class="general-info">{{ page.general_info|richtext }}</div>{% endif %}
 
         {% comment %}
-        Editor-curated groups (StudentUnionCategoryPage.union_groups) --
+        Editor-curated groups (UnionIndexPage.union_groups) --
         each a titled section of hand-picked unions, reusing union_group.html
         (itself reusing union_card.html, same partial the "All active
         unions"/"Old, but not forgotten" listings below use, and the same
@@ -47,7 +47,7 @@
         additive to the full listings below, not a partition -- a union
         placed here still appears in one of those too (see get_context()'s
         own comment). "row" places several groups side by side
-        (.union-group-row in category_card.css) instead of each stacking
+        (.union-group-row in 05_objects/category_layout.css) instead of each stacking
         full-width on its own. Rendered in two passes ("row" blocks first,
         "group" blocks after the auto-computed Programspesifikke section
         below) so that section keeps its usual spot between the two,

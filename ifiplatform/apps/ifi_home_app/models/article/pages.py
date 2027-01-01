@@ -27,8 +27,6 @@ from ..page_mixins import (
     TranslationWarningMixin,
     editor_mode_allowed,
 )
-from .tools import ToolPage
-from .unions import StudentUnionCategoryPage
 from ...translation.english_overlay import EnglishPreviewMixin
 
 # The order article lists use. published_date is a date, so many articles
@@ -57,7 +55,7 @@ def get_section_index(section):
     return ArticleIndexPage.objects.live().filter(section=section).first()
 
 
-# Current tree: ArticleIndexPage -> CategoryPage -> ArticlePage
+# Tree: SiteRootPage -> ArticleIndexPage -> CategoryPage -> ArticlePage
 
 
 class ArticlePage(
@@ -141,24 +139,9 @@ class ArticlePage(
     parent_page_types = [
         "ifi_home_app.CategoryPage",
         "ifi_home_app.ArticleIndexPage",
+        "ifi_home_app.ToolIndexPage",
     ]
     subpage_types = []
-
-    @classmethod
-    def can_create_at(cls, parent):
-        """See docs/claude/context/article_pages.md (hub-index gating)."""
-        if not super().can_create_at(parent):
-            return False
-        if isinstance(parent, ArticleIndexPage):
-            return parent.section != "hub"
-        return True
-
-    @property
-    def category(self):
-        """The CategoryPage this article lives under, or None if it was
-        created directly under an ArticleIndexPage instead."""
-        parent = self.get_parent().specific
-        return parent if isinstance(parent, CategoryPage) else None
 
     @property
     def display_author_name(self):
@@ -309,19 +292,6 @@ class CategoryPage(
         help_text="Optional -- a short paragraph of general information about this category, shown below the intro.",
     )
 
-    COLOR_CHOICES = [
-        ("turq", "Turquoise"),
-        ("pink", "Pink"),
-        ("purple", "Purple"),
-    ]
-
-    color = models.CharField(
-        max_length=20,
-        choices=COLOR_CHOICES,
-        default="turq",
-        help_text="Accent color used for this category and its articles.",
-    )
-
     # blank = always shown ("main" category); set = shown only while today
     # falls within the range.
     active_from = models.DateField(
@@ -331,30 +301,17 @@ class CategoryPage(
     )
     active_until = models.DateField(null=True, blank=True)
 
-    show_nested_tools = models.BooleanField(
-        default=False,
-        help_text=(
-            "Show tools from every subcategory below this one here too "
-            "(children, grandchildren, ...), not just this category's own "
-            "direct tools."
-        ),
-    )
-
     content_panels = Page.content_panels + [
         FieldPanel("intro"),
         FieldPanel("general_info"),
-        FieldPanel("color"),
         FieldPanel("active_from"),
         FieldPanel("active_until"),
-        FieldPanel("show_nested_tools"),
     ]
 
     parent_page_types = ["ifi_home_app.ArticleIndexPage", "ifi_home_app.CategoryPage"]
     subpage_types = [
         "ifi_home_app.ArticlePage",
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.StudentUnionCategoryPage",
-        "ifi_home_app.ToolPage",
     ]
 
     @property
@@ -374,13 +331,6 @@ class CategoryPage(
     def is_visible(self):
         return not self.is_seasonal or self.is_currently_active
 
-    @property
-    def category_section(self):
-        """This category's section ('info_articles' or 'news'), inherited
-        from the nearest ArticleIndexPage ancestor."""
-        nearest_index = self.get_ancestors().type(ArticleIndexPage).specific().last()
-        return nearest_index.section if nearest_index else None
-
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)
@@ -390,19 +340,10 @@ class CategoryPage(
         context["main_subcategories"], context["seasonal_subcategories"] = (
             _split_categories_by_season(subcategories)
         )
-        context["union_categories"] = StudentUnionCategoryPage.objects.child_of(
-            self
-        ).live()
         articles = ArticlePage.objects.child_of(self)
         context["articles"] = _articles_including_drafts_for_editor(
             articles, self, request.user
         ).order_by(*ARTICLE_ORDER)
-        tools_query = (
-            ToolPage.objects.descendant_of(self)
-            if self.show_nested_tools
-            else ToolPage.objects.child_of(self)
-        )
-        context["tools"] = tools_query.live().order_by("title")
         return context
 
 
@@ -427,7 +368,6 @@ class ArticleIndexPage(
     SECTION_CHOICES = [
         ("info_articles", "Info articles"),
         ("news", "News"),
-        ("hub", "Hub (structural only, not a content section itself)"),
     ]
 
     section = models.CharField(
@@ -437,9 +377,7 @@ class ArticleIndexPage(
         help_text=(
             "Which part of the site this index (and the categories under it) "
             "belongs to - used to keep e.g. news categories out of the info-articles "
-            "sidemenu, and vice versa. Use 'Hub' for a purely structural index "
-            "whose children are other index pages (e.g. the top-level page holding "
-            "both the info-articles and news indexes)."
+            "sidemenu, and vice versa."
         ),
     )
 
@@ -449,13 +387,10 @@ class ArticleIndexPage(
         FieldPanel("section"),
     ]
 
+    parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = [
-        "ifi_home_app.ArticleIndexPage",
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.StudentUnionCategoryPage",
-        "ifi_home_app.ToolPage",
-        "ifi_home_app.EventIndexPage",
-        "ifi_home_app.ArticlePage",  # only actually creatable when not a "hub" -- see can_create_at()
+        "ifi_home_app.ArticlePage",
     ]
 
     def get_context(self, request, *args, **kwargs):
@@ -467,12 +402,8 @@ class ArticleIndexPage(
         context["main_categories"], context["seasonal_categories"] = (
             _split_categories_by_season(categories)
         )
-        context["union_categories"] = StudentUnionCategoryPage.objects.child_of(
-            self
-        ).live()
         suggested_articles = ArticlePage.objects.descendant_of(self)
         context["suggested_articles"] = _articles_including_drafts_for_editor(
             suggested_articles, self, request.user
         ).order_by(*ARTICLE_ORDER)[:4]
-        context["tools"] = ToolPage.objects.child_of(self).live().order_by("title")
         return context

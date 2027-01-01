@@ -4,37 +4,6 @@
     "sender_role": "sender_role",
     "title": "title"
   },
-  "ifi_home_app.ToolPage": {
-    "description": "description",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title"
-  },
-  "ifi_home_app.UnionPage": {
-    "activities": "activities",
-    "purpose": "purpose",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "sitting_members → member → availability_note": "sitting_members.*.availability_note",
-    "sitting_members → member → responsibilities → []": "sitting_members.*.responsibilities.*",
-    "sitting_members → member → role": "sitting_members.*.role",
-    "sitting_members → member → role_nickname": "sitting_members.*.role_nickname",
-    "title": "title",
-    "union_links → link → label": "union_links.*.label",
-    "vedtekter": "vedtekter"
-  },
-  "ifi_home_app.StudentUnionCategoryPage": {
-    "general_info": "general_info",
-    "intro": "intro",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title",
-    "union_groups → group → general_info": "union_groups.*.general_info",
-    "union_groups → group → title": "union_groups.*.title",
-    "union_groups → row → groups → [] → general_info": "union_groups.*.groups.*.general_info",
-    "union_groups → row → groups → [] → title": "union_groups.*.groups.*.title",
-    "union_groups → row → title": "union_groups.*.title"
-  },
   "ifi_home_app.ArticlePage": {
     "body → heading → text": "body.*.text",
     "body → image → alt_text": "body.*.alt_text",
@@ -62,6 +31,49 @@
   "ifi_home_app.ArticleIndexPage": {
     "general_info": "general_info",
     "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.UnionPage": {
+    "activities": "activities",
+    "purpose": "purpose",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "sitting_members → member → availability_note": "sitting_members.*.availability_note",
+    "sitting_members → member → responsibilities → []": "sitting_members.*.responsibilities.*",
+    "sitting_members → member → role": "sitting_members.*.role",
+    "sitting_members → member → role_nickname": "sitting_members.*.role_nickname",
+    "title": "title",
+    "union_links → link → label": "union_links.*.label",
+    "vedtekter": "vedtekter"
+  },
+  "ifi_home_app.UnionIndexPage": {
+    "general_info": "general_info",
+    "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title",
+    "union_groups → group → general_info": "union_groups.*.general_info",
+    "union_groups → group → title": "union_groups.*.title",
+    "union_groups → row → groups → [] → general_info": "union_groups.*.groups.*.general_info",
+    "union_groups → row → groups → [] → title": "union_groups.*.groups.*.title",
+    "union_groups → row → title": "union_groups.*.title"
+  },
+  "ifi_home_app.ToolPage": {
+    "description": "description",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.ToolIndexPage": {
+    "general_info": "general_info",
+    "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.SiteRootPage": {
     "search_description": "search_description",
     "seo_title": "seo_title",
     "title": "title"

@@ -1,6 +1,6 @@
 # Translation nudges (`translation/status.py`, `translation/nudge.py`)
 
-Last updated: 2026-10-13
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/translation/nudge.py, ifiplatform/apps/ifi_home_app/translation/status.py
 
 Context for future Claude sessions. Not a human-facing doc. Since the
@@ -41,4 +41,4 @@ is the plan's one banner rule.
 - **Explorer**: "Needs translation" listing button (status per row).
 - **Frontend editor mode**: `EditorModeMixin.translation_nudge(user)`
   (editors only), rendered by `info_articles/partials/translation_nudge.html`
-  on article, category, index and student-union category pages.
+  on article, category and index pages, and the union and tool indexes.

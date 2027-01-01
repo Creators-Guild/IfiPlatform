@@ -1,7 +1,7 @@
 # ifi_home_app migrations — gotchas
 
-Last updated: 2026-12-29
-Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py
+Last updated: 2027-01-01
+Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py, ifiplatform/apps/ifi_home_app/migrations/_page_type_swap.py, ifiplatform/apps/ifi_home_app/migrations/0171_site_root_page.py
 
 Lessons from real data-loss bugs in this app's migrations. The migrations
 listed above carry the full per-migration story in their own docstrings;
@@ -52,6 +52,33 @@ type alone and would double-wrap already-fixed blocks. 0090 is the example.
 Known leftover, not fixed: about 180 revisions still hold a `"box"` block
 type removed by `0077_unwrap_box_blocks`. It's the same latent bug shape.
 Fix it with the same pattern if it ever surfaces.
+
+## Changing a page's type: `_page_type_swap.py`
+
+For when one model's rows split into several page types (the hub became
+`SiteRootPage` in 0171; the news index becomes `NewsIndexPage` in page tree
+release 2). When a whole model becomes another, use `RenameModel` instead:
+the content type is renamed in place and nothing else changes.
+
+- Never recreate the page as a new type: stored English
+  (`SegmentTranslation`, content type + id), `EnglishSlug`,
+  `Site.root_page`, menu links, revisions and log entries point at its id.
+- The helper changes the type in every table that stores a page's
+  specific type next to its id (`TYPE_COLUMNS`), plus wagtail-localize's
+  `translationsource`, keyed by `translation_key`. These were found by
+  listing every table with a `content_type` column (2027-01-01). A new
+  Wagtail or app table that does the same must be added there.
+- Only rows with the old type change, so rows that store the base type
+  (`base_content_type`, `to_content_type` in the reference index) stay.
+- Revision JSON isn't touched: Wagtail takes the type from
+  `Revision.content_type` and ignores keys the new model lacks
+  (`with_content_json`), so old revisions still load and can be published.
+- Tables missing from the database are skipped: on a fresh test database
+  some Wagtail tables are created after this app's migrations, and they're
+  empty anyway.
+- The file name starts with `_`, so Django's migration loader skips it.
+- `tests/test_page_type_swap.py` checks revisions, log entries, stored
+  English, the English address of a child, the editor and a second run.
 
 ## Data-consolidating migrations are forward-only
 

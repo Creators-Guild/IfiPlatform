@@ -1,6 +1,6 @@
 # Page tree redesign (Claude plan)
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 Working plan for the to_fix.md entry "Redesign the page tree: one page
 type per job". Every choice below was made by the user on 2026-12-30
@@ -11,6 +11,31 @@ contributor issue for the news behaviour; Location pages are a part of
 their own in January (`architecture_roadmap.md`). Delete this file when
 release 2 is deployed and the Location pages section has moved into a plan
 of its own.
+
+Status (2027-01-01): release 1 started on branch `task/page_tree_redesign`,
+in steps:
+1. the swap helper, `SiteRootPage` and the hub swapped (0171): done
+2. unions: `UnionIndexPage` (0172), the union card gone: done
+3. tools: `ToolIndexPage` (0173), one flat list, no groups (the user's
+   choice, 2027-01-01; groups are a wish in `docs/wishlist.md`): done
+4. category colour removed (0174), with `category_section` and
+   `ArticlePage.category`, which had no readers left: done
+5. the one-off command `move_sections_to_root` and its test: done. A
+   menu link is removed instead of re-pointed when its group already
+   links the tool index (no double "Verktøy" entries). After the first
+   rehearsal (2027-01-01) the user decided the tool index may hold
+   articles too: "UIO Verktøy" has two (UiO Printer, Outlook), so the
+   command moves articles that sit next to a tool as well, and then all
+   three tool categories end up empty and are deleted.
+6. seed, docs and notes: done
+
+Next: rehearse with
+`bash /home/ubuntu/IfiPlatform/deploy/rehearse.sh task/page_tree_redesign move_sections_to_root`
+on the server, then release day (`docs/operations/releases.md`). After
+the command has run on production, delete it and its test.
+
+The helper updates more tables than listed below: see
+`docs/claude/context/migrations.md`.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `docs/` or `ifiplatform/`.
@@ -112,7 +137,8 @@ deleted after use.
 `on_delete=CASCADE` and `MenuGroup.link_page` is `SET_NULL`
 (`models/menus.py`). Before a command deletes an emptied category, it
 points every menu link and menu group heading at the new index page and
-prints what it changed. A deleted page gets no Wagtail redirect, so the
+prints what it changed. A link is removed instead if its group already
+links the new index. A deleted page gets no Wagtail redirect, so the
 command adds Norwegian and English redirects from its old addresses to the
 new index.
 
@@ -134,9 +160,9 @@ Models (`models/article/`, or wherever the folders part puts them later):
   `manage.py update_translation_snapshot`.
 - `ToolIndexPage` (new): intro, general_info, no banner until the Banners
   part (decided 2026-12-30); under `SiteRootPage`, once;
-  `subpage_types = ["ifi_home_app.ToolPage"]`. Shows the tools grouped by
-  a new `ToolPage.group` choice (like UiO tools and Ifi tools; the choices
-  come from the tool categories on production, checked before writing).
+  `subpage_types = ["ifi_home_app.ToolPage"]`. Shows every tool in one
+  list, by title. No groups (decided 2027-01-01): production has 5 tools
+  in "Ifi Verktøy", 1 in "UIO Verktøy" and 2 directly in "Verktøy".
   `ToolPage.parent_page_types = ["ifi_home_app.ToolIndexPage"]`.
 - `EventIndexPage.parent_page_types = ["ifi_home_app.SiteRootPage"]`,
   `max_count_per_parent = 1`.
@@ -155,8 +181,8 @@ The command `move_sections_to_root` (one-off), run after the deploy:
 1. move the union index under the root
 2. create the tool index under the root (Norwegian title "Verktøy"; the
    English title comes from the nightly translation or is set by hand)
-3. move every tool page under it, setting `group` from its old parent
-   category; print any tool whose category it can't map
+3. move every tool page under it, printing each tool's old category (so
+   the old split is in the release log if groups come later)
 4. point menu links at the tool index, delete the emptied tool categories,
    and add redirects for their old addresses (see above)
 
@@ -195,7 +221,7 @@ Tests:
 - tree rules: SiteRootPage, UnionIndexPage, ToolIndexPage and
   EventIndexPage only where allowed, only once
 - the command: redirects for old `/nb/` and `/en/` union, tool and tool
-  category addresses; menu links point at the tool index; tool groups set
+  category addresses; menu links point at the tool index; every tool moved
 - existing suites (union page, peoply, menus, crawl, seed) pass
 
 ## Release 2: info and news indexes, `section`, "Siste nytt", old home tables
@@ -208,9 +234,8 @@ Tests:
   CategoryPage. `ArticlePage` parents = InfoIndexPage, NewsIndexPage,
   CategoryPage.
 - Replace the `section` readers: `get_section_index("news")` (home view) →
-  `NewsIndexPage.objects.live().first()`; `category_section` (article
-  card) → the nearest index's type; then `RemoveField section` and
-  `get_section_index`.
+  `NewsIndexPage.objects.live().first()` (`category_section` went in
+  release 1); then `RemoveField section` and `get_section_index`.
 - Shared fields and template: a small abstract base for the two indexes
   (intro, general_info, banner style mixins); NewsIndexPage can reuse
   `article_index_page.html` until the news behaviour issue.
@@ -299,7 +324,7 @@ Gets a plan of its own when it starts; the decisions:
 
 ## Both releases
 
-- Forward-only migrations. Rehearse and release as in `safety_net.md`:
+- Forward-only migrations. Rehearse and release as in `docs/operations/releases.md`:
   `deploy/rehearse.sh <branch> <command>` until `check_pages` finds no
   errors (all old addresses work or redirect, English still shown, the
   editor check and its save test clean). Then release day: deploy by hand,

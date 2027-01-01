@@ -19,10 +19,10 @@ from django.utils import timezone
 
 from wagtail.models import Locale, Page
 
-from ifi_home_app.models import ArticleIndexPage, ArticlePage
+from ifi_home_app.models import ArticleIndexPage, ArticlePage, SiteRootPage
 from ifi_home_app.models.article_models import CategoryPage
 
-from .constants import CATEGORY_SPECS
+from .constants import CATEGORY_TITLES
 from .events import EventSeedMixin
 from .helpers import SeedHelpersMixin
 from .magazine import MagazineSeedMixin
@@ -52,8 +52,10 @@ class Command(
 ):
     help = (
         "Populates the local dev database with a dummy nb article tree "
-        "(index pages, categories, a test article per category, a student "
-        "union category with two unions, and a tool page) plus an admin/admin superuser, with "
+        "(index pages, categories, a test article per category, a union "
+        "index with three unions, and a tool index with two tools and an "
+        "article) plus an "
+        "admin/admin superuser, with "
         "English stored for each. "
         "Re-running is a no-op for anything that already exists."
     )
@@ -83,13 +85,7 @@ class Command(
 
         root = Page.get_first_root_node()
 
-        artikkler = self._get_or_create_page(
-            root,
-            ArticleIndexPage,
-            "Artikkler",
-            nb_locale,
-            section="hub",
-        )
+        artikkler = self._get_or_create_page(root, SiteRootPage, "Artikkler", nb_locale)
         self._set_default_site_root(artikkler)
         self._translate_page(artikkler)
 
@@ -112,13 +108,9 @@ class Command(
         )
         self._translate_page(info_articles)
 
-        for title, color in CATEGORY_SPECS:
+        for title in CATEGORY_TITLES:
             category = self._get_or_create_page(
-                info_articles,
-                CategoryPage,
-                title,
-                nb_locale,
-                color=color,
+                info_articles, CategoryPage, title, nb_locale
             )
             self._translate_page(category)
 
@@ -133,12 +125,11 @@ class Command(
             )
             self._translate_page(article)
 
-            if title == "Sosialt":
-                self._seed_student_unions(category, nb_locale, seed_image)
-            elif title == "Praktisk":
-                self._seed_tool(category, nb_locale, seed_image)
+            if title == "Praktisk":
                 self._seed_new_student_articles(category, nb_locale, seed_image)
 
+        self._seed_student_unions(artikkler, nb_locale, seed_image)
+        self._seed_tools(artikkler, nb_locale, seed_image)
         self._seed_events(artikkler, nb_locale, seed_image)
 
         self._seed_header_message(nb_locale)

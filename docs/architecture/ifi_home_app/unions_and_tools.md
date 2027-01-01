@@ -1,9 +1,9 @@
 # Student unions and tools
 
-Last updated: 2026-10-13
+Last updated: 2027-01-01
 
 How the student union pages and the tool pages are built: the page types,
-how they are listed on category pages, the cards that show them, and how a
+how they are listed, the cards that show them, and how a
 union is linked to Peoply so its events show up on its page. Read
 [overview.md](../overview.md) first for the page tree, and
 [frontend.md](../frontend.md) for how templates and CSS are loaded.
@@ -15,37 +15,37 @@ events and the Peoply sync in [events.md](events.md), and menus in
 
 | Page type | What a visitor sees | Example |
 | --- | --- | --- |
-| `StudentUnionCategoryPage` | A page listing every student union as a grid of round-logo cards, split into sections | "Studentforeninger" |
+| `UnionIndexPage` | The union section: every student union as a grid of round-logo cards, split into sections | "Studentforeninger" |
 | `UnionPage` | One union: logo, contact links, purpose, activities, bylaws, board members, open positions, and its events | "Navet" |
+| `ToolIndexPage` | The tool section: every tool as one list of cards, sorted by title, then a few articles | "Verktøy" |
 | `ToolPage` | One useful tool made for IFI students: a picture, a description, screenshots and an "Open tool" button | a calendar or map website |
 
-All three are Wagtail pages, so editors create and translate them in the
+All four are Wagtail pages, so editors create and translate them in the
 Wagtail admin. The models are in `apps/ifi_home_app/models/article/`:
 
 | File | Holds |
 | --- | --- |
-| `unions.py` | `UnionPage` and `StudentUnionCategoryPage` |
-| `tools.py` | `ToolPage` |
+| `unions.py` | `UnionPage` and `UnionIndexPage` |
+| `tools.py` | `ToolPage` and `ToolIndexPage` |
 | `blocks.py` | `union_card_block()`, `union_group_block()` and `tool_card_block()` |
 
 ## Where they sit in the page tree
 
 ```
-ArticleIndexPage (info_articles)
-└── CategoryPage ("Sosialt")
-    ├── StudentUnionCategoryPage ("Studentforeninger")
-    │   └── UnionPage
+SiteRootPage
+├── UnionIndexPage ("Studentforeninger")
+│   └── UnionPage
+└── ToolIndexPage ("Verktøy")
     ├── ToolPage
-    └── CategoryPage
-        └── ToolPage
+    └── ArticlePage         about things that aren't tools, such as printers
 ```
 
-- `StudentUnionCategoryPage` may sit under an `ArticleIndexPage` or a
-  `CategoryPage`. It can only have `UnionPage` children.
-- `UnionPage` can only sit under a `StudentUnionCategoryPage`, and has no
-  children.
-- `ToolPage` may sit under an `ArticleIndexPage` or a `CategoryPage`, and
-  has no children.
+- `UnionIndexPage` and `ToolIndexPage` can only sit under the
+  `SiteRootPage`, and there is one of each.
+- `UnionPage` can only sit under the `UnionIndexPage`, and `ToolPage` only
+  under the `ToolIndexPage`. Neither has children.
+- The `ToolIndexPage` may also hold `ArticlePage`s, for things that aren't
+  tools themselves but belong with them, such as how to use the printers.
 
 These rules are the `parent_page_types` and `subpage_types` lists on each
 model.
@@ -58,7 +58,7 @@ model.
 | --- | --- |
 | `logo` | Shown on the page header and on the union's card |
 | `union_type` | `general` ("Open to everyone") or `program` ("Program-specific"). Shown as a badge, and decides which section the card lands in |
-| `status` | `active`, `retired` or `unknown`. Decides the section on the category page and adds an icon to the title |
+| `status` | `active`, `retired` or `unknown`. Decides the section on the union index and adds an icon to the title |
 | `email`, `website_url`, `social_links` | The "Contact" box in the sidebar |
 | `union_links` | Sign-up buttons at the top of the sidebar, each with its own label |
 | `purpose`, `activities`, `vedtekter`, `vedtekter_url` | The main text sections. `vedtekter` are the bylaws |
@@ -110,13 +110,13 @@ The other scripts on the page:
 | `js/union_core_sections.js` | Closes the `<details>` sections on first load on phones |
 | `js/union_position_info.js` | Opens and closes the info panel on a member card |
 
-## StudentUnionCategoryPage
+## UnionIndexPage
 
 ### How unions are listed
 
 `get_context()` takes the live child `UnionPage`s in the current language,
 sorted by title, and splits them. The template
-`info_articles/pages/studentunion_category_page.html` shows the sections in
+`info_articles/pages/union_index_page.html` shows the sections in
 this order:
 
 | Order | Section | Comes from |
@@ -159,19 +159,13 @@ The template is `info_articles/pages/tool_page.html`. `ToolPage` has no
 
 ### How tools are listed
 
-Both `ArticleIndexPage` and `CategoryPage` put a `tools` list in their
-context and show it under a "Tools" heading. The code is in
-`models/article/pages.py`, next to the rest of those pages
-(see [articles.md](articles.md)).
-
-- An index page lists only its own child tools.
-- A category page lists its own child tools. If the editor ticks
-  `show_nested_tools`, it lists every tool anywhere below it instead, and
-  those cards get an "In <subcategory>" label.
-
-Union categories are listed on the same pages: a `StudentUnionCategoryPage`
-child shows up as a purple category card next to the normal
-subcategories.
+`ToolIndexPage.get_context()` puts every live tool under it in a `tools`
+list, sorted by title, and `info_articles/pages/tool_index_page.html` shows
+them as tool cards under the `intro` and `general_info` text. There are no
+groups: it is one list. Below the tools come the articles under it, as
+article cards, newest first, the same way a category page lists its
+articles (editors also see drafts). Category and index pages don't list
+tools. To point to a tool from an article, use the "Tool Card" block.
 
 ## Cards
 
@@ -180,16 +174,12 @@ each have one.
 
 | Card | Partial | CSS | Used on |
 | --- | --- | --- | --- |
-| Union card | `info_articles/partials/union_card.html` | `06_components/cards/union_card.css` | the union category page, event pages, and the "Student Union Card" block in an article |
-| Tool card | `info_articles/partials/tool_card.html` | `06_components/cards/tool_card.css` | the "Tool Card" block in an article |
+| Union card | `info_articles/partials/union_card.html` | `06_components/cards/union_card.css` | the union index, event pages, and the "Student Union Card" block in an article |
+| Tool card | `info_articles/partials/tool_card.html` | `06_components/cards/tool_card.css` | the tool index, and the "Tool Card" block in an article |
 
 The union card shows the logo (or an empty circle), the title and a badge.
 A retired union's badge says "Closed" and the card gets the
 `union-card--retired` class.
-
-The index and category templates don't include `tool_card.html`. They write
-the same tool card markup inline in the page template. If you change the
-card, change it in all three places.
 
 The article blocks (`union_card_block()` and `tool_card_block()`) are
 `PageChooserBlock`s. How they fit into the article body is in
@@ -203,8 +193,9 @@ in `apps/ifi_home_app/`.
 
 | Page | Template | CSS list | Main CSS |
 | --- | --- | --- | --- |
-| `StudentUnionCategoryPage` | `templates/info_articles/pages/studentunion_category_page.html` | `css_links/studentunion_category.html` | `05_objects/category_layout.css`, `06_components/cards/union_card.css` |
+| `UnionIndexPage` | `templates/info_articles/pages/union_index_page.html` | `css_links/union_index.html` | `05_objects/category_layout.css`, `06_components/cards/union_card.css` |
 | `UnionPage` | `templates/info_articles/pages/union_page.html` | `css_links/union.html` | `05_objects/union_layout.css`, `06_components/union/*.css` |
+| `ToolIndexPage` | `templates/info_articles/pages/tool_index_page.html` | `css_links/category.html` | `05_objects/category_layout.css`, `06_components/cards/tool_card.css` |
 | `ToolPage` | `templates/info_articles/pages/tool_page.html` | `css_links/tool.html` | `05_objects/tool_layout.css`, `06_components/tool/*.css` |
 
 The side-by-side layout of editor rows (`.union-group-row`) is in
@@ -274,7 +265,8 @@ run only calls out what is new or fixed:
 
 The lists are in the Django admin and only superusers see them. From the
 "Peoply organizations without a site union" list, a superuser can create
-draft `UnionPage`s. The command does the same with `--create-missing`.
+draft `UnionPage`s under the union index. The command does the same with
+`--create-missing`.
 Either way the new page is a draft with `status = "unknown"`, for an
 editor to fill in and publish.
 
@@ -290,11 +282,11 @@ Paths are in `apps/ifi_home_app/`.
 | If you want to… | Look at |
 | --- | --- |
 | Add a field to a union or tool | `models/article/unions.py` or `tools.py`, then `makemigrations` |
-| Change which sections the union category shows | `StudentUnionCategoryPage.get_context()` and `studentunion_category_page.html` |
+| Change which sections the union index shows | `UnionIndexPage.get_context()` and `union_index_page.html` |
 | Change what editors can put in a union group | `union_group_block()` in `models/article/blocks.py` |
 | Change the look of a union card | `templates/info_articles/partials/union_card.html`, `static/css/06_components/cards/union_card.css` |
-| Change the look of a tool card | `tool_card.html`, the tool loop in `article_index_page.html` and `article_category_page.html`, and `tool_card.css` |
-| Change which tools a category lists | `CategoryPage.get_context()` in `models/article/pages.py` |
+| Change the look of a tool card | `templates/info_articles/partials/tool_card.html`, `static/css/06_components/cards/tool_card.css` |
+| Change how the tool index lists tools | `ToolIndexPage.get_context()` in `models/article/tools.py` and `tool_index_page.html` |
 | Change a union's board member cards | `templates/info_articles/partials/union_position_card.html`, `06_components/union/union_member_card.css` |
 | Change when the union calendar shows | `UnionPage.get_context()` and `CALENDAR_AUTO_MIN_EVENTS` |
 | Change which events count as a union's | `_tags_union()`, `upcoming_events_for_union()` and `events_for_union_between()` in `models/event/queries.py` |

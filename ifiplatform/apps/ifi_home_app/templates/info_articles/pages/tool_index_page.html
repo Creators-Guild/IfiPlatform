@@ -1,0 +1,41 @@
+{% extends "home_base.html" %}
+{% load i18n wagtailcore_tags %}
+
+{% block title %}{{ page.title }}{% endblock %}
+
+{% block section_css %}
+    {% include "css_links/category.html" %}
+{% endblock section_css %}
+
+{% block sidemenu %}
+    {% include "partials/sidemenu/sidemenu.html" %}
+{% endblock sidemenu %}
+
+{% block maincontent %}
+    {% include "info_articles/partials/article_breadcrumbs.html" %}
+    {% include "info_articles/partials/translation_nudge.html" %}
+    <div class="category-page">
+        <h1>{{ page.title }}</h1>
+
+        {% if needs_translation %}
+            <div class="article-meta">
+                {% include "info_articles/partials/translation_warning.html" %}
+            </div>
+        {% endif %}
+
+        {% if page.intro %}<div class="intro">{{ page.intro|richtext }}</div>{% endif %}
+        {% if page.general_info %}<div class="general-info">{{ page.general_info|richtext }}</div>{% endif %}
+
+        <div class="tool-grid">
+            {% for tool in tools %}
+                {% include "info_articles/partials/tool_card.html" with tool=tool %}
+            {% endfor %}
+        </div>
+
+        <div class="newsbar-layout">
+            {% for article in articles %}
+                {% include "info_articles/partials/article_card.html" with article=article %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock maincontent %}

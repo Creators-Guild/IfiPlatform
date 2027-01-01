@@ -61,12 +61,6 @@
   overflow-wrap: break-word;
 }
 
-.tool-card-category {
-  font-size: 0.7rem;
-  color: var(--color-text-muted);
-  opacity: 0.8;
-}
-
 .tool-card-maker {
   font-size: 0.75rem;
   color: var(--color-text-muted);

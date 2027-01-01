@@ -1,6 +1,6 @@
 # docs/
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 Project documentation beyond the main [README.md](../README.md). Each
 folder holds one kind of document. When you add a new doc, put it in the
@@ -200,8 +200,8 @@ nobody can recover without them.
   pages vs snippets vs plain Django models, the page tree and
   `subpage_types`, StreamField blocks, `translated_fields`, `wagtail_hooks.py`, and how
   to add a new page type from start to finish. Also why an app prefix
-  hides a page with the same slug, and why the hub page is never shown on
-  its own.
+  hides a page with the same slug, and why the site root page is never shown
+  on its own.
 - [x] `architecture/shared/translations.md`: the Norwegian/English workflow
   end to end: English on top of the Norwegian pages, DeepL and its
   glossary, `makemessages`/`compilemessages`.

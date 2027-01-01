@@ -1,6 +1,6 @@
 # Card CSS — shared patterns + category/tool cards
 
-Last updated: 2026-09-22
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/static/css/06_components/cards/category_card.css, ifiplatform/apps/ifi_home_app/static/css/06_components/cards/tool_card.css
 
 Covers `ifi_home_app/static/css/06_components/cards/category_card.css` and
@@ -66,7 +66,3 @@ the card's `overflow: hidden` from `card_base.css`.
 - `.tool-card-image` uses `aspect-ratio: 16 / 9`, not a fixed height, so it
   scales with the card's width (a fixed 9rem height used to distort/
   over-crop at narrow `width_rem` values or the 100% mobile width).
-- `.tool-card-category` shows the tool's direct parent category
-  (`tool.get_parent.title`) — needed once `CategoryPage.show_nested_tools`
-  (`article_models.py`) flattens tools from several subcategories into one
-  grid.

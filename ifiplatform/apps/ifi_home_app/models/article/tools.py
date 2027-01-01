@@ -1,4 +1,5 @@
-"""ToolPage -- fully standalone, no cross-references to any other page type."""
+"""ToolPage and ToolIndexPage, the page listing every tool and the
+articles about using them (printers, email)."""
 
 from django.db import models
 from wagtail.admin.panels import FieldPanel
@@ -6,7 +7,8 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.models import Page
 
-from ..page_mixins import TranslationWarningMixin
+from .pages import ARTICLE_ORDER, ArticlePage, _articles_including_drafts_for_editor
+from ..page_mixins import EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 
 
@@ -62,5 +64,39 @@ class ToolPage(
         FieldPanel("preview_images"),
     ]
 
-    parent_page_types = ["ifi_home_app.ArticleIndexPage", "ifi_home_app.CategoryPage"]
+    parent_page_types = ["ifi_home_app.ToolIndexPage"]
     subpage_types = []  # tool pages have no children
+
+
+class ToolIndexPage(
+    EnglishPreviewMixin, EditorModeMixin, TranslationWarningMixin, Page
+):  # pylint: disable=too-many-ancestors
+    """The section listing every tool, and articles about things that
+    aren't tools themselves (printers, email), under the site root."""
+
+    template = "info_articles/pages/tool_index_page.html"
+    translated_fields = ["intro", "general_info"]
+
+    intro = RichTextField(blank=True)
+    general_info = RichTextField(
+        blank=True,
+        help_text="Optional -- a short paragraph of general information about the tools, shown below the intro.",
+    )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("intro"),
+        FieldPanel("general_info"),
+    ]
+
+    parent_page_types = ["ifi_home_app.SiteRootPage"]
+    subpage_types = ["ifi_home_app.ToolPage", "ifi_home_app.ArticlePage"]
+    max_count_per_parent = 1
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        context["translation_nudge"] = self.translation_nudge(request.user)
+        context["tools"] = ToolPage.objects.child_of(self).live().order_by("title")
+        context["articles"] = _articles_including_drafts_for_editor(
+            ArticlePage.objects.child_of(self), self, request.user
+        ).order_by(*ARTICLE_ORDER)
+        return context

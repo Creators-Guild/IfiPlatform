@@ -44,8 +44,8 @@ from .article.pages import (
     CategoryPage,
     get_section_index,
 )
-from .article.unions import StudentUnionCategoryPage, UnionPage
-from .article.tools import ToolPage
+from .article.unions import UnionIndexPage, UnionPage
+from .article.tools import ToolIndexPage, ToolPage
 
 __all__ = [
     "BOX_COLOR_CHOICES",
@@ -74,7 +74,8 @@ __all__ = [
     "ArticlePage",
     "CategoryPage",
     "get_section_index",
-    "StudentUnionCategoryPage",
+    "UnionIndexPage",
     "UnionPage",
+    "ToolIndexPage",
     "ToolPage",
 ]

@@ -96,5 +96,5 @@
 
 .toc-modal-list a:hover {
   color: var(--color-text-muted);
-  border-bottom-color: var(--accent-color, var(--color-text-muted));
+  border-bottom-color: var(--accent-color, var(--color-accent));
 }

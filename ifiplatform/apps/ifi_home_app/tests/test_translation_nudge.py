@@ -43,9 +43,7 @@ class TranslationNudgeTests(TestCase):
         )
 
     def _page(self, parent, title):
-        page = ArticleIndexPage(
-            locale=self.nb, title=title, slug=title.lower(), section="hub"
-        )
+        page = ArticleIndexPage(locale=self.nb, title=title, slug=title.lower())
         parent.add_child(instance=page)
         page.save_revision().publish()
         return Page.objects.get(pk=page.pk).specific

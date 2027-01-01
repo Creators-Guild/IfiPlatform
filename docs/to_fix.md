@@ -23,8 +23,8 @@ When you create an issue for one, delete it here. Paths are inside
   contents always jumps to the first one. Where: `_iter_toc_entries()` in
   `models/article/blocks.py`. Fix: add `-2`, `-3` to repeated ids.
 - [ ] **Hand-picked union groups show retired and unpublished unions.**
-  The `union_groups` cards on a `StudentUnionCategoryPage` aren't filtered
-  for live or status. Where: `StudentUnionCategoryPage.get_context()`
+  The `union_groups` cards on the `UnionIndexPage` aren't filtered
+  for live or status. Where: `UnionIndexPage.get_context()`
   in `models/article/unions.py`.
 - [ ] **`--after` is read as midnight UTC**, not Oslo midnight. Where:
   `management/commands/sync_peoply_events.py`.
@@ -62,42 +62,37 @@ When you create an issue for one, delete it here. Paths are inside
 
 ## Features
 
-- [ ] **Redesign the page tree: one page type per job.** Today
-  `ArticleIndexPage` is the site root ("hub"), the info index and the news
-  index, told apart by its `section` field, and student unions and tools
-  sit inside the info articles although they are lists of their own. The
-  goal (decided December 2026):
+- [ ] **Finish the page tree: one page type per job.** The root, the
+  union and tool sections and the removal of the category colour are done.
+  `ArticleIndexPage` is still both the info index and the news index, told
+  apart by its `section` field. The goal (decided December 2026):
   ```
-  SiteRootPage           the site root; never shown
-  ├── InfoIndexPage      once
+  SiteRootPage           the site root; never shown        done
+  ├── InfoIndexPage      once                              to do
   │   ├── CategoryPage   folders, can nest
   │   └── ArticlePage
-  ├── NewsIndexPage      once; news is one list of articles
-  ├── EventIndexPage     once (as today)
-  ├── UnionIndexPage     once; replaces StudentUnionCategoryPage
-  ├── ToolIndexPage      once; replaces the "Verktøy" categories
+  ├── NewsIndexPage      once; news is one list of articles   to do
+  ├── EventIndexPage     once                              done
+  ├── UnionIndexPage     once                              done
+  ├── ToolIndexPage      once                              done
   └── LocationIndexPage  once; places, added later (see below)
   ```
-  What it involves:
-  - **Wagtail can't change a page's type**, and recreating the index
-    pages would give them new ids. Stored English (`SegmentTranslation`,
-    keyed by content type + id), `EnglishSlug`, `Site.root_page`, menu
-    links and page choosers all point at those ids. So the types are
-    swapped in place by forward-only data migrations, rehearsed on a copy
-    of the production database with a backup taken first.
-  - **Pages move** (unions, tools, the articles in "Siste nytt") with
-    one-off commands after the deploy, so Wagtail creates redirects in
+  What is left:
+  - **New types for the two indexes.** The news index's type is swapped
+    in place (with `migrations/_page_type_swap.py`, like the site root),
+    so it keeps its id, and `ArticleIndexPage` is renamed
+    `InfoIndexPage`. Forward-only data migrations, rehearsed on a copy of
+    the production database first (see
+    [releases.md](operations/releases.md)).
+  - **The articles in "Siste nytt" move** to the news index with a
+    one-off command after the deploy, so Wagtail creates redirects in
     both languages. Menu links are deleted together with the page they
-    point at, so the commands point them at the new index pages before
-    removing an emptied category.
-  - **Removed:** `section` and everything that reads it; the purple union
-    card on category pages; `CategoryPage.color` (pages use the site's
-    accent colour); `show_nested_tools`; the old home tables `NewsItem`,
-    `StudentUnion` and `IfiTool` with the dummy data the home page creates.
-  - **Two releases:** first the root, unions, tools and the colour; then
-    the info and news indexes, `section`, "Siste nytt" and the old home
-    tables.
-  - **After them, as issues:** news is current for 30 days (or until an
+    point at, so the command points them at the news index before it
+    removes the emptied category.
+  - **Removed:** `section` and everything that reads it; the old home
+    tables `NewsItem`, `StudentUnion` and `IfiTool` with the dummy data
+    the home page creates.
+  - **After that, as issues:** news is current for 30 days (or until an
     optional "Show until" date) and then moves to an "Earlier news" list;
     an "Also show in" field so an article can show in more categories.
   - **Location pages** (one page per place, with opening hours and
@@ -105,8 +100,7 @@ When you create an issue for one, delete it here. Paths are inside
     work.
   - Update `seed_dev_data`, the menus, the dashboard guide
     (`templates/wagtailadmin/home/guide.html` describes the tree), and
-    `overview.md`, `articles.md`, `unions_and_tools.md`, `menus.md`,
-    `events.md`, `opening_hours.md`.
+    `overview.md`, `articles.md`, `menus.md`, `opening_hours.md`.
 
 - [ ] **Tidy the link fields in the menu group editor.** (The broken
   "Links" panel was fixed by renaming `prefix` to `label_prefix`.) Each
@@ -203,12 +197,6 @@ those features launch.
 - [ ] **Menus aren't cached.** `get_menu()` makes several queries per group
   and per link, on every page, three times on the home page. Only worth
   doing if pages feel slow. Where: `models/menus.py`.
-- [ ] **Tool card markup is copied.** `article_index_page.html` and
-  `article_category_page.html` write the tool card inline instead of
-  including `info_articles/partials/tool_card.html` (the category version
-  adds an "In <subcategory>" label). Fix: give the partial an optional
-  label and include it.
-
 ## Translations
 
 - [ ] **Every page says it's in English.**
@@ -231,7 +219,7 @@ those features launch.
   needs its own index of the translated text.
 - [ ] **Two union headings are Norwegian in the code.** "Programspesifikke
   foreninger" and "Andre foreninger" are Norwegian `{% trans %}` strings in
-  `studentunion_category_page.html`, while every other heading is English.
+  `union_index_page.html`, while every other heading is English.
 
 ## Out-of-date comments and help texts
 
@@ -246,10 +234,6 @@ those features launch.
   `article_layout.css`, `article_header.css` and `page_title.css`).
 - [ ] `save_banner_style` says blank or 0 means "auto". There is no auto;
   blank falls back to a fixed default.
-- [ ] Template comments say `.union-group-row` is in `category_card.css`
-  (it's in `05_objects/category_layout.css`), and the union and tool card
-  partials point to `article_models.py` (the blocks are in
-  `models/article/blocks.py`).
 - [ ] Some admin and model docstrings say "three" Peoply mismatch proxies;
   there are four.
 

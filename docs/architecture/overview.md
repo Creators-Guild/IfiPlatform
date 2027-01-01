@@ -1,6 +1,6 @@
 # Architecture overview
 
-Last updated: 2026-12-15
+Last updated: 2027-01-01
 
 A map of how IfiPlatform fits together: which app does what, how pages are
 organized, and what happens between a browser request and the HTML that
@@ -279,27 +279,35 @@ types are in `apps/ifi_home_app/models/`.
 
 ```mermaid
 flowchart TD
-    hub["ArticleIndexPage (hub)"] --> info["ArticleIndexPage (info_articles)"]
-    hub --> news["ArticleIndexPage (news)"]
-    hub --> evidx["EventIndexPage"]
+    root["SiteRootPage"] --> info["ArticleIndexPage (info_articles)"]
+    root --> news["ArticleIndexPage (news)"]
+    root --> evidx["EventIndexPage"]
+    root --> uidx["UnionIndexPage"]
+    root --> tidx["ToolIndexPage"]
 
     info --> cat["CategoryPage"]
     cat --> art["ArticlePage"]
     cat --> subcat["CategoryPage"]
-    subcat --> tool1["ToolPage"]
-    cat --> tool2["ToolPage"]
-    cat --> ucat["StudentUnionCategoryPage"]
-    ucat --> union["UnionPage"]
 
     news --> ncat["CategoryPage"]
     ncat --> nart["ArticlePage"]
 
     evidx --> ev["EventPage"]
+    uidx --> union["UnionPage"]
+    tidx --> tool["ToolPage"]
+    tidx --> tart["ArticlePage"]
 ```
 
-- **(hub), (info_articles), (news)** are the index page's `section` field.
-- **The hub** is the site's root page. There is one, in Norwegian; English
-  is shown on the same pages (see [shared/translations.md](shared/translations.md)).
+- **SiteRootPage** is the site's root page ("Artikkler"). There is one, in
+  Norwegian; English is shown on the same pages (see
+  [shared/translations.md](shared/translations.md)). Visitors never see
+  it: it isn't in any address, opening it gives a 404 (the home page is a
+  Django view), and breadcrumbs leave it out.
+- **Sections:** each page straight under the root is one section of the
+  site, and each section exists once. Unions and tools are one flat list
+  each. The tool section also holds articles about things that aren't
+  tools themselves, such as the printers.
+- **(info_articles), (news)** are the index page's `section` field.
 - **CategoryPage** examples: "Sosialt", "Praktisk", and "Siste nytt"
   under news. Categories can be nested.
 - **EventPage** can hold sub-events (more `EventPage`s).
@@ -307,9 +315,9 @@ flowchart TD
 This is how the site is set up (the `seed_dev_data` command builds the same
 shape locally). The rules allow a bit more. For example, an `ArticlePage`
 may sit directly under an info or news index, but never directly under
-the hub. The `section` field on `ArticleIndexPage`
+the root. The `section` field on `ArticleIndexPage`
 tells the site which part an index is: the home page finds the news index
-by it, and breadcrumbs leave out the hub. Menus don't use it, since editors
+by it. Menus don't use it, since editors
 pick every menu link by hand (see [ifi_home_app/menus.md](ifi_home_app/menus.md)).
 
 A guide to Wagtail itself in this project (pages vs snippets, StreamField

@@ -17,11 +17,13 @@ from django.utils import translation
 from wagtail.models import Page, Site
 
 from ifi_home_app.management.check_pages.page_html import PageHTML
-from ifi_home_app.models import ArticlePage
+from ifi_home_app.models import ArticleIndexPage, ArticlePage
 from ifi_home_app.models.article.pages import ARTICLE_ORDER, get_section_index
-from ifi_home_app.models.article.unions import UnionPage
+from ifi_home_app.models.article.tools import ToolIndexPage, ToolPage
+from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.article_models import CategoryPage
-from ifi_home_app.models.event.pages import EventPage
+from ifi_home_app.models.event.pages import EventIndexPage, EventPage
+from ifi_home_app.models.site_root import SiteRootPage
 from ifi_home_app.translation.english_overlay import english
 
 HOSTS = {"testserver"}
@@ -74,6 +76,41 @@ class PageTypeTests(TestCase):
                         html.breadcrumbs, self._expected_breadcrumbs(page, lang)
                     )
 
+    def test_each_page_type_only_goes_where_it_belongs(self):
+        site_root = SiteRootPage.objects.get()
+        info = get_section_index("info_articles")
+        category = CategoryPage.objects.child_of(info).first()
+        union_index = UnionIndexPage.objects.get()
+        tool_index = ToolIndexPage.objects.get()
+        for section in (union_index, tool_index, EventIndexPage.objects.get()):
+            self.assertEqual(section.get_parent().pk, site_root.pk)
+        allowed = {
+            Page.get_first_root_node(): [],  # the site root exists already
+            site_root: [ArticleIndexPage],  # the other sections exist already
+            info: [CategoryPage, ArticlePage],
+            category: [CategoryPage, ArticlePage],
+            union_index: [UnionPage],
+            tool_index: [ToolPage, ArticlePage],
+        }
+        page_types = [
+            SiteRootPage,
+            ArticleIndexPage,
+            EventIndexPage,
+            UnionIndexPage,
+            ToolIndexPage,
+            CategoryPage,
+            ArticlePage,
+            UnionPage,
+            ToolPage,
+        ]
+        for parent, expected in allowed.items():
+            for page_type in page_types:
+                with self.subTest(parent=parent.title, page_type=page_type.__name__):
+                    self.assertEqual(
+                        page_type.can_create_at(parent.specific),
+                        page_type in expected,
+                    )
+
     def test_category_pages_list_their_articles_and_subcategories(self):
         for category in CategoryPage.objects.live():
             children = [
@@ -99,6 +136,21 @@ class PageTypeTests(TestCase):
         for category in categories:
             with self.subTest(category=category.title):
                 self.assertIn(self._url(category), links)
+
+    def test_tool_index_lists_every_live_tool_and_article(self):
+        index = ToolIndexPage.objects.get()
+        hidden = ToolPage.objects.child_of(index).live().first()
+        hidden.unpublish()
+        children = [
+            *ToolPage.objects.child_of(index).live(),
+            *ArticlePage.objects.child_of(index).live(),
+        ]
+        self.assertEqual({type(child) for child in children}, {ToolPage, ArticlePage})
+        links = self._read(self._url(index)).links
+        self.assertNotIn(self._url(hidden), links)
+        for child in children:
+            with self.subTest(child=child.title):
+                self.assertIn(self._url(child), links)
 
     def test_union_index_lists_every_active_union(self):
         index = UnionPage.objects.live().first().get_parent()

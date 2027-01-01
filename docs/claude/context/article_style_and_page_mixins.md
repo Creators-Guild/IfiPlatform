@@ -1,6 +1,6 @@
 # models/article/style.py and models/page_mixins.py — design notes
 
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/models/article/style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -42,8 +42,8 @@ Why a custom property rather than inlining `background-color:` directly (which i
 what this did originally): an inline declaration has the highest specificity and
 is invisible to the stylesheets, so no CSS rule can ever override or even see it.
 Inlining only the value keeps the actual declaration inside the ITCSS cascade
-where it can be read and overridden. Same pattern as `--accent-color` in
-`category_card.html` and on `.article-page` itself.
+where it can be read and overridden. Same pattern as `--accent-color` on
+the union pages (`union_page.html`, `union_index_page.html`).
 
 Still inlining raw declarations, and candidates for the same treatment:
 `info_articles/partials/_block_box_style.html` (ArticleBlockStyle's per-block

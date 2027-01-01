@@ -7,11 +7,13 @@ Context for future Claude sessions. Not a human-facing doc.
 
 ## Why ArticlePage/CategoryPage/ArticleIndexPage stay in one file
 
-Genuinely mutually referential: `isinstance` checks in `can_create_at()`/
-`category` run both directions, and `get_context()` on each queries the
-others live. Splitting further would need artificial local imports for no
-real benefit — deliberately not split, unlike the rest of the original
-`article_models.py` monolith.
+`get_context()` on `CategoryPage` and `ArticleIndexPage` queries the other
+models, through helpers the two share (`ARTICLE_ORDER`,
+`_articles_including_drafts_for_editor`, `_split_categories_by_season`).
+Splitting further would need artificial local imports for no real benefit —
+deliberately not split, unlike the rest of the original `article_models.py`
+monolith. (`ArticlePage.can_create_at()` and `ArticlePage.category` used to
+tie them together too; both went in page tree release 1.)
 
 ## _articles_including_drafts_for_editor
 
@@ -22,13 +24,6 @@ edit the listing page can edit every article under it too — a safe lower
 bound. Without this, editors would have no way to even discover/navigate to
 a draft article's URL (see `ArticlePage.route()`, which already lets an
 editor view one directly once they have the URL).
-
-## ArticlePage.can_create_at
-
-When the parent is an `ArticleIndexPage`, only allowed if that index is a
-real content section, not a purely-structural "hub" index (e.g. "Artikkler",
-whose children are other indexes, not articles) — `parent_page_types` alone
-can only gate by page *type*, not field value.
 
 ## display_author_name
 
@@ -85,14 +80,6 @@ first. Don't sort an article list by `published_date` alone.
   `header_side_padding`, a plain `ArticlePage` field driving a CSS custom
   property instead, since the header's accent underline needs its margin
   to move together with the indent.
-
-## CategoryPage.show_nested_tools
-
-Off by default — a category with its own subcategories (e.g. "Verktøy" ->
-"UIO Verktøy"/"Ifi Verktøy") otherwise only lists its *direct* child tools,
-leaving tools one or more levels down invisible on this page (still
-reachable by clicking into the subcategory). Turning this on lists every
-`ToolPage` anywhere below this category as one flat list.
 
 ## CategoryPage / ArticleIndexPage get_context
 

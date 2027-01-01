@@ -19,7 +19,6 @@ class NewsSeedMixin:
             CategoryPage,
             "Siste nytt",
             nb_locale,
-            color="pink",
         )
         self._translate_page(news_category)
 

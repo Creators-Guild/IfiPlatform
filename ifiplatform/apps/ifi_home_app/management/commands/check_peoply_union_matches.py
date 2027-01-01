@@ -52,7 +52,7 @@ from wagtail.coreutils import find_available_slug
 from wagtail.models import Locale
 
 from ifi_home_app.integrations.peoply_api import find_exact_match, get_organizations
-from ifi_home_app.models.article.unions import StudentUnionCategoryPage, UnionPage
+from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.event.peoply import PeoplyUnionMismatch
 
 
@@ -71,10 +71,6 @@ class Command(BaseCommand):
             "--create-missing",
             action="store_true",
             help="Create a draft (unpublished) UnionPage stub for every Peoply organization with no matching union here. Without this, they're only reported.",
-        )
-        parser.add_argument(
-            "--parent-slug",
-            help="Slug of the StudentUnionCategoryPage to create stubs under, only needed with --create-missing when more than one exists in the nb locale.",
         )
 
     def handle(self, *args, **options):
@@ -209,7 +205,7 @@ class Command(BaseCommand):
             )
             return
 
-        parent = self._resolve_parent(nb_locale, options["parent_slug"])
+        parent = self._resolve_parent()
         created = 0
         for org in missing_here:
             page = UnionPage(
@@ -313,24 +309,8 @@ class Command(BaseCommand):
 
         return new_records, resolved_records
 
-    def _resolve_parent(self, nb_locale, parent_slug):
-        categories = StudentUnionCategoryPage.objects.live().filter(locale=nb_locale)
-        if parent_slug:
-            parent = categories.filter(slug=parent_slug).first()
-            if parent is None:
-                raise CommandError(
-                    f"No live nb StudentUnionCategoryPage with slug {parent_slug!r}."
-                )
-            return parent
-
-        count = categories.count()
-        if count == 1:
-            return categories.first()
-        if count == 0:
-            raise CommandError(
-                "No live nb StudentUnionCategoryPage found to create union stubs under."
-            )
-        raise CommandError(
-            "Multiple StudentUnionCategoryPage found -- pass --parent-slug to pick one: "
-            + ", ".join(categories.values_list("slug", flat=True))
-        )
+    def _resolve_parent(self):
+        parent = UnionIndexPage.objects.live().first()
+        if parent is None:
+            raise CommandError("No live union index page to create union stubs under.")
+        return parent

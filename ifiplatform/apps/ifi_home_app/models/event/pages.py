@@ -74,7 +74,9 @@ class EventIndexPage(EnglishPreviewMixin, TranslationWarningMixin, Page):
         FieldPanel("intro"),
     ]
 
+    parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = ["ifi_home_app.EventPage"]
+    max_count_per_parent = 1
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)

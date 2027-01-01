@@ -47,14 +47,7 @@ leaving a visible strip of the site's default background there instead.
         {% include "info_articles/partials/article_unsaved_changes_modal.html" %}
         {% include "info_articles/partials/article_save_bar.html" %}
     {% endif %}
-    {% comment %}
-    page.category is None for an article created directly under an
-    ArticleIndexPage rather than a CategoryPage (see ArticlePage.category)
-    -- omit --accent-color entirely rather than emit a broken
-    var(--color-) when there's no category to source it from; every
-    var(--accent-color, ...) consumer already has its own fallback.
-    {% endcomment %}
-    <div class="article-page{% if page.has_headings %} article-page--has-toc{% endif %}" data-font-size-multiplier="{{ page.style.content_font_size_multiplier|unlocalize }}" style="{% if page.category %}--accent-color: var(--color-{{ page.category.color }}); {% endif %}--content-side-padding: {{ page.style.content_side_padding|unlocalize }}rem; --content-alignment: {{ page.style.content_alignment }}; --content-font-size-multiplier: {{ page.style.content_font_size_multiplier|unlocalize }}; --toc-icon-size: {{ page.style.toc_icon_size|unlocalize }}rem;">
+    <div class="article-page{% if page.has_headings %} article-page--has-toc{% endif %}" data-font-size-multiplier="{{ page.style.content_font_size_multiplier|unlocalize }}" style="--content-side-padding: {{ page.style.content_side_padding|unlocalize }}rem; --content-alignment: {{ page.style.content_alignment }}; --content-font-size-multiplier: {{ page.style.content_font_size_multiplier|unlocalize }}; --toc-icon-size: {{ page.style.toc_icon_size|unlocalize }}rem;">
         {% if can_edit_style %}
             {% include "info_articles/partials/article_editor_mode_toggle.html" %}
         {% endif %}
