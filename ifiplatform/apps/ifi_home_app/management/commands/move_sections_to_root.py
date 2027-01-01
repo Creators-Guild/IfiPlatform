@@ -6,10 +6,12 @@ test.
 - The union index moves under the site root. Wagtail adds redirects from
   the old Norwegian addresses, translation/english_urls.py the English.
 - The tool index is made under the site root if it's missing, and every
-  tool moves into it. Each tool's old category is printed, so the old split
-  is in the release log.
-- Categories that held tools and nothing else are deleted, now that
-  they're empty. First their menu links and the redirects to them go to
+  tool moves into it, with the articles that sit in the same category as a
+  tool (on production: the printer and email articles in "UIO Verktøy").
+  Each page's old category is printed, so the old split is in the release
+  log.
+- Categories that held tools and are now empty are deleted. First their
+  menu links and the redirects to them go to
   the tool index (a link is removed instead if its menu group already
   links the tool index), their old addresses redirect to it, and pages
   that still link to them are printed, for an editor to fix.
@@ -23,7 +25,7 @@ from django.utils import translation
 from wagtail.contrib.redirects.models import Redirect
 from wagtail.models import Page, ReferenceIndex
 
-from ifi_home_app.models.article.pages import CategoryPage
+from ifi_home_app.models.article.pages import ArticlePage, CategoryPage
 from ifi_home_app.models.article.tools import ToolIndexPage, ToolPage
 from ifi_home_app.models.article.unions import UnionIndexPage
 from ifi_home_app.models.menus import MenuGroup, MenuGroupLink
@@ -47,10 +49,16 @@ def addresses(page):
     return result
 
 
+def _is_empty(category):
+    """Nothing but categories below `category`, read fresh."""
+    return not category.get_descendants().not_type(CategoryPage).exists()
+
+
 class Command(BaseCommand):
     help = (
         "One-off (page tree release 1): moves the union index and every tool "
-        "under the site root, and deletes the emptied tool categories."
+        "(with the articles next to them) under the site root, and deletes "
+        "the emptied tool categories."
     )
 
     def handle(self, *args, **options):
@@ -60,8 +68,9 @@ class Command(BaseCommand):
         with transaction.atomic():
             self._move_union_index(site_root)
             tool_index = self._tool_index(site_root)
-            emptied = self._tool_only_categories()
+            categories = self._tool_categories()
             self._move_tools(tool_index)
+            emptied = [c for c in categories if _is_empty(c)]
             self._delete_categories(emptied, tool_index)
         self.stdout.write(self.style.SUCCESS("Done."))
 
@@ -95,32 +104,40 @@ class Command(BaseCommand):
         self.stdout.write(f"Made the tool index: {new['nb']} and {new['en']}")
         return tool_index
 
-    def _tool_only_categories(self):
-        """Categories with at least one tool below them and nothing but
-        tools and categories: empty once the tools move."""
-        result = []
-        for category in CategoryPage.objects.order_by("path"):
-            below = category.get_descendants()
-            has_tools = below.type(ToolPage).exists()
-            if has_tools and not below.not_type(ToolPage, CategoryPage).exists():
-                result.append(category)
-        return result
+    def _tool_categories(self):
+        """Categories with a tool below them, before the tools move. The
+        ones left empty afterwards are deleted."""
+        return [
+            category
+            for category in CategoryPage.objects.order_by("path")
+            if category.get_descendants().type(ToolPage).exists()
+        ]
 
     def _move_tools(self, tool_index):
-        tools = list(ToolPage.objects.not_child_of(tool_index).order_by("path"))
-        slugs = [tool.slug for tool in tools]
+        tools = list(ToolPage.objects.not_child_of(tool_index))
+        parents = CategoryPage.objects.filter(
+            pk__in={tool.get_parent().pk for tool in tools}
+        )
+        articles = [
+            article
+            for parent in parents
+            for article in ArticlePage.objects.child_of(parent)
+        ]
+        pages = sorted(tools + articles, key=lambda page: page.path)
+        slugs = [page.slug for page in pages]
         slugs += tool_index.get_children().values_list("slug", flat=True)
         clashes = sorted({slug for slug in slugs if slugs.count(slug) > 1})
         if clashes:
             raise CommandError(
-                "Tools with the same slug can't share the tool index: "
+                "Pages with the same slug can't share the tool index: "
                 + ", ".join(clashes)
                 + ". Change one of each in Wagtail, then run this again."
             )
-        for tool in tools:
-            category = tool.get_parent().title
-            tool.move(tool_index, pos="last-child")
-            self.stdout.write(f"Moved the tool {tool.title!r} (was in {category!r})")
+        for page in pages:
+            kind = "tool" if isinstance(page, ToolPage) else "article"
+            category = page.get_parent().title
+            page.move(tool_index, pos="last-child")
+            self.stdout.write(f"Moved the {kind} {page.title!r} (was in {category!r})")
 
     def _delete_categories(self, categories, tool_index):
         if not categories:

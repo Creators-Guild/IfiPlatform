@@ -31,5 +31,11 @@
                 {% include "info_articles/partials/tool_card.html" with tool=tool %}
             {% endfor %}
         </div>
+
+        <div class="newsbar-layout">
+            {% for article in articles %}
+                {% include "info_articles/partials/article_card.html" with article=article %}
+            {% endfor %}
+        </div>
     </div>
 {% endblock maincontent %}

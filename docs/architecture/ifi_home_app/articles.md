@@ -43,7 +43,7 @@ SiteRootPage                                the site root, see overview.md
 | --- | --- | --- |
 | `ArticleIndexPage` | `SiteRootPage` | `CategoryPage`, `ArticlePage` |
 | `CategoryPage` | `ArticleIndexPage`, `CategoryPage` | `ArticlePage`, `CategoryPage` |
-| `ArticlePage` | `CategoryPage`, `ArticleIndexPage` | nothing |
+| `ArticlePage` | `CategoryPage`, `ArticleIndexPage`, `ToolIndexPage` | nothing |
 
 **The `section` field** on `ArticleIndexPage` says which part of the site
 an index belongs to:

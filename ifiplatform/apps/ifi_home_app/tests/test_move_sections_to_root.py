@@ -26,7 +26,8 @@ from ifi_home_app.translation import english_urls
 class MoveSectionsToRootTests(TestCase):
     """Builds the production tree before release 1 by hand: the union index
     inside a category, tools spread over a tool category and its two
-    subcategories, one tool next to an article."""
+    subcategories, and in one of them an article next to a tool (the
+    printer article in "UIO Verktøy")."""
 
     def setUp(self):
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
@@ -59,17 +60,12 @@ class MoveSectionsToRootTests(TestCase):
             self.tools, CategoryPage(title="UIO Verktøy", slug="uio-verktoy")
         )
         self._tool(self.uio, "d")
-        self.mixed = self._add(practical, CategoryPage(title="Blandet", slug="blandet"))
-        self._tool(self.mixed, "e")
-        self.article = self._add(
-            self.mixed,
-            ArticlePage(
-                title="Om verktøy",
-                slug="om-verktoy",
-                published_date=timezone.now().date(),
-                intro=f'<p>Se <a linktype="page" id="{self.tools.pk}">verktøy</a>.</p>',
-                body=[],
-            ),
+        self.printer = self._article(self.uio, "Skriver", "skriver")
+        self.article = self._article(
+            practical,
+            "Om verktøy",
+            "om-verktoy",
+            intro=f'<p>Se <a linktype="page" id="{self.tools.pk}">verktøy</a>.</p>',
         )
         social = self._add(info, CategoryPage(title="Sosialt", slug="sosialt"))
         self.unions = self._add(
@@ -111,6 +107,18 @@ class MoveSectionsToRootTests(TestCase):
             ToolPage(title=f"Verktøy {slug}", slug=slug, description="<p>Nyttig</p>"),
         )
 
+    def _article(self, parent, title, slug, **fields):
+        return self._add(
+            parent,
+            ArticlePage(
+                title=title,
+                slug=slug,
+                published_date=timezone.now().date(),
+                body=[],
+                **fields,
+            ),
+        )
+
     def _page(self, slug):
         return Page.objects.get(slug=slug).specific
 
@@ -150,10 +158,10 @@ class MoveSectionsToRootTests(TestCase):
         self.assertEqual(english_urls.english_slug(tool_index), "tools")
         self.assertEqual(
             sorted(tool_index.get_children().values_list("slug", flat=True)),
-            ["a", "b", "c", "d", "e"],
+            ["a", "b", "c", "d", "skriver"],
         )
         self.assertIn("Moved the tool 'Verktøy b' (was in 'Ifi Verktøy')", out)
-        self.assertIn("Moved the tool 'Verktøy e' (was in 'Blandet')", out)
+        self.assertIn("Moved the article 'Skriver' (was in 'UIO Verktøy')", out)
         self.assertEqual(
             self.redirects().get("/nb/infoartikkler/praktisk/ifi-verktoy/a"),
             "/nb/verktoy/a/",
@@ -164,9 +172,11 @@ class MoveSectionsToRootTests(TestCase):
 
         self.assertEqual(
             sorted(CategoryPage.objects.values_list("title", flat=True)),
-            ["Blandet", "Praktisk", "Sosialt"],
+            ["Praktisk", "Sosialt"],
         )
-        self.assertTrue(ArticlePage.objects.filter(pk=self.article.pk).exists())
+        self.assertEqual(
+            ArticlePage.objects.get(pk=self.article.pk).get_parent().title, "Praktisk"
+        )
 
     def test_old_category_addresses_go_to_the_tool_index(self):
         self.run_command()
@@ -178,6 +188,11 @@ class MoveSectionsToRootTests(TestCase):
             ("/nb/infoartikkler/praktisk/ifi-verktoy/uio-verktoy", "/nb/verktoy/"),
             ("/en/info-articles/practical/tools", "/en/tools/"),
             ("/en/info-articles/practical/tools/ifi-tools", "/en/tools/"),
+            ("/en/info-articles/practical/tools/uio-verktoy", "/en/tools/"),
+            (
+                "/nb/infoartikkler/praktisk/ifi-verktoy/uio-verktoy/skriver",
+                "/nb/verktoy/skriver/",
+            ),
         ]:
             self.assertEqual(redirects.get(old), new, old)
         self.assertEqual(
@@ -238,12 +253,8 @@ class MoveSectionsToRootTests(TestCase):
         self.assertIn("The union index is already under the site root.", out)
         self.assertIn("The tool index exists already.", out)
 
-    def test_clashing_tool_slugs_change_nothing(self):
-        self._add(
-            self.mixed,
-            CategoryPage(title="Annet", slug="annet"),
-        )
-        self._tool(Page.objects.get(slug="annet"), "b")
+    def test_clashing_slugs_change_nothing(self):
+        self._article(self.uio, "B", "b")
 
         with self.assertRaisesMessage(CommandError, "the tool index: b."):
             self.run_command()

@@ -17,7 +17,7 @@ events and the Peoply sync in [events.md](events.md), and menus in
 | --- | --- | --- |
 | `UnionIndexPage` | The union section: every student union as a grid of round-logo cards, split into sections | "Studentforeninger" |
 | `UnionPage` | One union: logo, contact links, purpose, activities, bylaws, board members, open positions, and its events | "Navet" |
-| `ToolIndexPage` | The tool section: every tool as one list of cards, sorted by title | "Verktøy" |
+| `ToolIndexPage` | The tool section: every tool as one list of cards, sorted by title, then a few articles | "Verktøy" |
 | `ToolPage` | One useful tool made for IFI students: a picture, a description, screenshots and an "Open tool" button | a calendar or map website |
 
 All four are Wagtail pages, so editors create and translate them in the
@@ -36,13 +36,16 @@ SiteRootPage
 ├── UnionIndexPage ("Studentforeninger")
 │   └── UnionPage
 └── ToolIndexPage ("Verktøy")
-    └── ToolPage
+    ├── ToolPage
+    └── ArticlePage         about things that aren't tools, such as printers
 ```
 
 - `UnionIndexPage` and `ToolIndexPage` can only sit under the
   `SiteRootPage`, and there is one of each.
 - `UnionPage` can only sit under the `UnionIndexPage`, and `ToolPage` only
   under the `ToolIndexPage`. Neither has children.
+- The `ToolIndexPage` may also hold `ArticlePage`s, for things that aren't
+  tools themselves but belong with them, such as how to use the printers.
 
 These rules are the `parent_page_types` and `subpage_types` lists on each
 model.
@@ -159,8 +162,10 @@ The template is `info_articles/pages/tool_page.html`. `ToolPage` has no
 `ToolIndexPage.get_context()` puts every live tool under it in a `tools`
 list, sorted by title, and `info_articles/pages/tool_index_page.html` shows
 them as tool cards under the `intro` and `general_info` text. There are no
-groups: it is one list. Category and index pages don't list tools. To
-point to a tool from an article, use the "Tool Card" block.
+groups: it is one list. Below the tools come the articles under it, as
+article cards, newest first, the same way a category page lists its
+articles (editors also see drafts). Category and index pages don't list
+tools. To point to a tool from an article, use the "Tool Card" block.
 
 ## Cards
 

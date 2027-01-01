@@ -139,6 +139,7 @@ class ArticlePage(
     parent_page_types = [
         "ifi_home_app.CategoryPage",
         "ifi_home_app.ArticleIndexPage",
+        "ifi_home_app.ToolIndexPage",
     ]
     subpage_types = []
 

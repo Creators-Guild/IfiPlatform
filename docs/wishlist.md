@@ -144,13 +144,21 @@ plan or an issue, take it off this list. Paths are inside
 - **A union's Instagram posts on its union page.** The link already
   exists: `InstagramAccount.union_page` in `models/instagram.py`, which the
   sync fills in from the union page's social links.
+- **Unions edit their own page.** People from a union can change their
+  union's page (board, open positions, links), and nothing else. Today
+  editor rights are the same for every page. Idea: one Wagtail group per
+  union, with edit rights on that union's page only (Wagtail can give
+  rights on a single page and the pages below it). Decide first whether
+  their changes go live at once or need approval.
 
 ## Tools
 
 - **Tool groups.** The tool page lists every tool in one list. Tools used
   to be split into "Ifi Verktøy" and "UIO Verktøy" categories. Idea: a
   group or tags saved on each tool page (not category pages in the tree),
-  with the tool page showing one heading per group.
+  with the tool page showing one heading per group. The tool page also
+  holds a few articles that aren't tools (printers, email); a redesign of
+  tools may give them another place.
 
 ## Opening hours
 

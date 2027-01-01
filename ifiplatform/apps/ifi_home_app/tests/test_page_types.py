@@ -90,7 +90,7 @@ class PageTypeTests(TestCase):
             info: [CategoryPage, ArticlePage],
             category: [CategoryPage, ArticlePage],
             union_index: [UnionPage],
-            tool_index: [ToolPage],
+            tool_index: [ToolPage, ArticlePage],
         }
         page_types = [
             SiteRootPage,
@@ -137,17 +137,20 @@ class PageTypeTests(TestCase):
             with self.subTest(category=category.title):
                 self.assertIn(self._url(category), links)
 
-    def test_tool_index_lists_every_live_tool(self):
+    def test_tool_index_lists_every_live_tool_and_article(self):
         index = ToolIndexPage.objects.get()
         hidden = ToolPage.objects.child_of(index).live().first()
         hidden.unpublish()
-        tools = ToolPage.objects.child_of(index).live()
-        self.assertTrue(tools)
+        children = [
+            *ToolPage.objects.child_of(index).live(),
+            *ArticlePage.objects.child_of(index).live(),
+        ]
+        self.assertEqual({type(child) for child in children}, {ToolPage, ArticlePage})
         links = self._read(self._url(index)).links
         self.assertNotIn(self._url(hidden), links)
-        for tool in tools:
-            with self.subTest(tool=tool.title):
-                self.assertIn(self._url(tool), links)
+        for child in children:
+            with self.subTest(child=child.title):
+                self.assertIn(self._url(child), links)
 
     def test_union_index_lists_every_active_union(self):
         index = UnionPage.objects.live().first().get_parent()

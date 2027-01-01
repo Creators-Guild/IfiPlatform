@@ -22,7 +22,11 @@ in steps:
    `ArticlePage.category`, which had no readers left: done
 5. the one-off command `move_sections_to_root` and its test: done. A
    menu link is removed instead of re-pointed when its group already
-   links the tool index (no double "Verktøy" entries).
+   links the tool index (no double "Verktøy" entries). After the first
+   rehearsal (2027-01-01) the user decided the tool index may hold
+   articles too: "UIO Verktøy" has two (UiO Printer, Outlook), so the
+   command moves articles that sit next to a tool as well, and then all
+   three tool categories end up empty and are deleted.
 6. seed, docs and notes: done
 
 Next: rehearse with

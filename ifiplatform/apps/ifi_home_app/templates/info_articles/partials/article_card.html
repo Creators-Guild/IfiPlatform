@@ -14,8 +14,8 @@ ratio so an explicit card height (see the block-style panel's "Height")
 can size the image directly instead, via .articlecard--unlocked-ratio.
 
 The "Draft" badge below only ever has anything to show for CategoryPage/
-ArticleIndexPage's own listings (see their get_context() in article_
-models.py) -- those include draft articles in the queryset at all only
+ArticleIndexPage/ToolIndexPage's own listings (see their get_context() in
+models/article/) -- those include draft articles in the queryset at all only
 for editors, so a non-editor visitor never receives a draft article here
 to render a badge for in the first place; not a permission check of its
 own.

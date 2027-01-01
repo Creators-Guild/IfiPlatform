@@ -295,6 +295,7 @@ flowchart TD
     evidx --> ev["EventPage"]
     uidx --> union["UnionPage"]
     tidx --> tool["ToolPage"]
+    tidx --> tart["ArticlePage"]
 ```
 
 - **SiteRootPage** is the site's root page ("Artikkler"). There is one, in
@@ -304,7 +305,8 @@ flowchart TD
   Django view), and breadcrumbs leave it out.
 - **Sections:** each page straight under the root is one section of the
   site, and each section exists once. Unions and tools are one flat list
-  each.
+  each. The tool section also holds articles about things that aren't
+  tools themselves, such as the printers.
 - **(info_articles), (news)** are the index page's `section` field.
 - **CategoryPage** examples: "Sosialt", "Praktisk", and "Siste nytt"
   under news. Categories can be nested.

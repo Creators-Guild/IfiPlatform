@@ -1,5 +1,6 @@
-"""Tool seeding: the tool index under the site root with two demo tools,
-and the "Ny Ifi Student?" demo articles under Praktisk."""
+"""Tool seeding: the tool index under the site root with two demo tools
+and an article (like the printer article on production), and the "Ny Ifi
+Student?" demo articles under Praktisk."""
 
 from django.utils import timezone
 
@@ -42,6 +43,21 @@ class ToolSeedMixin:
             made_by="Ifi Platform",
         )
         self._translate_page(plain_tool)
+
+        printing = self._get_or_create_page(
+            tool_index,
+            ArticlePage,
+            "Skrive ut på UiO",
+            nb_locale,
+            intro="Slik skriver du ut på skriverne på UiO.",
+            published_date=timezone.now().date(),
+            body=self._build_article_body(
+                "Slik skriver du ut",
+                "Send utskriften til køen og hent den på en hvilken som helst "
+                "skriver med adgangskortet ditt.",
+            ),
+        )
+        self._translate_page(printing)
 
     def _seed_new_student_articles(self, praktisk_category, nb_locale, seed_image):
         # Slug pinned explicitly -- menus.py looks this category up by it
