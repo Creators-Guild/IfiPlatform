@@ -11,7 +11,7 @@ from django.utils import translation
 from wagtail.models import Page
 
 from ifi_home_app.management.check_pages import compare, editor_check
-from ifi_home_app.management.check_pages.fetch import Result, pick_host
+from ifi_home_app.management.check_pages.fetch import Fetcher, Result, pick_host
 from ifi_home_app.management.check_pages.page_html import PageHTML
 from ifi_home_app.models import ArticlePage
 
@@ -167,6 +167,13 @@ class RichTextRoundTripTests(SimpleTestCase):
             "<h4>Tittel</h4><p>Tekst</p>", "default", ["h2"]
         )
         self.assertIn("<h4> 1 -> 0", change)
+
+
+class FetcherTests(TestCase):
+    @override_settings(SECURE_SSL_REDIRECT=True)
+    def test_asks_for_https_since_production_redirects_plain_http(self):
+        result = Fetcher("testserver").get("/sitemap.xml")
+        self.assertEqual((result.status, result.redirects), (200, []))
 
 
 class EditorCheckGuardTests(TestCase):

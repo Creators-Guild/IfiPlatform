@@ -91,12 +91,7 @@ class Fetcher:  # pylint: disable=too-few-public-methods
     def __init__(self, host, user=None):
         self.host = host
         self.hosts = {host}
-        self.client = Client(
-            raise_request_exception=True,
-            HTTP_HOST=host,
-            SERVER_PORT="443",
-            **{"wsgi.url_scheme": "https"},
-        )
+        self.client = Client(raise_request_exception=True, HTTP_HOST=host)
         if user is not None:
             self.client.force_login(user)
 
@@ -112,9 +107,11 @@ class Fetcher:  # pylint: disable=too-few-public-methods
         current = url
         for _ in range(MAX_REDIRECTS + 1):
             try:
-                # /en/ requests leave English switched on in this thread
+                # /en/ requests leave English switched on in this thread.
+                # secure=True per request: the Client's own defaults lose to
+                # it, and production redirects every plain-http request.
                 with translation.override(translation.get_language()):
-                    response = self.client.get(current)
+                    response = self.client.get(current, secure=True)
             except Exception:  # pylint: disable=broad-exception-caught
                 result.final_url, result.status = current, 500
                 result.error = traceback.format_exc()
