@@ -1,6 +1,6 @@
 # models/event/ — design notes
 
-Last updated: 2026-10-12
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/models/event/
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -14,7 +14,7 @@ Was one 899-line `models/event_models.py`; now a package:
 
 | module | holds |
 |---|---|
-| `constants.py` | `SITE_TIMEZONE`, `EVENT_TYPE_CHOICES`, `EVENT_CALENDAR_COLOR_CHOICES` |
+| `constants.py` | `SITE_TIMEZONE`, `EVENT_ORDER`, `EVENT_TYPE_CHOICES`, `EVENT_CALENDAR_COLOR_CHOICES` |
 | `blocks.py` | the StreamField blocks `EventPage` uses |
 | `pages.py` | `EventPageTag`, `EventPageForm`, `EventIndexPage`, `EventPage` |
 | `peoply.py` | the Peoply sync-state/mismatch/removed-event models |
@@ -61,6 +61,14 @@ comparison, was removed as dead code.) Plain calendar-day comparisons elsewhere
 (`is_happening_now`, `timezone.localdate()`) don't need it: UTC and Oslo
 only ever disagree on which *day* it is within an hour or two of midnight,
 an existing edge case elsewhere on the site too, not one this introduces.
+
+## EVENT_ORDER
+
+Every event list sorts with it (`pages.py`, `queries.py`,
+`views/home_views.py`). Date and time alone tie often (several events at
+17:30), and Postgres returns ties in any order, so lists changed between
+loads and `check_pages --compare` reported false text changes. `title`
+then `pk` make the order fixed. Don't sort an event list by date alone.
 
 ## EVENT_CALENDAR_COLOR_CHOICES
 

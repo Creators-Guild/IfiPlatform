@@ -1,6 +1,6 @@
 # models/article/pages.py — design notes
 
-Last updated: 2026-10-13
+Last updated: 2027-01-01
 Covers: ifiplatform/apps/ifi_home_app/models/article/pages.py
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -55,6 +55,15 @@ Created with defaults on first access. Cached per-instance since templates
 read it repeatedly. The two-tree `publish_target` / `SOURCE_LANGUAGE_CODE`
 (acting on the nb copy from an en page) went in step 4 of the translation
 redesign: there is only one page now.
+
+## ARTICLE_ORDER
+
+Every article list sorts with it (the category list and suggested
+articles here, the home page news in `views/home_views.py`).
+`published_date` is a date, so many articles tie, and Postgres returns
+ties in any order: lists changed between loads and `check_pages
+--compare` reported false text changes. `-pk` puts the newest created
+first. Don't sort an article list by `published_date` alone.
 
 ## get_context (ArticlePage)
 

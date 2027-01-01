@@ -26,8 +26,14 @@ already on the live site:
   new editor problems. `rehearse.sh` runs `--editor-check` before too, and
   `editor_check.split_new` matches by kind and page id, with no new field
   or problem. The data itself is in `docs/to_fix.md`.
-Not committed yet. Next: rehearse the branch with 0170 (the 50 should
-disappear, visitors unchanged), then merge pull request 2.
+Both fixes are committed (60b2e27). The rehearsal of the branch with 0170
+was clean: the 50 are gone; left are the 24, one draft, and FUI Genfors
+(page 546, an empty union in `related_unions`, to fix by hand after the
+deploy). Its compare showed 8 false text changes: lists with ties in their
+sort (same date, same start time) came back in another order. Fixed with
+`ARTICLE_ORDER` and `EVENT_ORDER` (newest created first; then by title),
+tested in `tests/test_page_types.py`. Not committed yet. Next: merge pull
+request 2.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `ifiplatform/`, `deploy/` or `docs/`.

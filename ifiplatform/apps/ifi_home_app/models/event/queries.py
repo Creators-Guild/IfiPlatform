@@ -5,6 +5,7 @@ Design rationale/history: docs/claude/context/event_models.md"""
 from django.db import models
 from django.utils import timezone
 
+from .constants import EVENT_ORDER
 from .pages import EventPage
 
 
@@ -30,7 +31,7 @@ def upcoming_events_for_union(union):
             models.Q(end_date__gte=today)
             | models.Q(end_date__isnull=True, event_date__gte=today)
         )
-        .order_by("event_date", "event_time")
+        .order_by(*EVENT_ORDER)
     )
     return [event for event in candidates if _tags_union(event, union)]
 
@@ -48,6 +49,6 @@ def events_for_union_between(union, start_date, end_date):
             models.Q(end_date__gte=start_date)
             | models.Q(end_date__isnull=True, event_date__gte=start_date)
         )
-        .order_by("event_date", "event_time")
+        .order_by(*EVENT_ORDER)
     )
     return [event for event in candidates if _tags_union(event, union)]

@@ -31,6 +31,11 @@ from .tools import ToolPage
 from .unions import StudentUnionCategoryPage
 from ...translation.english_overlay import EnglishPreviewMixin
 
+# The order article lists use. published_date is a date, so many articles
+# tie; the database returns ties in any order, so the newest created comes
+# first, and lists don't reorder themselves between page loads.
+ARTICLE_ORDER = ("-published_date", "-pk")
+
 
 def _split_categories_by_season(categories):
     """Split live categories into (main, seasonal) lists, seasonal filtered to currently-active ones."""
@@ -391,7 +396,7 @@ class CategoryPage(
         articles = ArticlePage.objects.child_of(self)
         context["articles"] = _articles_including_drafts_for_editor(
             articles, self, request.user
-        ).order_by("-published_date")
+        ).order_by(*ARTICLE_ORDER)
         tools_query = (
             ToolPage.objects.descendant_of(self)
             if self.show_nested_tools
@@ -468,6 +473,6 @@ class ArticleIndexPage(
         suggested_articles = ArticlePage.objects.descendant_of(self)
         context["suggested_articles"] = _articles_including_drafts_for_editor(
             suggested_articles, self, request.user
-        ).order_by("-published_date")[:4]
+        ).order_by(*ARTICLE_ORDER)[:4]
         context["tools"] = ToolPage.objects.child_of(self).live().order_by("title")
         return context

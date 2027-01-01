@@ -7,6 +7,7 @@ renames. Menus are tested in test_menus.py; that every page opens, in
 test_check_pages.py."""
 
 from contextlib import nullcontext
+from datetime import date, time, timedelta
 from io import StringIO
 
 from django.conf import settings
@@ -17,7 +18,7 @@ from wagtail.models import Page, Site
 
 from ifi_home_app.management.check_pages.page_html import PageHTML
 from ifi_home_app.models import ArticlePage
-from ifi_home_app.models.article.pages import get_section_index
+from ifi_home_app.models.article.pages import ARTICLE_ORDER, get_section_index
 from ifi_home_app.models.article.unions import UnionPage
 from ifi_home_app.models.article_models import CategoryPage
 from ifi_home_app.models.event.pages import EventPage
@@ -108,10 +109,40 @@ class PageTypeTests(TestCase):
             with self.subTest(union=union.title):
                 self.assertIn(self._url(union), links)
 
+    def _positions(self, url, pages):
+        links = self._read(url).links
+        return [links.index(self._url(page)) for page in pages]
+
+    def test_ties_are_listed_in_a_fixed_order(self):
+        # The database returns ties in any order, so lists reordered
+        # themselves between page loads (found by a rehearsal's compare).
+        # Same date: the newest created article first.
+        category = next(
+            c
+            for c in CategoryPage.objects.live()
+            if ArticlePage.objects.child_of(c).live().count() >= 2
+        )
+        older, newer = ArticlePage.objects.child_of(category).live().order_by("pk")[:2]
+        ArticlePage.objects.filter(pk__in=[older.pk, newer.pk]).update(
+            published_date=date(2026, 8, 26)
+        )
+        positions = self._positions(self._url(category), [newer, older])
+        self.assertLess(*positions)
+        # Same start: by title. The titles go against creation order on purpose.
+        index = EventPage.objects.live().first().get_parent()
+        first, second = EventPage.objects.child_of(index).live().order_by("pk")[:2]
+        EventPage.objects.filter(pk=first.pk).update(title="B-arrangement")
+        EventPage.objects.filter(pk=second.pk).update(title="A-arrangement")
+        EventPage.objects.filter(pk__in=[first.pk, second.pk]).update(
+            event_date=date.today() + timedelta(days=30), event_time=time(17, 30)
+        )
+        positions = self._positions(self._url(index), [second, first])
+        self.assertLess(*positions)
+
     def test_home_page_shows_the_news_newest_first_and_only_live(self):
         # Release 2 of the page tree: NewsIndexPage.objects.live().first()
         news = ArticlePage.objects.descendant_of(get_section_index("news")).live()
-        news = list(news.filter(show_on_homepage=True).order_by("-published_date"))
+        news = list(news.filter(show_on_homepage=True).order_by(*ARTICLE_ORDER))
         self.assertGreater(len(news), 1)
         news[0].unpublish()
         links = self._read("/nb/").links
