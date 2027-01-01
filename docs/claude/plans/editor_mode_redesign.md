@@ -1,6 +1,6 @@
 # Editor mode redesign (Claude plan)
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 Working plan for replacing Editor mode (on-page article styling) with a small
 set of named choices saved as a Wagtail draft, a React panel, and the article
@@ -348,7 +348,7 @@ Each step is one pull request.
 - `manage.py test ifi_home_app` after steps 3, 7 and 8 (article rendering,
   permissions, translation guards, golden segments, English crawl).
 - Migration dry-run on a production copy with `deploy/rehearse.sh`
-  (`safety_net.md`): `check_pages` finds no errors in Norwegian and
+  (`docs/operations/releases.md`): `check_pages` finds no errors in Norwegian and
   English, and its editor check finds no converted article whose editor
   text differs from the live page (the bug 0090 fixed); before/after
   screenshots of a sample (how, decided when this step starts); the

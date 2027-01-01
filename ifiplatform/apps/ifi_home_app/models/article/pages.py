@@ -144,15 +144,6 @@ class ArticlePage(
     ]
     subpage_types = []
 
-    @classmethod
-    def can_create_at(cls, parent):
-        """See docs/claude/context/article_pages.md (hub-index gating)."""
-        if not super().can_create_at(parent):
-            return False
-        if isinstance(parent, ArticleIndexPage):
-            return parent.section != "hub"
-        return True
-
     @property
     def category(self):
         """The CategoryPage this article lives under, or None if it was
@@ -427,7 +418,6 @@ class ArticleIndexPage(
     SECTION_CHOICES = [
         ("info_articles", "Info articles"),
         ("news", "News"),
-        ("hub", "Hub (structural only, not a content section itself)"),
     ]
 
     section = models.CharField(
@@ -437,9 +427,7 @@ class ArticleIndexPage(
         help_text=(
             "Which part of the site this index (and the categories under it) "
             "belongs to - used to keep e.g. news categories out of the info-articles "
-            "sidemenu, and vice versa. Use 'Hub' for a purely structural index "
-            "whose children are other index pages (e.g. the top-level page holding "
-            "both the info-articles and news indexes)."
+            "sidemenu, and vice versa."
         ),
     )
 
@@ -449,13 +437,12 @@ class ArticleIndexPage(
         FieldPanel("section"),
     ]
 
+    parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = [
-        "ifi_home_app.ArticleIndexPage",
         "ifi_home_app.CategoryPage",
         "ifi_home_app.StudentUnionCategoryPage",
         "ifi_home_app.ToolPage",
-        "ifi_home_app.EventIndexPage",
-        "ifi_home_app.ArticlePage",  # only actually creatable when not a "hub" -- see can_create_at()
+        "ifi_home_app.ArticlePage",
     ]
 
     def get_context(self, request, *args, **kwargs):

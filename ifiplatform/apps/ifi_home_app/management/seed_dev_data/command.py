@@ -19,7 +19,7 @@ from django.utils import timezone
 
 from wagtail.models import Locale, Page
 
-from ifi_home_app.models import ArticleIndexPage, ArticlePage
+from ifi_home_app.models import ArticleIndexPage, ArticlePage, SiteRootPage
 from ifi_home_app.models.article_models import CategoryPage
 
 from .constants import CATEGORY_SPECS
@@ -83,13 +83,7 @@ class Command(
 
         root = Page.get_first_root_node()
 
-        artikkler = self._get_or_create_page(
-            root,
-            ArticleIndexPage,
-            "Artikkler",
-            nb_locale,
-            section="hub",
-        )
+        artikkler = self._get_or_create_page(root, SiteRootPage, "Artikkler", nb_locale)
         self._set_default_site_root(artikkler)
         self._translate_page(artikkler)
 

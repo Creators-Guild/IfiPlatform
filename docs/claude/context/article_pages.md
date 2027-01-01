@@ -23,13 +23,6 @@ bound. Without this, editors would have no way to even discover/navigate to
 a draft article's URL (see `ArticlePage.route()`, which already lets an
 editor view one directly once they have the URL).
 
-## ArticlePage.can_create_at
-
-When the parent is an `ArticleIndexPage`, only allowed if that index is a
-real content section, not a purely-structural "hub" index (e.g. "Artikkler",
-whose children are other indexes, not articles) — `parent_page_types` alone
-can only gate by page *type*, not field value.
-
 ## display_author_name
 
 While `author` is still set: nickname (if `author_attribution` asks for it

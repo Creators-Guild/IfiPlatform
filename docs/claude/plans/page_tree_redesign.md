@@ -1,6 +1,6 @@
 # Page tree redesign (Claude plan)
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 Working plan for the to_fix.md entry "Redesign the page tree: one page
 type per job". Every choice below was made by the user on 2026-12-30
@@ -11,6 +11,13 @@ contributor issue for the news behaviour; Location pages are a part of
 their own in January (`architecture_roadmap.md`). Delete this file when
 release 2 is deployed and the Location pages section has moved into a plan
 of its own.
+
+Status (2027-01-01): release 1 started on branch `task/page_tree_redesign`,
+in steps: (1) the swap helper, `SiteRootPage` and the hub swapped (0171),
+done; (2) unions; (3) tools, waiting for the list of tool categories on
+production; (4) category colour; (5) the one-off command; (6) seed, docs
+and notes. The helper updates more tables than listed below: see
+`docs/claude/context/migrations.md`.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
 with `docs/` or `ifiplatform/`.
@@ -299,7 +306,7 @@ Gets a plan of its own when it starts; the decisions:
 
 ## Both releases
 
-- Forward-only migrations. Rehearse and release as in `safety_net.md`:
+- Forward-only migrations. Rehearse and release as in `docs/operations/releases.md`:
   `deploy/rehearse.sh <branch> <command>` until `check_pages` finds no
   errors (all old addresses work or redirect, English still shown, the
   editor check and its save test clean). Then release day: deploy by hand,

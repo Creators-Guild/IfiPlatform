@@ -66,6 +66,11 @@
     "seo_title": "seo_title",
     "title": "title"
   },
+  "ifi_home_app.SiteRootPage": {
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
   "ifi_home_app.HeaderMessage": {
     "text": "text"
   },

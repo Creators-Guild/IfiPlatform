@@ -1,6 +1,6 @@
 # Docker servers (Claude plan)
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 Working plan for running the site with Docker on the servers: the Halloween mock site
 first, the real site later. Delete this file when phase 2 is deployed.
@@ -613,7 +613,7 @@ way.
 - **React and the page check (added 2026-12-30):** the image builds the
   React code in a Node build stage, so Node leaves the server
   (`react_islands.md`); the deploy keeps `check_pages` as its last step
-  (`safety_net.md`). Phase 2 now happens in January–February
+  (`docs/operations/releases.md`). Phase 2 now happens in January–February
   (`architecture_roadmap.md`).
 - **Move the diagrams and trade-offs into the human docs.** Copy the three Mermaid
   diagrams from section 3 ("The whole server in one picture", "What happens when someone
