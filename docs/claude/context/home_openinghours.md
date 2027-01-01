@@ -1,6 +1,6 @@
 # Homepage opening hours box — design rationale
 
-Last updated: 2026-11-14
+Last updated: 2026-12-30
 Covers: ifiplatform/apps/ifi_home_app/models/opening_hours.py, ifiplatform/apps/ifi_home_app/templates/home/partials/openinghours/openinghours.html, ifiplatform/apps/ifi_home_app/static/css/06_components/home/home_openinghours.css, ifiplatform/apps/ifi_home_app/management/seed_dev_data/opening_hours.py
 
 The side-column box saying, per IFI place, whether it's open right now.
@@ -13,8 +13,8 @@ a mockup page); don't change them without asking.
   `wagtail_hooks.py`) with inline `OpeningPeriod` (weekly slots: seven
   day booleans, `opens`, `closes`, `access` open/card, optional `label`)
   and `LocationClosure` (inclusive date range + reason, overrides the
-  week). Full per-date overrides (changed hours) are a to-do in
-  `docs/to_fix.md`.
+  week). Full per-date overrides (changed hours) are a wish in
+  `docs/wishlist.md`.
 - `closes` earlier than (or equal to) `opens` means after midnight;
   `00:00` is midnight and shows as "24:00". `_end_after()` does this.
 - Plain models, not `TranslatableMixin`: the English overlay installs on

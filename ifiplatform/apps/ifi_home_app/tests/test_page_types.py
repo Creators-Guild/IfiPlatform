@@ -1,0 +1,120 @@
+# pylint: disable=C0114,C0115,C0116
+"""What the page tree changes, tested by meaning rather than exact HTML:
+breadcrumbs, the lists of child pages on index, category and union index
+pages, and the news on the home page. Pages are found by what they are (a
+union's parent, a category's articles), not by model names the page tree
+renames. Menus are tested in test_menus.py; that every page opens, in
+test_check_pages.py."""
+
+from contextlib import nullcontext
+from io import StringIO
+
+from django.conf import settings
+from django.core.management import call_command
+from django.test import TestCase, tag
+from django.utils import translation
+from wagtail.models import Page, Site
+
+from ifi_home_app.management.check_pages.page_html import PageHTML
+from ifi_home_app.models import ArticlePage
+from ifi_home_app.models.article.pages import get_section_index
+from ifi_home_app.models.article.unions import UnionPage
+from ifi_home_app.models.article_models import CategoryPage
+from ifi_home_app.models.event.pages import EventPage
+from ifi_home_app.translation.english_overlay import english
+
+HOSTS = {"testserver"}
+
+
+@tag("slow")
+class PageTypeTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_dev_data", "--force", stdout=StringIO())
+
+    def tearDown(self):
+        translation.activate(settings.LANGUAGE_CODE)  # /en/ requests leave "en" on
+
+    def _read(self, url):
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200, url)
+        return PageHTML.read(response.content.decode(), HOSTS)
+
+    def _url(self, page, lang="nb"):
+        with translation.override(lang):
+            return page.get_url_parts()[2]
+
+    def _expected_breadcrumbs(self, page, lang):
+        """The back arrow to the parent, each live ancestor below the site
+        root, then the page itself (not a link)."""
+        site_root = Site.objects.get(is_default_site=True).root_page
+        english_on = english() if lang == "en" else nullcontext()
+        with english_on:
+            page = Page.objects.get(pk=page.pk)  # fresh, for its English title
+            ancestors = page.get_ancestors().live().filter(depth__gt=site_root.depth)
+            crumbs = [["←", self._url(page.get_parent(), lang)]]
+            crumbs += [[a.title, self._url(a, lang)] for a in ancestors]
+            return crumbs + [[page.title, None]]
+
+    def test_breadcrumbs_follow_the_tree(self):
+        examples = [
+            ArticlePage.objects.live().filter(depth__gte=5).first(),  # in a category
+            CategoryPage.objects.live().filter(depth__gte=5).first(),  # a subcategory
+            UnionPage.objects.live().first().get_parent().specific,  # the union index
+            UnionPage.objects.live().first(),
+            EventPage.objects.live().first(),
+            EventPage.objects.live().first().get_parent().specific,  # the event index
+        ]
+        for page in examples:
+            for lang in ("nb", "en"):
+                with self.subTest(page=page.title, type=type(page).__name__, lang=lang):
+                    html = self._read(self._url(page, lang))
+                    self.assertEqual(
+                        html.breadcrumbs, self._expected_breadcrumbs(page, lang)
+                    )
+
+    def test_category_pages_list_their_articles_and_subcategories(self):
+        for category in CategoryPage.objects.live():
+            children = [
+                *ArticlePage.objects.child_of(category).live(),
+                *[
+                    c
+                    for c in CategoryPage.objects.child_of(category).live()
+                    if c.is_visible
+                ],
+            ]
+            links = self._read(self._url(category)).links
+            for child in children:
+                with self.subTest(category=category.title, child=child.title):
+                    self.assertIn(self._url(child), links)
+
+    def test_info_index_lists_its_categories(self):
+        index = get_section_index("info_articles")
+        categories = [
+            c for c in CategoryPage.objects.child_of(index).live() if c.is_visible
+        ]
+        self.assertTrue(categories)
+        links = self._read(self._url(index)).links
+        for category in categories:
+            with self.subTest(category=category.title):
+                self.assertIn(self._url(category), links)
+
+    def test_union_index_lists_every_active_union(self):
+        index = UnionPage.objects.live().first().get_parent()
+        unions = UnionPage.objects.child_of(index).live().filter(status="active")
+        self.assertTrue(unions)
+        links = self._read(self._url(index)).links
+        for union in unions:
+            with self.subTest(union=union.title):
+                self.assertIn(self._url(union), links)
+
+    def test_home_page_shows_the_news_newest_first_and_only_live(self):
+        # Release 2 of the page tree: NewsIndexPage.objects.live().first()
+        news = ArticlePage.objects.descendant_of(get_section_index("news")).live()
+        news = list(news.filter(show_on_homepage=True).order_by("-published_date"))
+        self.assertGreater(len(news), 1)
+        news[0].unpublish()
+        links = self._read("/nb/").links
+        self.assertNotIn(self._url(news[0]), links)
+        shown = [self._url(article) for article in news[1:]]
+        self.assertEqual([link for link in links if link in shown], shown)

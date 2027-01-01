@@ -1,6 +1,6 @@
 # models/article/block_style.py — design notes
 
-Last updated: 2026-10-13
+Last updated: 2026-12-29
 Covers: ifiplatform/apps/ifi_home_app/models/article/block_style.py
 
 Context for future Claude sessions working on per-block article styling. Not

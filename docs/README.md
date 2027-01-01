@@ -1,14 +1,15 @@
 # docs/
 
-Last updated: 2026-12-15
+Last updated: 2026-12-30
 
 Project documentation beyond the main [README.md](../README.md). Each
 folder holds one kind of document. When you add a new doc, put it in the
 folder whose description fits, follow the [rules](#rules) below, and add a
 line for it to the list.
 
-Known problems waiting to become GitHub issues are listed in
-[to_fix.md](to_fix.md).
+Bugs and work that has to be done, waiting to become GitHub issues, are
+listed in [to_fix.md](to_fix.md). Features we'd like some day, with no plan
+yet, are in [wishlist.md](wishlist.md).
 
 ## architecture/ — how the system is built
 

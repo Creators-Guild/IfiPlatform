@@ -13,7 +13,7 @@
                 it does to any aware datetime by default.
                 {% endcomment %}
                 {% localtime off %}
-                    {% blocktrans with time=last_synced|date:"j. F Y, H:i" %}(last synced {{ time }}){% endblocktrans %}
+                    <span data-pagecheck-skip>{% blocktrans with time=last_synced|date:"j. F Y, H:i" %}(last synced {{ time }}){% endblocktrans %}</span>
                 {% endlocaltime %}
             {% endif %}
         {% endif %}
