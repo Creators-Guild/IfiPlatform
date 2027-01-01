@@ -14,8 +14,9 @@ of its own.
 
 Status (2027-01-01): release 1 started on branch `task/page_tree_redesign`,
 in steps: (1) the swap helper, `SiteRootPage` and the hub swapped (0171),
-done; (2) unions: `UnionIndexPage` (0172), the union card gone, done; (3) tools, waiting for the list of tool categories on
-production; (4) category colour; (5) the one-off command; (6) seed, docs
+done; (2) unions: `UnionIndexPage` (0172), the union card gone, done;
+(3) tools: `ToolIndexPage` (0173), one flat list, no groups (the user's
+choice, 2027-01-01; groups are a wish in `docs/wishlist.md`), done; (4) category colour; (5) the one-off command; (6) seed, docs
 and notes. The helper updates more tables than listed below: see
 `docs/claude/context/migrations.md`.
 
@@ -141,9 +142,9 @@ Models (`models/article/`, or wherever the folders part puts them later):
   `manage.py update_translation_snapshot`.
 - `ToolIndexPage` (new): intro, general_info, no banner until the Banners
   part (decided 2026-12-30); under `SiteRootPage`, once;
-  `subpage_types = ["ifi_home_app.ToolPage"]`. Shows the tools grouped by
-  a new `ToolPage.group` choice (like UiO tools and Ifi tools; the choices
-  come from the tool categories on production, checked before writing).
+  `subpage_types = ["ifi_home_app.ToolPage"]`. Shows every tool in one
+  list, by title. No groups (decided 2027-01-01): production has 5 tools
+  in "Ifi Verktøy", 1 in "UIO Verktøy" and 2 directly in "Verktøy".
   `ToolPage.parent_page_types = ["ifi_home_app.ToolIndexPage"]`.
 - `EventIndexPage.parent_page_types = ["ifi_home_app.SiteRootPage"]`,
   `max_count_per_parent = 1`.
@@ -162,8 +163,8 @@ The command `move_sections_to_root` (one-off), run after the deploy:
 1. move the union index under the root
 2. create the tool index under the root (Norwegian title "Verktøy"; the
    English title comes from the nightly translation or is set by hand)
-3. move every tool page under it, setting `group` from its old parent
-   category; print any tool whose category it can't map
+3. move every tool page under it, printing each tool's old category (so
+   the old split is in the release log if groups come later)
 4. point menu links at the tool index, delete the emptied tool categories,
    and add redirects for their old addresses (see above)
 
@@ -202,7 +203,7 @@ Tests:
 - tree rules: SiteRootPage, UnionIndexPage, ToolIndexPage and
   EventIndexPage only where allowed, only once
 - the command: redirects for old `/nb/` and `/en/` union, tool and tool
-  category addresses; menu links point at the tool index; tool groups set
+  category addresses; menu links point at the tool index; every tool moved
 - existing suites (union page, peoply, menus, crawl, seed) pass
 
 ## Release 2: info and news indexes, `section`, "Siste nytt", old home tables

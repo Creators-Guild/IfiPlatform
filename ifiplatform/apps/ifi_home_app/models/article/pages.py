@@ -27,7 +27,6 @@ from ..page_mixins import (
     TranslationWarningMixin,
     editor_mode_allowed,
 )
-from .tools import ToolPage
 from ...translation.english_overlay import EnglishPreviewMixin
 
 # The order article lists use. published_date is a date, so many articles
@@ -321,29 +320,18 @@ class CategoryPage(
     )
     active_until = models.DateField(null=True, blank=True)
 
-    show_nested_tools = models.BooleanField(
-        default=False,
-        help_text=(
-            "Show tools from every subcategory below this one here too "
-            "(children, grandchildren, ...), not just this category's own "
-            "direct tools."
-        ),
-    )
-
     content_panels = Page.content_panels + [
         FieldPanel("intro"),
         FieldPanel("general_info"),
         FieldPanel("color"),
         FieldPanel("active_from"),
         FieldPanel("active_until"),
-        FieldPanel("show_nested_tools"),
     ]
 
     parent_page_types = ["ifi_home_app.ArticleIndexPage", "ifi_home_app.CategoryPage"]
     subpage_types = [
         "ifi_home_app.ArticlePage",
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.ToolPage",
     ]
 
     @property
@@ -383,12 +371,6 @@ class CategoryPage(
         context["articles"] = _articles_including_drafts_for_editor(
             articles, self, request.user
         ).order_by(*ARTICLE_ORDER)
-        tools_query = (
-            ToolPage.objects.descendant_of(self)
-            if self.show_nested_tools
-            else ToolPage.objects.child_of(self)
-        )
-        context["tools"] = tools_query.live().order_by("title")
         return context
 
 
@@ -435,7 +417,6 @@ class ArticleIndexPage(
     parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = [
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.ToolPage",
         "ifi_home_app.ArticlePage",
     ]
 
@@ -452,5 +433,4 @@ class ArticleIndexPage(
         context["suggested_articles"] = _articles_including_drafts_for_editor(
             suggested_articles, self, request.user
         ).order_by(*ARTICLE_ORDER)[:4]
-        context["tools"] = ToolPage.objects.child_of(self).live().order_by("title")
         return context

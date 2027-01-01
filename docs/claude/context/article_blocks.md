@@ -20,9 +20,8 @@ body *and* inside a `multi_column` column's own content
 `tool_card_block` all follow the same shape: a `PageChooserBlock` wrapping
 one page-type, reusing that content type's existing card partial
 (`article_card.html`/`category_card.html`/`union_card.html`/
-`tool_card.html`) rather than duplicating that markup a third or fourth
-time across `article_index_page.html`/`article_category_page.html`/
-`union_index_page.html`.
+`tool_card.html`, which the listing pages use too) rather than a second
+copy of that markup.
 
 ## article_paragraph_block
 

@@ -4,12 +4,6 @@
     "sender_role": "sender_role",
     "title": "title"
   },
-  "ifi_home_app.ToolPage": {
-    "description": "description",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title"
-  },
   "ifi_home_app.ArticlePage": {
     "body → heading → text": "body.*.text",
     "body → image → alt_text": "body.*.alt_text",
@@ -65,6 +59,19 @@
     "union_groups → row → groups → [] → general_info": "union_groups.*.groups.*.general_info",
     "union_groups → row → groups → [] → title": "union_groups.*.groups.*.title",
     "union_groups → row → title": "union_groups.*.title"
+  },
+  "ifi_home_app.ToolPage": {
+    "description": "description",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.ToolIndexPage": {
+    "general_info": "general_info",
+    "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
   },
   "ifi_home_app.SiteRootPage": {
     "search_description": "search_description",

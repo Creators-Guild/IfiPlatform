@@ -79,14 +79,6 @@ first. Don't sort an article list by `published_date` alone.
   property instead, since the header's accent underline needs its margin
   to move together with the indent.
 
-## CategoryPage.show_nested_tools
-
-Off by default — a category with its own subcategories (e.g. "Verktøy" ->
-"UIO Verktøy"/"Ifi Verktøy") otherwise only lists its *direct* child tools,
-leaving tools one or more levels down invisible on this page (still
-reachable by clicking into the subcategory). Turning this on lists every
-`ToolPage` anywhere below this category as one flat list.
-
 ## CategoryPage / ArticleIndexPage get_context
 
 Both add `can_edit_style` (same permission check `save_banner_style`

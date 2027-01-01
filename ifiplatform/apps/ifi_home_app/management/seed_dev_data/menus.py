@@ -6,6 +6,7 @@ English (_store_english)."""
 from ifi_home_app.models import ArticleIndexPage, EventIndexPage
 from ifi_home_app.models.article_models import (
     CategoryPage,
+    ToolIndexPage,
     UnionIndexPage,
     UnionPage,
 )
@@ -32,7 +33,7 @@ class MenuSeedMixin:
         news_index = nb_page(ArticleIndexPage, section="news")
         event_index = nb_page(EventIndexPage)
         unions_category = nb_page(UnionIndexPage)
-        tools_category = nb_page(CategoryPage, slug="ifi-verktøy")
+        tool_index = nb_page(ToolIndexPage)
         new_student_category = nb_page(CategoryPage, slug="ny-ifi-student")
         top_categories = [
             nb_page(CategoryPage, title=title, depth=info_index.depth + 1)
@@ -121,8 +122,8 @@ class MenuSeedMixin:
         )
         tools = group(
             ("Verktøy", "Tools"),
-            tools_category,
-            pages(children(tools_category)),
+            tool_index,
+            pages(children(tool_index)),
             icon="tools",
         )
         new_student = group(

@@ -19,6 +19,7 @@ from wagtail.models import Page, Site
 from ifi_home_app.management.check_pages.page_html import PageHTML
 from ifi_home_app.models import ArticleIndexPage, ArticlePage
 from ifi_home_app.models.article.pages import ARTICLE_ORDER, get_section_index
+from ifi_home_app.models.article.tools import ToolIndexPage, ToolPage
 from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.article_models import CategoryPage
 from ifi_home_app.models.event.pages import EventIndexPage, EventPage
@@ -80,23 +81,27 @@ class PageTypeTests(TestCase):
         info = get_section_index("info_articles")
         category = CategoryPage.objects.child_of(info).first()
         union_index = UnionIndexPage.objects.get()
-        self.assertEqual(union_index.get_parent().pk, site_root.pk)
-        self.assertEqual(EventIndexPage.objects.get().get_parent().pk, site_root.pk)
+        tool_index = ToolIndexPage.objects.get()
+        for section in (union_index, tool_index, EventIndexPage.objects.get()):
+            self.assertEqual(section.get_parent().pk, site_root.pk)
         allowed = {
             Page.get_first_root_node(): [],  # the site root exists already
-            site_root: [ArticleIndexPage],  # the event and union index exist
+            site_root: [ArticleIndexPage],  # the other sections exist already
             info: [CategoryPage, ArticlePage],
             category: [CategoryPage, ArticlePage],
             union_index: [UnionPage],
+            tool_index: [ToolPage],
         }
         page_types = [
             SiteRootPage,
             ArticleIndexPage,
             EventIndexPage,
             UnionIndexPage,
+            ToolIndexPage,
             CategoryPage,
             ArticlePage,
             UnionPage,
+            ToolPage,
         ]
         for parent, expected in allowed.items():
             for page_type in page_types:
@@ -131,6 +136,18 @@ class PageTypeTests(TestCase):
         for category in categories:
             with self.subTest(category=category.title):
                 self.assertIn(self._url(category), links)
+
+    def test_tool_index_lists_every_live_tool(self):
+        index = ToolIndexPage.objects.get()
+        hidden = ToolPage.objects.child_of(index).live().first()
+        hidden.unpublish()
+        tools = ToolPage.objects.child_of(index).live()
+        self.assertTrue(tools)
+        links = self._read(self._url(index)).links
+        self.assertNotIn(self._url(hidden), links)
+        for tool in tools:
+            with self.subTest(tool=tool.title):
+                self.assertIn(self._url(tool), links)
 
     def test_union_index_lists_every_active_union(self):
         index = UnionPage.objects.live().first().get_parent()

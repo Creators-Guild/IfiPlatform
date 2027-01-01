@@ -128,10 +128,10 @@ class Command(
             self._translate_page(article)
 
             if title == "Praktisk":
-                self._seed_tool(category, nb_locale, seed_image)
                 self._seed_new_student_articles(category, nb_locale, seed_image)
 
         self._seed_student_unions(artikkler, nb_locale, seed_image)
+        self._seed_tools(artikkler, nb_locale, seed_image)
         self._seed_events(artikkler, nb_locale, seed_image)
 
         self._seed_header_message(nb_locale)

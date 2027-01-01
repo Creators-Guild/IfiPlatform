@@ -1,9 +1,8 @@
 {% load i18n wagtailcore_tags wagtailimages_tags %}
 {% comment %}
-A tool as the same image+maker card used on the article index/category
-listing pages (see tool_card.css) -- shared by those pages and the "Tool
-Card" body block (article_models.py's tool_card_block(), see
-article_body_blocks.html/article_column_content.html).
+A tool as an image+maker card (see tool_card.css) -- shared by the tool
+index page (tool_index_page.html) and the "Tool Card" body block
+(tool_card_block(), see article_body_blocks.html/article_column_content.html).
 
 Usage: {% include "info_articles/partials/tool_card.html" with tool=<a ToolPage> %}
 {% endcomment %}

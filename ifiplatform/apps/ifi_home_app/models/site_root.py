@@ -14,6 +14,7 @@ class SiteRootPage(Page):  # pylint: disable=too-many-ancestors
         "ifi_home_app.ArticleIndexPage",
         "ifi_home_app.EventIndexPage",
         "ifi_home_app.UnionIndexPage",
+        "ifi_home_app.ToolIndexPage",
     ]
     max_count = 1
     translated_fields = []  # never shown

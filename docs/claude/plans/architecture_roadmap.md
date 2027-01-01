@@ -171,7 +171,6 @@ Wait with these; a part fixes them or rewrites the code they're in:
 | Editor mode On/Off label always English | React setup (the first island is the switch) |
 | `save_banner_style` says "auto"; banner style rows never cleaned up | Banners |
 | The page tree entry; `section` help text; union groups show retired unions; two union headings in Norwegian; template comments about union and tool cards | Page tree |
-| Tool card markup is copied | Page tree release 1 (the tool cards leave category pages) |
 | Most Peoply events at Escape don't count as events at Escape | Location pages (the "Place" field replaces matching by name) |
 | Move the real site to Docker; limited server access; uploads over 1 MB fail; Gunicorn's 30-minute timeout | Production on Docker |
 | Tidy the link fields in the menu group editor; menus aren't cached | Home page menus |

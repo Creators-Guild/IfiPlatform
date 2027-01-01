@@ -1,6 +1,6 @@
 # Wishlist
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 Features we'd like to add some day. None of them has a plan yet. Bugs and
 work that has to be done are in [to_fix.md](to_fix.md). When a wish gets a
@@ -144,6 +144,13 @@ plan or an issue, take it off this list. Paths are inside
 - **A union's Instagram posts on its union page.** The link already
   exists: `InstagramAccount.union_page` in `models/instagram.py`, which the
   sync fills in from the union page's social links.
+
+## Tools
+
+- **Tool groups.** The tool page lists every tool in one list. Tools used
+  to be split into "Ifi Verktøy" and "UIO Verktøy" categories. Idea: a
+  group choice on each tool (Ifi, UiO, other), with the tool page showing
+  one heading per group.
 
 ## Opening hours
 

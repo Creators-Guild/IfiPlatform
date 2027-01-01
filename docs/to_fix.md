@@ -203,12 +203,6 @@ those features launch.
 - [ ] **Menus aren't cached.** `get_menu()` makes several queries per group
   and per link, on every page, three times on the home page. Only worth
   doing if pages feel slow. Where: `models/menus.py`.
-- [ ] **Tool card markup is copied.** `article_index_page.html` and
-  `article_category_page.html` write the tool card inline instead of
-  including `info_articles/partials/tool_card.html` (the category version
-  adds an "In <subcategory>" label). Fix: give the partial an optional
-  label and include it.
-
 ## Translations
 
 - [ ] **Every page says it's in English.**
