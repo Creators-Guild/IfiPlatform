@@ -25,15 +25,24 @@ page that breaks.
 ## 1. Rehearse
 
 First merge `main` into the release branch and push it, so you rehearse
-what will be merged. Then, on the server:
+what will be merged. Then, on the server, with the branch's name in place
+of `<branch>`:
 
 ```bash
 bash /home/ubuntu/IfiPlatform/deploy/rehearse.sh <branch>
-bash /home/ubuntu/IfiPlatform/deploy/rehearse.sh <branch> move_unions_to_root   # with a one-off command
 ```
 
-Everything after the branch is a `manage.py` command, run after
-`migrate`.
+For example, for the branch `task/page-tree`:
+
+```bash
+bash /home/ubuntu/IfiPlatform/deploy/rehearse.sh task/page-tree
+```
+
+Some releases also need a command that you run by hand once, right after
+the deploy, for example one that moves pages to a new place in the tree.
+Rehearse that too: write it after the branch, the way you would write it
+after `python manage.py`. Most releases have no such command, and then you
+leave it out.
 
 What it does:
 
@@ -50,7 +59,7 @@ What it does:
    anywhere.
 6. Runs `check_pages --save --editor-check`: the site as it is today.
 7. Checks out the branch, installs it, runs `migrate` and the one-off
-   command.
+   command, if you gave one.
 8. Runs `check_pages --compare --editor-check`: what changed.
 9. Deletes the copy.
 
