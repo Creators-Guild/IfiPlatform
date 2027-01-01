@@ -1,6 +1,6 @@
 # Backups and recovery
 
-Last updated: 2026-09-29
+Last updated: 2027-01-01
 
 What is backed up on the production server, how to check that the
 backups are working, and how to restore from them. For the server itself,
@@ -15,7 +15,7 @@ see [prod_server.md](prod_server.md). For the tools used here (`systemctl`,
 | Script        | [deploy/backup/backup_db.sh](../../deploy/backup/backup_db.sh)                  |
 | When          | Daily at 05:00 (`ifiplatform-backup.timer`), and before `migrate` in every deploy |
 | Where         | `/mnt/backups/postgres/` and `/mnt/backups/media/`                              |
-| Storage       | A separate 20 GiB NREC volume (`ifiplattform-backups`), not the VM's own disk   |
+| Storage       | A separate 20 GiB NREC volume attached to the VM, not the VM's own disk         |
 | Kept for      | 14 days                                                                         |
 | Log           | `journalctl -u ifiplatform-backup` (the deploy's run is in the GitHub Actions log) |
 
@@ -97,7 +97,7 @@ error. Common causes:
 
 | Error                               | Cause                                                          |
 | ----------------------------------- | -------------------------------------------------------------- |
-| `/mnt/backups is not mounted`       | The volume is detached. Check it in the NREC dashboard, then `sudo mount -a` |
+| `/mnt/backups is not mounted`       | The volume is detached. Check it in the NREC dashboard, then `sudo mount -a`. If the VM was made from a snapshot, see [server_setup.md](server_setup.md#if-the-vm-was-made-from-a-snapshot) |
 | `Permission denied`                 | A folder under `/mnt/backups` isn't owned by `ubuntu`. Fix with `sudo chown -R ubuntu:ubuntu /mnt/backups/<folder>` |
 | `password authentication failed`    | The `DB_*` values in `.env` don't match the database            |
 | `No space left on device`           | The volume is full. Check `df -h /mnt/backups`                  |
@@ -125,6 +125,8 @@ journalctl -u ifiplatform-backup -n 5
 
 A backup you have never restored is a guess. Restore into a scratch
 database, look around, then delete it. This doesn't touch the live site.
+Every rehearsal ([releases.md](releases.md)) also restores the newest
+backup this way, so a clean rehearsal is a tested restore too.
 
 ```bash
 ls -lt /mnt/backups/postgres/ | head -3     # pick a dump

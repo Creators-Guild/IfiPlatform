@@ -58,4 +58,9 @@ python manage.py announce_deploy --clear  # remove the visitor banner
 # problem here must never fail a deploy that has already gone out.
 bash ../deploy/check_server_config.sh || true
 
-echo "Deploy complete."
+echo "Deploy complete. Opening every page to check for errors..."
+# Visitors only, nothing saved, no cache (see check_pages). It can't undo
+# the deploy, but a page with an error fails the GitHub Actions run, so the
+# failure email arrives the same night.
+python manage.py check_pages \
+    || { echo "The deploy went out, but check_pages found errors (listed above)."; exit 1; }

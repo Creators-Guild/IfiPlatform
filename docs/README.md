@@ -1,6 +1,6 @@
 # docs/
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 Project documentation beyond the main [README.md](../README.md). Each
 folder holds one kind of document. When you add a new doc, put it in the
@@ -55,6 +55,9 @@ into one folder per app, and features that span several apps go in
 
 - [prod_server.md](operations/prod_server.md): the NREC server, deploy
   flow, security and routine checks
+- [releases.md](operations/releases.md): releasing a change that can't
+  simply be undone: rehearsing it on a copy of the live site, release day,
+  and rolling back
 - [server_toolbox.md](operations/server_toolbox.md): how to use journalctl,
   systemctl, Nginx logs and friends to track down problems on the server
 - [management_commands.md](operations/management_commands.md): this
@@ -164,7 +167,8 @@ nobody can recover without them.
   project, SSH keys, GitHub admin and secrets, domain/DNS, DeepL, Umami,
   Peoply, email) and how to add or remove a person.
 - [ ] `operations/incidents.md`: what to do when production breaks:
-  rolling back a bad deploy, pausing the nightly deploy, who to tell.
+  rolling back a bad deploy (for planned releases this is in
+  `operations/releases.md`), pausing the nightly deploy, who to tell.
 - [ ] `SECURITY.md` (repo root): how to report a security problem
   privately. GitHub shows it on the repo's Security tab.
 

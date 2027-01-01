@@ -1,6 +1,6 @@
 # Production server
 
-Last updated: 2026-11-13
+Last updated: 2026-12-31
 
 How the live IfiPlatform site is hosted, deployed and secured. For the
 software itself, see [architecture/tech_stack.md](../architecture/tech_stack.md).
@@ -46,6 +46,11 @@ Browser ──HTTPS──▶ Nginx ──▶ Gunicorn ──▶ Django / Wagtail
     ├── media/                       user uploads (Wagtail images, documents)
     └── django_cache/                file-based cache shared by Gunicorn workers
 
+/home/ubuntu/rehearsal/              rehearsals of risky releases (deploy/rehearse.sh)
+├── IfiPlatform/, venv/              its own checkout and virtualenv
+├── media/                           a copy of media/, only during a rehearsal
+└── reports/                         the reports and log of each rehearsal
+
 /mnt/backups/                        separate NREC volume for backups
 ├── postgres/                        database dumps
 └── media/                           media/ archives
@@ -53,7 +58,8 @@ Browser ──HTTPS──▶ Nginx ──▶ Gunicorn ──▶ Django / Wagtail
 
 How the backups work and how to restore them:
 [backups_and_recovery.md](backups_and_recovery.md). How to rebuild the
-whole server: [server_setup.md](server_setup.md).
+whole server: [server_setup.md](server_setup.md). How rehearsals work:
+[releases.md](releases.md).
 
 The checkout is reset to `origin/main` on every deploy, and any change that
 isn't on `origin/main` by then is lost. Editing code directly on the server
@@ -141,6 +147,10 @@ What happens:
        [deploy/server_config/](../../deploy/server_config/) with the live
        files on the server. Any difference shows up as a yellow warning on
        the run's page in GitHub Actions. It never fails the deploy.
+   13. `manage.py check_pages`: opens every page as a visitor and lists
+       errors. The deploy is already out by then, but an error fails the
+       GitHub Actions run, so a broken page is noticed the same night. See
+       [releases.md](releases.md#the-check-after-every-deploy).
 
 Only one deploy can run at a time.
 
@@ -152,6 +162,10 @@ cd /home/ubuntu/IfiPlatform
 bash deploy/deploy.sh
 SKIP_COUNTDOWN=true bash deploy/deploy.sh   # without the 10-minute warning
 ```
+
+The nightly run only skips when `main` matches the last successful deploy
+*from Actions*, so a deploy started on the server runs again at 01:00
+(another countdown and restart). Use Actions whenever it works.
 
 ## Security
 
