@@ -20,10 +20,8 @@ for editors, so a non-editor visitor never receives a draft article here
 to render a badge for in the first place; not a permission check of its
 own.
 {% endcomment %}
-{% with category=article.category %}
-<a class="articlecard{% if category.category_section == "info_articles" %} articlecard--category{% endif %}{% if list_style %} articlecard--list{% endif %}{% if fixed_ratio == False %} articlecard--unlocked-ratio{% endif %}"
-   href="{% pageurl article %}"
-   {% if category.category_section == "info_articles" %}style="--accent-color: var(--color-{{ category.color }})"{% endif %}>
+<a class="articlecard{% if list_style %} articlecard--list{% endif %}{% if fixed_ratio == False %} articlecard--unlocked-ratio{% endif %}"
+   href="{% pageurl article %}">
     {% if article.hero_image %}
         {% image article.hero_image fill-400x250 as article_thumb %}
         <img src="{{ article_thumb.url }}" alt="{{ article.hero_image_alt|default:article.title }}">
@@ -60,4 +58,3 @@ own.
         <svg viewBox="0 0 16 9" aria-hidden="true" focusable="false"><path d="M0 0h16L8 9z" fill="currentColor"/></svg>
     </button>
 </a>
-{% endwith %}

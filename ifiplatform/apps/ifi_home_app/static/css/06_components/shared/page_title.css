@@ -2,7 +2,7 @@
 .category-page h1,
 .article-page h1 {
   display: inline-block;
-  border-bottom: 4px solid var(--accent-color, var(--color-border));
+  border-bottom: 4px solid var(--accent-color, var(--color-accent));
   padding-bottom: 0.4rem;
 }
 

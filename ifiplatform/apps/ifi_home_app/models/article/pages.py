@@ -143,13 +143,6 @@ class ArticlePage(
     subpage_types = []
 
     @property
-    def category(self):
-        """The CategoryPage this article lives under, or None if it was
-        created directly under an ArticleIndexPage instead."""
-        parent = self.get_parent().specific
-        return parent if isinstance(parent, CategoryPage) else None
-
-    @property
     def display_author_name(self):
         """See docs/claude/context/article_pages.md for the full fallback
         chain once `author` is deleted."""
@@ -298,19 +291,6 @@ class CategoryPage(
         help_text="Optional -- a short paragraph of general information about this category, shown below the intro.",
     )
 
-    COLOR_CHOICES = [
-        ("turq", "Turquoise"),
-        ("pink", "Pink"),
-        ("purple", "Purple"),
-    ]
-
-    color = models.CharField(
-        max_length=20,
-        choices=COLOR_CHOICES,
-        default="turq",
-        help_text="Accent color used for this category and its articles.",
-    )
-
     # blank = always shown ("main" category); set = shown only while today
     # falls within the range.
     active_from = models.DateField(
@@ -323,7 +303,6 @@ class CategoryPage(
     content_panels = Page.content_panels + [
         FieldPanel("intro"),
         FieldPanel("general_info"),
-        FieldPanel("color"),
         FieldPanel("active_from"),
         FieldPanel("active_until"),
     ]
@@ -350,13 +329,6 @@ class CategoryPage(
     @property
     def is_visible(self):
         return not self.is_seasonal or self.is_currently_active
-
-    @property
-    def category_section(self):
-        """This category's section ('info_articles' or 'news'), inherited
-        from the nearest ArticleIndexPage ancestor."""
-        nearest_index = self.get_ancestors().type(ArticleIndexPage).specific().last()
-        return nearest_index.section if nearest_index else None
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)

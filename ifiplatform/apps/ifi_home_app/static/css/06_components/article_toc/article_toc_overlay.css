@@ -10,7 +10,7 @@
   overflow-y: auto;
   box-sizing: border-box;
   padding: 1.25rem;
-  border-left: 6px solid var(--accent-color, var(--color-border));
+  border-left: 6px solid var(--accent-color, var(--color-accent));
   border-radius: 12px;
   box-shadow: 0 4px 16px var(--color-shadow);
 }
@@ -85,5 +85,5 @@
 
 .toc-overlay-list a:hover {
   color: var(--color-text-muted);
-  border-bottom-color: var(--accent-color, var(--color-text-muted));
+  border-bottom-color: var(--accent-color, var(--color-accent));
 }

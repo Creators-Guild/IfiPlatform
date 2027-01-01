@@ -22,7 +22,7 @@ from wagtail.models import Locale, Page
 from ifi_home_app.models import ArticleIndexPage, ArticlePage, SiteRootPage
 from ifi_home_app.models.article_models import CategoryPage
 
-from .constants import CATEGORY_SPECS
+from .constants import CATEGORY_TITLES
 from .events import EventSeedMixin
 from .helpers import SeedHelpersMixin
 from .magazine import MagazineSeedMixin
@@ -106,13 +106,9 @@ class Command(
         )
         self._translate_page(info_articles)
 
-        for title, color in CATEGORY_SPECS:
+        for title in CATEGORY_TITLES:
             category = self._get_or_create_page(
-                info_articles,
-                CategoryPage,
-                title,
-                nb_locale,
-                color=color,
+                info_articles, CategoryPage, title, nb_locale
             )
             self._translate_page(category)
 

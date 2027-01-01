@@ -15,13 +15,7 @@ SEED_IMAGE_PATH = (
 )
 SEED_IMAGE_TITLE = "Dev seed placeholder image"
 
-CATEGORY_SPECS = [
-    ("Praktisk", "turq"),
-    ("Akademisk", "pink"),
-    ("Sosialt", "purple"),
-    ("Hjelp", "turq"),
-    ("IfiPlattform", "pink"),
-]
+CATEGORY_TITLES = ["Praktisk", "Akademisk", "Sosialt", "Hjelp", "IfiPlattform"]
 
 # Deliberately long, wraps-onto-multiple-words name -- exercises the home
 # nav's Student Unions dropdown at a length real union names can plausibly

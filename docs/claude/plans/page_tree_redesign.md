@@ -13,11 +13,17 @@ release 2 is deployed and the Location pages section has moved into a plan
 of its own.
 
 Status (2027-01-01): release 1 started on branch `task/page_tree_redesign`,
-in steps: (1) the swap helper, `SiteRootPage` and the hub swapped (0171),
-done; (2) unions: `UnionIndexPage` (0172), the union card gone, done;
-(3) tools: `ToolIndexPage` (0173), one flat list, no groups (the user's
-choice, 2027-01-01; groups are a wish in `docs/wishlist.md`), done; (4) category colour; (5) the one-off command; (6) seed, docs
-and notes. The helper updates more tables than listed below: see
+in steps:
+1. the swap helper, `SiteRootPage` and the hub swapped (0171): done
+2. unions: `UnionIndexPage` (0172), the union card gone: done
+3. tools: `ToolIndexPage` (0173), one flat list, no groups (the user's
+   choice, 2027-01-01; groups are a wish in `docs/wishlist.md`): done
+4. category colour removed (0174), with `category_section` and
+   `ArticlePage.category`, which had no readers left: done
+5. the one-off command
+6. seed, docs and notes
+
+The helper updates more tables than listed below: see
 `docs/claude/context/migrations.md`.
 
 Paths are relative to `ifiplatform/apps/ifi_home_app/` unless they start
@@ -216,9 +222,8 @@ Tests:
   CategoryPage. `ArticlePage` parents = InfoIndexPage, NewsIndexPage,
   CategoryPage.
 - Replace the `section` readers: `get_section_index("news")` (home view) →
-  `NewsIndexPage.objects.live().first()`; `category_section` (article
-  card) → the nearest index's type; then `RemoveField section` and
-  `get_section_index`.
+  `NewsIndexPage.objects.live().first()` (`category_section` went in
+  release 1); then `RemoveField section` and `get_section_index`.
 - Shared fields and template: a small abstract base for the two indexes
   (intro, general_info, banner style mixins); NewsIndexPage can reuse
   `article_index_page.html` until the news behaviour issue.

@@ -26,7 +26,7 @@
         {% include "info_articles/partials/article_save_bar.html" %}
     {% endif %}
     {% include "info_articles/partials/translation_nudge.html" %}
-    <div class="category-page" style="--accent-color: var(--color-{{ page.color }})">
+    <div class="category-page">
         {% include "info_articles/partials/page_title_banner.html" %}
 
         {% if needs_translation %}
@@ -42,7 +42,7 @@
             <h2 class="section-heading">{% trans "Subcategories" %}</h2>
             <div class="category-grid">
                 {% for subcategory in main_subcategories %}
-                    <a class="category-card" href="{% pageurl subcategory %}" style="--accent-color: var(--color-{{ subcategory.color }})">
+                    <a class="category-card" href="{% pageurl subcategory %}">
                         <h2>{{ subcategory.title }}</h2>
                     </a>
                 {% endfor %}
@@ -53,7 +53,7 @@
             <h2 class="section-heading">{% trans "Happening now" %}</h2>
             <div class="category-grid category-grid--seasonal">
                 {% for subcategory in seasonal_subcategories %}
-                    <a class="category-card category-card--seasonal" href="{% pageurl subcategory %}" style="--accent-color: var(--color-{{ subcategory.color }})">
+                    <a class="category-card category-card--seasonal" href="{% pageurl subcategory %}">
                         <span class="category-badge">{% trans "Limited time" %}</span>
                         <h2>{{ subcategory.title }}</h2>
                     </a>

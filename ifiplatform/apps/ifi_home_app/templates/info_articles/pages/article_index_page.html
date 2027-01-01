@@ -41,7 +41,7 @@
     <h2 class="section-heading">{% trans "Categories" %}</h2>
     <div class="category-grid">
         {% for category in main_categories %}
-            <a class="category-card" href="{% pageurl category %}" style="--accent-color: var(--color-{{ category.color }})">
+            <a class="category-card" href="{% pageurl category %}">
                 <h2>{{ category.title }}</h2>
             </a>
         {% endfor %}
@@ -51,7 +51,7 @@
         <h2 class="section-heading">{% trans "Happening now" %}</h2>
         <div class="category-grid category-grid--seasonal">
             {% for category in seasonal_categories %}
-                <a class="category-card category-card--seasonal" href="{% pageurl category %}" style="--accent-color: var(--color-{{ category.color }})">
+                <a class="category-card category-card--seasonal" href="{% pageurl category %}">
                     <span class="category-badge">{% trans "Limited time" %}</span>
                     <h2>{{ category.title }}</h2>
                 </a>

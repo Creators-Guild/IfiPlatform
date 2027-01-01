@@ -12,7 +12,7 @@ from ifi_home_app.models.article_models import (
 )
 from ifi_home_app.models.menus import Menu, MenuGroup, MenuGroupLink, MenuSlot
 
-from .constants import CATEGORY_SPECS, LONG_UNION_NAME
+from .constants import CATEGORY_TITLES, LONG_UNION_NAME
 
 LISTINGS_AT = ("Annonser hos", "Listings at")
 
@@ -37,7 +37,7 @@ class MenuSeedMixin:
         new_student_category = nb_page(CategoryPage, slug="ny-ifi-student")
         top_categories = [
             nb_page(CategoryPage, title=title, depth=info_index.depth + 1)
-            for title, _color in CATEGORY_SPECS
+            for title in CATEGORY_TITLES
         ]
 
         def group(titles, link_page=None, links=(), short_titles=("", ""), icon=""):

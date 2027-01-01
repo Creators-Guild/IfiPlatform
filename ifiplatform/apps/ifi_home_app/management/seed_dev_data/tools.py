@@ -52,7 +52,6 @@ class ToolSeedMixin:
             "Ny Ifi Student?",
             nb_locale,
             slug="ny-ifi-student",
-            color="turq",
             intro="Her er alt du skulle trenge som en ny Ifi Student!",
         )
         self._translate_page(new_student_category)
