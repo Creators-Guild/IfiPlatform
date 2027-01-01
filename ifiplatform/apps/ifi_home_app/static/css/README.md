@@ -70,10 +70,11 @@ apps/ifi_home_app/templates/css_links/
   home_base.html            -- app tier: what EVERY page here needs,
                                included once in home_base.html
   home_index.html           -- section tier: one per page family.
-  article.html                 category.html covers both
-  category.html                article_index_page and
-  studentunion_category.html   article_category_page, whose
-  union.html                   stylesheet needs are identical.
+  article.html                 category.html covers
+  category.html                article_index_page,
+  union_index.html             article_category_page and
+  union.html                   tool_index_page, whose stylesheet
+                               needs are identical.
   event.html
   event_index.html
   tool.html
@@ -90,7 +91,7 @@ being something every template has to get right:
   specific file can still override it. Never link a base file *after*
   those components -- it would win instead. This is why
   `popover_base.css`/`modal_base.css` sit in `category.html` and
-  `studentunion_category.html` unconditionally, even though only editor
+  `union_index.html` unconditionally, even though only editor
   mode uses them, rather than in `article_editor.html`.
 - `title_banner.css` is linked after `category_header.css`,
   `section_heading.css` and `page_title.css`. Its `.title-banner h1` rule

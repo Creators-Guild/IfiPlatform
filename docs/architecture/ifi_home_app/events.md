@@ -1,6 +1,6 @@
 # Events
 
-Last updated: 2026-10-20
+Last updated: 2027-01-01
 
 How events work on the site: the event pages, the event list and the
 sub-event calendar, the events box on the home page, and the sync that
@@ -24,13 +24,14 @@ menu entries, are in [menus.md](menus.md).
 ## Where events sit in the page tree
 
 ```
-ArticleIndexPage (hub)
-└── EventIndexPage          the events overview, one per language
+SiteRootPage
+└── EventIndexPage          the events overview, only one
     └── EventPage           an event
         └── EventPage       a sub-event (only one level deep)
 ```
 
-- `EventIndexPage` may only have `EventPage` children.
+- `EventIndexPage` can only sit under the `SiteRootPage`, once, and may
+  only have `EventPage` children.
 - `EventPage` may sit under an `EventIndexPage` or another `EventPage`.
 - `EventPage.can_create_at` stops a sub-event from having sub-events of
   its own. `subpage_types` can only limit page *types*, not depth, so this

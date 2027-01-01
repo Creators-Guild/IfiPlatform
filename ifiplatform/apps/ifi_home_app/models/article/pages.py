@@ -55,7 +55,7 @@ def get_section_index(section):
     return ArticleIndexPage.objects.live().filter(section=section).first()
 
 
-# Current tree: ArticleIndexPage -> CategoryPage -> ArticlePage
+# Tree: SiteRootPage -> ArticleIndexPage -> CategoryPage -> ArticlePage
 
 
 class ArticlePage(

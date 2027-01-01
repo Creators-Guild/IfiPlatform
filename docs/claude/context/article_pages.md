@@ -7,11 +7,13 @@ Context for future Claude sessions. Not a human-facing doc.
 
 ## Why ArticlePage/CategoryPage/ArticleIndexPage stay in one file
 
-Genuinely mutually referential: `isinstance` checks in `can_create_at()`/
-`category` run both directions, and `get_context()` on each queries the
-others live. Splitting further would need artificial local imports for no
-real benefit — deliberately not split, unlike the rest of the original
-`article_models.py` monolith.
+`get_context()` on `CategoryPage` and `ArticleIndexPage` queries the other
+models, through helpers the two share (`ARTICLE_ORDER`,
+`_articles_including_drafts_for_editor`, `_split_categories_by_season`).
+Splitting further would need artificial local imports for no real benefit —
+deliberately not split, unlike the rest of the original `article_models.py`
+monolith. (`ArticlePage.can_create_at()` and `ArticlePage.category` used to
+tie them together too; both went in page tree release 1.)
 
 ## _articles_including_drafts_for_editor
 

@@ -29,16 +29,16 @@ def _make_union(**kwargs):
     return union
 
 
-def _make_union_category(**kwargs):
+def _make_union_index(**kwargs):
     root = Page.get_first_root_node()
     nb_locale, _ = Locale.objects.get_or_create(language_code="nb")
     kwargs.setdefault("title", "Studentforeninger")
     kwargs.setdefault("slug", "studentforeninger")
     kwargs.setdefault("locale", nb_locale)
-    category = UnionIndexPage(**kwargs)
-    root.add_child(instance=category)
-    category.save_revision().publish()
-    return category
+    union_index = UnionIndexPage(**kwargs)
+    root.add_child(instance=union_index)
+    union_index.save_revision().publish()
+    return union_index
 
 
 def _make_mismatch(**kwargs):
@@ -76,7 +76,7 @@ class CreateUnionPagesForMissingOrgsActionTests(TestCase):
 
     @patch("ifi_home_app.admin.get_organizations")
     def test_creates_draft_union_page_and_resolves_mismatch(self, mock_get_orgs):
-        category = _make_union_category()
+        union_index = _make_union_index()
         mock_get_orgs.return_value = [
             {
                 "id": "org-1",
@@ -91,7 +91,7 @@ class CreateUnionPagesForMissingOrgsActionTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         stub = UnionPage.objects.get(title="New Org")
-        self.assertEqual(stub.get_parent().specific, category)
+        self.assertEqual(stub.get_parent().specific, union_index)
         self.assertEqual(stub.peoply_organization_id, "org-1")
         self.assertEqual(stub.website_url, "https://neworg.example")
         self.assertFalse(stub.live)
@@ -101,7 +101,7 @@ class CreateUnionPagesForMissingOrgsActionTests(TestCase):
 
     @patch("ifi_home_app.admin.get_organizations")
     def test_non_superuser_is_refused(self, mock_get_orgs):
-        _make_union_category()
+        _make_union_index()
         mock_get_orgs.return_value = [
             {"id": "org-1", "name": "New Org", "urlId": "neworg", "websiteUrl": None}
         ]
@@ -131,7 +131,7 @@ class CreateUnionPagesForMissingOrgsActionTests(TestCase):
 
     @patch("ifi_home_app.admin.get_organizations")
     def test_org_no_longer_on_peoply_is_skipped_not_resolved(self, mock_get_orgs):
-        _make_union_category()
+        _make_union_index()
         mock_get_orgs.return_value = (
             []
         )  # org-1 vanished from Peoply since it was flagged
@@ -160,7 +160,7 @@ class CreateUnionPagesForMissingOrgsActionTests(TestCase):
 
     @patch("ifi_home_app.admin.get_organizations")
     def test_already_resolved_mismatch_is_skipped(self, mock_get_orgs):
-        _make_union_category()
+        _make_union_index()
         mock_get_orgs.return_value = [
             {"id": "org-1", "name": "New Org", "urlId": "neworg", "websiteUrl": None}
         ]

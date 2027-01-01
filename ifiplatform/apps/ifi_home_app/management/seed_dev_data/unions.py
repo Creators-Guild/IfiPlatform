@@ -13,17 +13,17 @@ from .constants import (
 
 class UnionSeedMixin:
     def _seed_student_unions(self, site_root, nb_locale, seed_image):
-        union_category = self._get_or_create_page(
+        union_index = self._get_or_create_page(
             site_root,
             UnionIndexPage,
             "Studentforeninger",
             nb_locale,
         )
-        self._translate_page(union_category)
+        self._translate_page(union_index)
 
         for name in ["Testforening 1", "Testforening 2", LONG_UNION_NAME]:
             union = self._get_or_create_page(
-                union_category,
+                union_index,
                 UnionPage,
                 name,
                 nb_locale,
@@ -84,7 +84,7 @@ class UnionSeedMixin:
 
         Navet alone also gets a full sitting_members spread plus fake
         contact/social data -- see docs/claude/context/article_unions.md."""
-        union_category = UnionIndexPage.objects.get(
+        union_index = UnionIndexPage.objects.get(
             slug="studentforeninger", locale=nb_locale
         )
         unions = {}
@@ -132,7 +132,7 @@ class UnionSeedMixin:
                 else {}
             )
             union = self._get_or_create_page(
-                union_category,
+                union_index,
                 UnionPage,
                 title,
                 nb_locale,

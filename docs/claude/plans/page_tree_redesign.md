@@ -23,7 +23,12 @@ in steps:
 5. the one-off command `move_sections_to_root` and its test: done. A
    menu link is removed instead of re-pointed when its group already
    links the tool index (no double "Verktøy" entries).
-6. seed, docs and notes
+6. seed, docs and notes: done
+
+Next: rehearse with
+`bash /home/ubuntu/IfiPlatform/deploy/rehearse.sh task/page_tree_redesign move_sections_to_root`
+on the server, then release day (`docs/operations/releases.md`). After
+the command has run on production, delete it and its test.
 
 The helper updates more tables than listed below: see
 `docs/claude/context/migrations.md`.

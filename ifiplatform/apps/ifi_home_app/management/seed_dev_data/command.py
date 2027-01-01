@@ -52,8 +52,9 @@ class Command(
 ):
     help = (
         "Populates the local dev database with a dummy nb article tree "
-        "(index pages, categories, a test article per category, a student "
-        "union category with two unions, and a tool page) plus an admin/admin superuser, with "
+        "(index pages, categories, a test article per category, a union "
+        "index with three unions, and a tool index with two tools) plus an "
+        "admin/admin superuser, with "
         "English stored for each. "
         "Re-running is a no-op for anything that already exists."
     )

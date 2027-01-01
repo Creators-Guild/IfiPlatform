@@ -68,16 +68,16 @@ def _make_event_index(**kwargs):
     return index
 
 
-def _make_union_category(**kwargs):
+def _make_union_index(**kwargs):
     root = Page.get_first_root_node()
     nb_locale, _ = Locale.objects.get_or_create(language_code="nb")
     kwargs.setdefault("title", "Studentforeninger")
     kwargs.setdefault("slug", "studentforeninger")
     kwargs.setdefault("locale", nb_locale)
-    category = UnionIndexPage(**kwargs)
-    root.add_child(instance=category)
-    category.save_revision().publish()
-    return category
+    union_index = UnionIndexPage(**kwargs)
+    root.add_child(instance=union_index)
+    union_index.save_revision().publish()
+    return union_index
 
 
 def _fake_org(**kwargs):
@@ -496,7 +496,7 @@ class CheckPeoplyUnionMatchesTests(TestCase):
         self.assertFalse(UnionPage.objects.filter(title="New Org").exists())
 
     def test_create_missing_creates_draft_stub_under_sole_category(self):
-        category = _make_union_category()
+        union_index = _make_union_index()
         self._patch_organizations(
             [_fake_org(id="org-1", name="New Org", websiteUrl="https://neworg.example")]
         )
@@ -505,7 +505,7 @@ class CheckPeoplyUnionMatchesTests(TestCase):
         call_command("check_peoply_union_matches", "--create-missing", stdout=out)
 
         stub = UnionPage.objects.get(title="New Org")
-        self.assertEqual(stub.get_parent().specific, category)
+        self.assertEqual(stub.get_parent().specific, union_index)
         self.assertEqual(stub.peoply_organization_id, "org-1")
         self.assertEqual(stub.website_url, "https://neworg.example")
         self.assertFalse(stub.live)  # draft only, not published

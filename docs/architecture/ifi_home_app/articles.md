@@ -1,6 +1,6 @@
 # Articles
 
-Last updated: 2026-10-13
+Last updated: 2027-01-01
 
 How information articles and news are built: the three page types
 (`ArticleIndexPage`, `CategoryPage` and `ArticlePage`), the StreamField
@@ -14,8 +14,8 @@ events in [events.md](events.md), and the side menu in [menus.md](menus.md).
 ## What it is
 
 - **Visitors** see an index page ("Informasjonsartikkler" or "Nyheter")
-  with category cards, suggested articles and tools. A category lists its
-  subcategories, articles and tools. An article has a title, a byline, an
+  with category cards and suggested articles. A category lists its
+  subcategories and articles. An article has a title, a byline, an
   intro, an optional hero image, a table of contents and a body.
 - **Editors** write the content (title, intro, body and so on) in the
   Wagtail admin, like any other Wagtail page.
@@ -29,7 +29,7 @@ events in [events.md](events.md), and the side menu in [menus.md](menus.md).
 All three models are in `apps/ifi_home_app/models/article/pages.py`.
 
 ```
-ArticleIndexPage (section = hub)            one per language, the site root
+SiteRootPage                                the site root, see overview.md
 ├── ArticleIndexPage (section = info_articles)
 │   └── CategoryPage
 │       ├── ArticlePage
@@ -41,8 +41,8 @@ ArticleIndexPage (section = hub)            one per language, the site root
 
 | Page type | May sit under (`parent_page_types`) | May hold (`subpage_types`) |
 | --- | --- | --- |
-| `ArticleIndexPage` | anything (not restricted) | `ArticleIndexPage`, `CategoryPage`, `StudentUnionCategoryPage`, `ToolPage`, `EventIndexPage`, `ArticlePage` |
-| `CategoryPage` | `ArticleIndexPage`, `CategoryPage` | `ArticlePage`, `CategoryPage`, `StudentUnionCategoryPage`, `ToolPage` |
+| `ArticleIndexPage` | `SiteRootPage` | `CategoryPage`, `ArticlePage` |
+| `CategoryPage` | `ArticleIndexPage`, `CategoryPage` | `ArticlePage`, `CategoryPage` |
 | `ArticlePage` | `CategoryPage`, `ArticleIndexPage` | nothing |
 
 **The `section` field** on `ArticleIndexPage` says which part of the site
@@ -52,21 +52,11 @@ an index belongs to:
 | --- | --- |
 | `info_articles` | The information articles (the default) |
 | `news` | News. The home page's newsbar takes its articles from here |
-| `hub` | Structural only. It holds the other index pages, and is never a real destination |
 
 - `get_section_index(section)` returns the live index for a section in
   the active language. The home page uses it to find the news index.
-- A `CategoryPage` finds its own section with `category_section`: the
-  `section` of the nearest `ArticleIndexPage` above it. Article cards use
-  it to give info-article categories their accent colour.
 - Menus don't use `section`. Editors pick menu links by hand, see
   [menus.md](menus.md).
-- `ArticlePage.can_create_at()` stops editors from creating an article
-  directly under a `hub` index. `parent_page_types` alone can only check
-  the page type, not a field value.
-- The hub is never shown on its own. It is the site root, but the home URL
-  goes to a Django view (see [overview.md](../overview.md#from-request-to-page)),
-  and the breadcrumbs skip any `hub` ancestor.
 
 ## The models and the fields that matter
 
@@ -78,21 +68,18 @@ an index belongs to:
 | `section` | See above |
 
 `get_context()` adds `main_categories` and `seasonal_categories` (live
-child categories), `union_categories`, `tools` (direct child tools), and
-`suggested_articles`: the 4 newest articles anywhere below the index.
+child categories) and `suggested_articles`: the 4 newest articles anywhere
+below the index.
 
 ### CategoryPage
 
 | Field | For |
 | --- | --- |
 | `intro`, `general_info` | Rich text under the title |
-| `color` | Accent colour (`turq`, `pink`, `purple`) for the category and its articles |
 | `active_from`, `active_until` | Leave both blank for a normal category. Set them for a *seasonal* one, shown under "Happening now" only between those dates |
-| `show_nested_tools` | Also list tools from every subcategory below, not just direct children |
 
-`get_context()` adds `main_subcategories`, `seasonal_subcategories`,
-`union_categories`, `articles` (direct children, newest first) and
-`tools`.
+`get_context()` adds `main_subcategories`, `seasonal_subcategories` and
+`articles` (direct children, newest first).
 
 ### ArticlePage
 
@@ -108,8 +95,6 @@ child categories), `union_categories`, `tools` (direct child tools), and
 
 Useful properties:
 
-- `category`: the parent `CategoryPage`, or `None` if the article sits
-  directly under an index.
 - `display_author_name`: the name to show in the byline. Once the author
   is deleted it falls back to `author_display_name` (the value `"unknown"`
   shows as "Unknown").
@@ -156,7 +141,7 @@ editors can use `paragraph`, `image` and the four card blocks, but not
   `id` made with `slugify` from its text, and the contents list links to
   those ids.
 - `union_group_block()` is in the same file but is not an article block.
-  It is used by `StudentUnionCategoryPage`, see
+  It is used by `UnionIndexPage`, see
   [unions_and_tools.md](unions_and_tools.md).
 
 ## Article and block styles
