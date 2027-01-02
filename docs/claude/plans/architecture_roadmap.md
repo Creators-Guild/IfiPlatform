@@ -33,7 +33,7 @@ semester start become contributor issues.
 | Part | What changes | Plan |
 | --- | --- | --- |
 | 1. Safety net | `check_pages`: opens every page in Norwegian and English, compares before and after, and checks that the Wagtail editor loads the same text visitors see. `deploy/rehearse.sh`: a rehearsal on a copy of production, on the server. Tests for what the page tree changes. Releases deployed by hand. Every deploy ends with `check_pages`. | done 2027-01-01; how-to in `docs/operations/releases.md` |
-| 2. Page tree | One page type per job: `SiteRootPage`, `InfoIndexPage`, `NewsIndexPage`, `UnionIndexPage`, `ToolIndexPage`; `section` and the category colour removed; news one list; old home tables deleted. Two releases. | `page_tree_redesign.md` |
+| 2. Page tree | One page type per job: `SiteRootPage`, `InfoIndexPage`, `NewsIndexPage`, `UnionIndexPage`, `ToolIndexPage`; `section` and the category colour removed; news one list; old home tables deleted. Two releases. | done 2027-01-02; the tree is in `docs/architecture/overview.md` |
 | 3. React setup | Vite + django-vite, Node in CI, the dev container and (until Docker) the current server, one small example island to copy (the Editor mode switch). | `react_islands.md` |
 | 4. Editor mode | Named choices in one `styles` field, React panel, grid, hero image as a block. Replaces about 7,400 lines. All of it before semester start (user, 2026-12-30). | `editor_mode_redesign.md` |
 | 5. Production on Docker | The real site moves to the Docker setup the Halloween site used. React gets built inside the image, and Node leaves the server. | `docker_servers.md` (phase 2) |
@@ -44,7 +44,7 @@ semester start become contributor issues.
 | 10. Cards | A redesign of all cards (article, category, union, tool): one look, no category colours, and the rendering problems fixed. Decided 2026-12-30: no colours on cards. | not written (later) |
 | 11. Tool pages | A redesign of the tool page. | not written (later) |
 | 12. Colours | One simple colour system with a palette (and themes). Today `tokens.css` has 57 colour variables, with several names for the same colour (`--color-bright`, `--color-bg`, `--color-bg-light` and `--color-on-accent` are all `#fffff9`), and 35 colours are written straight into 7 other CSS files. The names Editor mode saves were decided 2026-12-30 (by colour, full words, `offwhite`; see `editor_mode_redesign.md`), and so were the rules that keep the jobs few (see Decisions). | not written (later) |
-| 13. Location pages | A new page type, one page per place, in its own section ("Steder"). Opening hours move into the place page; events get a "Place" field. Decided 2026-12-30, see `page_tree_redesign.md`. | `page_tree_redesign.md` for now |
+| 13. Location pages | A new page type, one page per place, in its own section ("Steder"). Opening hours move into the place page; events get a "Place" field. Decided 2026-12-30. | `location_pages.md` |
 | 14. Leftovers | `to_fix.md` entries that no part fixes become issues. | `docs/to_fix.md` |
 
 ## What each part needs first
@@ -94,6 +94,7 @@ articles soon, on the new content model. Target dates:
 3. **Page tree release 2:** info and news index pages, `section` removed,
    "Siste nytt" flattened, old home tables deleted (by 5 January).
    Rehearse, deploy, run `flatten_news`, check the redirects and menus.
+   Done 2027-01-02.
 4. **Folders, models** (5 January, about half a day): the `pages/`
    folder, clearer file names, one import path. No migration: Django
    finds a model by app and class name, and old migrations only import
@@ -128,7 +129,7 @@ slip: union, category and index pages are where many issues land.
 ### January – February
 
 - **Contributors:** the news behaviour (30-day rule, "Show until",
-  "Earlier news"; see `page_tree_redesign.md`), the location page parts
+  "Earlier news"; in `docs/to_fix.md`), the location page parts
   once the models are in, and the free leftovers. Later: "Also show in".
 - **Project lead and Claude:**
   - Location pages, right after semester start: the models and moving the
@@ -178,7 +179,6 @@ Wait with these; a part fixes them or rewrites the code they're in:
 | Images with text can't get an English version | Editor mode (the image block changes) |
 | Editor mode On/Off label always English | React setup (the first island is the switch) |
 | `save_banner_style` says "auto"; banner style rows never cleaned up | Banners |
-| The page tree entry; `section` help text; union groups show retired unions; two union headings in Norwegian; template comments about union and tool cards | Page tree |
 | Most Peoply events at Escape don't count as events at Escape | Location pages (the "Place" field replaces matching by name) |
 | Move the real site to Docker; limited server access; uploads over 1 MB fail; Gunicorn's 30-minute timeout | Production on Docker |
 | Tidy the link fields in the menu group editor; menus aren't cached | Home page menus |
@@ -187,7 +187,8 @@ Free from semester start: the "Sync Peoply now" button, `--after` read as
 UTC, the timer for Wagtail's publishing schedule, ifiavis Sanity access, deleted Instagram posts, more thorough logs
 (needs decisions first), out-of-date comments (timer, Peoply docstrings and
 proxies), the ifi commands entry, an EU email service, a DeepL key for
-development. Also a good first issue: the Gunicorn entry is out of date
+development, union groups showing retired unions, the two union headings
+in Norwegian. Also a good first issue: the Gunicorn entry is out of date
 (`gunicorn` has been in `requirements.txt` since 2026-10-14); update it and
 `docs/operations/server_setup.md`.
 
@@ -202,7 +203,8 @@ Asked when the part starts. My recommendation first.
 - **Safety net:** all decided 2026-12-30 (rehearsals on the server, releases
   deployed by hand, text only, the editor check with a save test,
   `check_pages` after every deploy). Done; see `docs/operations/releases.md`.
-- **Page tree:** all decided 2026-12-30, see `page_tree_redesign.md`.
+- **Page tree:** all decided 2026-12-30; done 2027-01-02. Location pages: see
+  `location_pages.md`.
 - **React setup:** all decided 2026-12-30, see `react_islands.md`:
   TypeScript; translations through props; built in CI and the dev
   container, on the current server with Node until production moves to

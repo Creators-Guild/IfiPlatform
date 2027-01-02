@@ -90,6 +90,30 @@ permissions by hand, as Django doesn't).
   migration renames them, so it can't run in the tests. The rehearsal runs
   the migrations themselves.
 
+## Moving or deleting pages: a one-off command, not a migration
+
+Migrations don't fire Wagtail's page-move signals, so a page moved in a
+migration gets no redirects. Move pages in a one-off management command
+run right after the deploy (`docs/operations/releases.md`), then delete
+the command and its test. Two are in git history: `move_sections_to_root`
+(c9a04e3) and `flatten_news` (535b985).
+
+- `page.move()` makes the Norwegian redirects (Wagtail) and the English
+  ones (`translation/english_urls.py`). Move drafts too: a draft left
+  under a page the command deletes goes with it.
+- A deleted page gets no redirect. Before deleting, point the `Redirect`
+  rows that lead to it at the new page (they're deleted with it), then
+  add Norwegian and English redirects from its old addresses.
+- Menu links are deleted with their page (`MenuGroupLink.page` is
+  `CASCADE`, `MenuGroup.link_page` is `SET_NULL`): point them at the new
+  page first, or remove a link whose group already links it.
+- Find menu links from the menu rows, not the reference index: on
+  production it listed a menu group as linking two news categories no row
+  linked. Refresh the menu groups' references
+  (`ReferenceIndex.create_or_update_for_object`) before listing the pages
+  that still link a deleted page.
+- All in one transaction, and a second run finds nothing to do.
+
 ## Data-consolidating migrations are forward-only
 
 On SQLite, `RemoveField`/`AlterField` are done by rebuilding the table.
