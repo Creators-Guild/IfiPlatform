@@ -11,18 +11,20 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
 from wagtail.models import Page
 
-from ifi_home_app.models.article_models import (
-    BOX_COLOR_CHOICES,
-    COLOR_CHOICES,
-    CONTENT_ALIGNMENT_CHOICES,
-    HERO_POSITION_CHOICES,
-    HEX_COLOR_VALIDATOR,
+from ifi_home_app.models import (
     ArticleBlockStyle,
     ArticlePage,
     ArticleStyle,
     PageBannerStyle,
-    alignment_capable_block_ids,
 )
+from ifi_home_app.models.editor_style.choices import (
+    BOX_COLOR_CHOICES,
+    COLOR_CHOICES,
+    CONTENT_ALIGNMENT_CHOICES,
+    HERO_POSITION_CHOICES,
+)
+from ifi_home_app.models.colors import HEX_COLOR_VALIDATOR
+from ifi_home_app.models.editor_style.block_style import alignment_capable_block_ids
 
 BOX_FIELDS = {
     "box_enabled",

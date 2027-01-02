@@ -25,6 +25,12 @@ from django.utils import timezone
 from PIL import Image, UnidentifiedImageError
 
 from ifi_home_app.integrations import instagram
+from ifi_home_app.models import (
+    InstagramAccount,
+    InstagramPost,
+    InstagramPostImage,
+    InstagramSyncState,
+)
 from ifi_home_app.models.instagram import (
     ALBUM,
     POST_MAX_AGE,
@@ -32,10 +38,6 @@ from ifi_home_app.models.instagram import (
     FAILED_RUNS_BEFORE_PAUSE,
     SYNCED,
     VIDEO,
-    InstagramAccount,
-    InstagramPost,
-    InstagramPostImage,
-    InstagramSyncState,
     delete_old_posts,
     match_union_pages,
 )

@@ -15,15 +15,16 @@ from .integrations.peoply_api import (
     find_exact_match,
     get_organizations,
 )
-from .models.instagram import InstagramSyncLog
-from .models.article.unions import UnionIndexPage, UnionPage
-from .models.event.peoply import (
+from .models import (
+    InstagramSyncLog,
     PeoplyOrgsWithoutUnion,
     PeoplyRemovedEvent,
     PeoplySyncLog,
+    UnionIndexPage,
+    UnionPage,
     UnionsPendingPeoplyLink,
-    UnionsWithoutPeoplyOrg,
     UnionsWithStalePeoplyLink,
+    UnionsWithoutPeoplyOrg,
 )
 
 

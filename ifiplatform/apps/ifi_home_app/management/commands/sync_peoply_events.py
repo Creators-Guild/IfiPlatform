@@ -34,14 +34,15 @@ from wagtail.coreutils import find_available_slug
 from wagtail.models import Locale, Site
 
 from ifi_home_app.integrations.peoply_api import get_events
-from ifi_home_app.models.article.unions import UnionPage
-from ifi_home_app.models.event.constants import SITE_TIMEZONE
-from ifi_home_app.models.event.pages import EventIndexPage, EventPage
-from ifi_home_app.models.event.peoply import (
-    PEOPLY_SYNCED_FIELDS,
+from ifi_home_app.models import (
+    EventIndexPage,
+    EventPage,
     PeoplyRemovedEvent,
     PeoplySyncState,
+    UnionPage,
 )
+from ifi_home_app.models.event.constants import SITE_TIMEZONE
+from ifi_home_app.models.event.peoply import PEOPLY_SYNCED_FIELDS
 
 
 def _plain_text_to_html(text):

@@ -3,7 +3,7 @@
 from django import template
 from django.utils import timezone, translation
 
-from ..models.site_models import HeaderMessage
+from ..models import HeaderMessage
 
 register = template.Library()
 

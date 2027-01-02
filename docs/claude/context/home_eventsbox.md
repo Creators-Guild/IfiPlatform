@@ -1,6 +1,6 @@
 # Homepage events box — design rationale
 
-Last updated: 2026-11-13
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/static/css/06_components/home/home_eventsbox.css, ifiplatform/apps/ifi_home_app/static/css/06_components/home/home_eventsbox_event.css
 
 Covers the homepage "This month at Ifi" box:
@@ -50,7 +50,7 @@ Sub-event names wrap instead of being truncated, which removed the
 
 ## Time tag
 
-`EventPage.time_tag` (`models/event/pages.py`) returns `"today"`, `"tomorrow"` or
+`EventPage.time_tag` (`models/pages/events.py`) returns `"today"`, `"tomorrow"` or
 `None` — at most one, nearest first. `"today"` reuses `is_happening_now`, so a
 multi-day event running across today counts.
 
@@ -84,7 +84,7 @@ about what such an event's heading should actually say.
   switch-over there is one (Norwegian) union page, and on /en/ its title
   and address are English by themselves (`translation_overlay.md`).
 - **`event.all_related_unions`, not `event.related_unions`:** it rolls in every
-  sub-event's unions too (docstring in `models/event/pages.py`). A week-long event
+  sub-event's unions too (docstring in `models/pages/events.py`). A week-long event
   like Fadderuke tags unions on its individual days, not on itself.
 - **Only the first 2 union tags show**, the rest behind the `+N` expander. 2
   rather than 3 because this column is narrow on a phone.
@@ -99,7 +99,7 @@ about what such an event's heading should actually say.
 ## Queries
 
 `sub_events`, `all_related_unions`, `highlighted_sub_events` and `calendar_days`
-are `@cached_property` (`models/event/pages.py`), so a row reading several of them
+are `@cached_property` (`models/pages/events.py`), so a row reading several of them
 queries once per event rather than per access, and `sub_events.count` is free
 once anything has iterated the queryset. Measured: the box costs ~19 EventPage
 queries for 6 events; the homepage total (~236) is dominated by articles and

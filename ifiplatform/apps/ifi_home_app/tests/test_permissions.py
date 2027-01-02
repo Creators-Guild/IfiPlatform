@@ -10,8 +10,7 @@ from django.utils import timezone
 from wagtail.models import GroupPagePermission, Page
 
 from account_app.models import Profile
-from ifi_home_app.models import ArticlePage
-from ifi_home_app.models.article_models import CategoryPage
+from ifi_home_app.models import ArticlePage, CategoryPage
 
 User = get_user_model()
 

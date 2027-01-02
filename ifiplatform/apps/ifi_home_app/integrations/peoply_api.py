@@ -92,6 +92,6 @@ def apply_peoply_match(union, org):
     queryset.update(), not save_revision().publish():
     peoply_organization_id isn't editor-facing draft/live content that
     needs a Wagtail revision."""
-    from ifi_home_app.models.article.unions import UnionPage
+    from ifi_home_app.models import UnionPage
 
     UnionPage.objects.filter(pk=union.pk).update(peoply_organization_id=org["id"])

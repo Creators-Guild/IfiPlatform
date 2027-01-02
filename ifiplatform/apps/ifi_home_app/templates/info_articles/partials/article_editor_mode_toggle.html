@@ -1,7 +1,7 @@
 {% load i18n %}
 {% comment %}
 Small always-visible switch (for anyone with can_edit_style permission --
-see article_models.py) that shows/hides every other bit of on-page editing
+see EditorModeMixin in models/page_mixins.py) that shows/hides every other bit of on-page editing
 UI (the quick-style panel, and per-block style controls). State lives in
 localStorage only (see article_editor_mode.js) -- purely a "do I want to see
 editing chrome right now" preference, not a security boundary, since every

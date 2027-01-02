@@ -1,7 +1,7 @@
-# models/article/block_style.py — design notes
+# models/editor_style/block_style.py — design notes
 
-Last updated: 2026-12-29
-Covers: ifiplatform/apps/ifi_home_app/models/article/block_style.py
+Last updated: 2027-01-02
+Covers: ifiplatform/apps/ifi_home_app/models/editor_style/block_style.py
 
 Context for future Claude sessions working on per-block article styling. Not
 a human-facing doc — the code itself should read cleanly on its own; this is
@@ -10,7 +10,7 @@ where the deeper "why" lives instead of as inline comments.
 ## BLOCK_STYLE_DEFAULTS
 
 - Sole source of defaults for heading/paragraph/image/multi_column blocks —
-  none of them carry style fields of their own (see `article/blocks.py`:
+  none of them carry style fields of their own (see `article_blocks.py`:
   styling lives only in `ArticleBlockStyle`, edited on-page via editor mode).
 - Used as the fallback in `_effective_block_styles()` when a block has no
   `ArticleBlockStyle` override yet, and to power the "Reset to default"

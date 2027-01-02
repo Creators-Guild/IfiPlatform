@@ -138,7 +138,7 @@ flowchart LR
         v1["views/home_views.py"]
         v2["views/article_views.py<br/>views/event_views.py"]
         w["Wagtail looks up the<br/>page tree"]
-        m["models/: page types<br/>ArticlePage, CategoryPage, UnionPage,<br/>ToolPage, EventPage ..."]
+        m["models/pages/: page types<br/>ArticlePage, CategoryPage, UnionPage,<br/>ToolPage, EventPage ..."]
         sn["Snippets<br/>Menu, HeaderMessage,<br/>HomeBoardMessage, MagazineIssue,<br/>Location"]
     end
     subgraph tpl["Templates"]
@@ -159,6 +159,11 @@ flowchart LR
 
 - The `/api/...` endpoints are for buttons on the site: the article
   editor's style and publish buttons, and "Sync Peoply now".
+- The models are in `models/`, with one file per page type in
+  `models/pages/`. Import a model from the package
+  (`from ifi_home_app.models import ArticlePage`), and a helper or
+  constant from the file it is in
+  (`from ifi_home_app.models.pages.article import ARTICLE_ORDER`).
 - Translation code is in `translation/`, the Peoply client in
   `integrations/peoply_api.py`, and the ifiavis.no client in
   `integrations/ifiavis.py`.
@@ -274,8 +279,8 @@ but have no URL of their own and are shown inside other pages.
 
 Every Wagtail page has a parent. Each page type lists which types it may
 have as children (`subpage_types`) and, sometimes, which it may sit under
-(`parent_page_types`). That is what keeps the tree below in shape. All page
-types are in `apps/ifi_home_app/models/`.
+(`parent_page_types`). That is what keeps the tree below in shape. Each page
+type has its own file in `apps/ifi_home_app/models/pages/`.
 
 ```mermaid
 flowchart TD

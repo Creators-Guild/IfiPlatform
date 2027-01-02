@@ -743,7 +743,7 @@ with (registerSaveHandler).
     Box styling -- available on every block type (and on each multi_column
     sub-column, as its own "column" pseudo-type, box fields only). The
     on-page replacement for the old Wagtail 'box' block (see
-    BLOCK_STYLE_DEFAULTS["box"]/_effective_box_style() in article_models.py).
+    BLOCK_STYLE_DEFAULTS["box"]/_effective_box_style() in models/editor_style/block_style.py).
     The checkbox enables box styling itself; the chevron next to it is a
     separate, independent expand/collapse for the fields below (wired in
     article_block_style.js) -- collapsing it doesn't touch box_enabled, it
@@ -870,7 +870,7 @@ with (registerSaveHandler).
         true so nothing changes visually until an editor actually opens
         this section. strength is a multiplier on that original shadow's
         own shape (offset 2px/blur 8px at strength=1), not a literal px
-        value -- see _effective_box_style() in article_models.py. No
+        value -- see _effective_box_style() in models/editor_style/block_style.py. No
         "default" swatch for color, same as Text color's own swatch group
         above -- leaving it unselected keeps the theme's own shadow color
         (var(--color-shadow)), same blank-is-a-real-state convention.

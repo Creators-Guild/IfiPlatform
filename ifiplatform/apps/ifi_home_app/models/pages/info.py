@@ -1,6 +1,7 @@
 """InfoIndexPage and CategoryPage, the info articles: the index and the
-categories (folders, which can nest) the articles sit in. ArticlePage and
-the base InfoIndexPage shares with NewsIndexPage are in pages.py.
+categories (folders, which can nest) the articles sit in. ArticlePage is in
+article.py, the base InfoIndexPage shares with NewsIndexPage in
+section_index.py.
 
 Design rationale/history: docs/claude/context/article_pages.md"""
 
@@ -10,12 +11,8 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
 from wagtail.models import Page
 
-from .pages import (
-    ARTICLE_ORDER,
-    ArticlePage,
-    SectionIndexPage,
-    _articles_including_drafts_for_editor,
-)
+from .article import ARTICLE_ORDER, ArticlePage, _articles_including_drafts_for_editor
+from .section_index import SectionIndexPage
 from ..page_mixins import BannerStyleMixin, EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 

@@ -6,7 +6,7 @@ from django.apps import apps
 from django.test import TestCase
 from wagtail.models import Locale, Page, Revision
 
-from ifi_home_app.models.event.pages import EventIndexPage, EventPage
+from ifi_home_app.models import EventIndexPage, EventPage
 
 migration = importlib.import_module("ifi_home_app.migrations.0170_fix_event_intro_br")
 

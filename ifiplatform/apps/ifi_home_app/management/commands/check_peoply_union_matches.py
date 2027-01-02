@@ -52,8 +52,7 @@ from wagtail.coreutils import find_available_slug
 from wagtail.models import Locale
 
 from ifi_home_app.integrations.peoply_api import find_exact_match, get_organizations
-from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
-from ifi_home_app.models.event.peoply import PeoplyUnionMismatch
+from ifi_home_app.models import PeoplyUnionMismatch, UnionIndexPage, UnionPage
 
 
 class Command(BaseCommand):

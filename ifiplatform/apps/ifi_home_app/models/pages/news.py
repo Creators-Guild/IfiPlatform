@@ -1,11 +1,7 @@
 """NewsIndexPage, the news section: every news article, newest first."""
 
-from .pages import (
-    ARTICLE_ORDER,
-    ArticlePage,
-    SectionIndexPage,
-    _articles_including_drafts_for_editor,
-)
+from .article import ARTICLE_ORDER, ArticlePage, _articles_including_drafts_for_editor
+from .section_index import SectionIndexPage
 
 
 class NewsIndexPage(SectionIndexPage):  # pylint: disable=too-many-ancestors

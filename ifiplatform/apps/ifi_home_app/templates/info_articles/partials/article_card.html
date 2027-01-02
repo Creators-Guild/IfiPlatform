@@ -1,7 +1,7 @@
 {% load i18n static wagtailcore_tags wagtailimages_tags %}
 {% comment %}
 list_style/fixed_ratio (both optional, only ever passed by the "Article
-Card" body block -- see article_models.py's ArticleBlockStyle.list_style/
+Card" body block -- see models/editor_style/block_style.py's ArticleBlockStyle.list_style/
 fixed_ratio) -- list_style renders this as a compact list row (title +
 meta, no image/intro) instead of a full card, see .articlecard--list in
 articlecard.css (the same layout that already applies automatically to the
@@ -15,7 +15,7 @@ can size the image directly instead, via .articlecard--unlocked-ratio.
 
 The "Draft" badge below only ever has anything to show for CategoryPage/
 InfoIndexPage/NewsIndexPage/ToolIndexPage's own listings (see their get_context() in
-models/article/) -- those include draft articles in the queryset at all only
+models/pages/) -- those include draft articles in the queryset at all only
 for editors, so a non-editor visitor never receives a draft article here
 to render a badge for in the first place; not a permission check of its
 own.

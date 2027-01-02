@@ -3,15 +3,18 @@
 from django.db.models import Q
 from django.shortcuts import render
 from django.utils import timezone
-from ifi_home_app.models.article.news import NewsIndexPage
-from ifi_home_app.models.article.pages import ARTICLE_ORDER
-from ifi_home_app.models.article_models import ArticlePage
+from ifi_home_app.models import (
+    ArticlePage,
+    EventIndexPage,
+    EventPage,
+    HomeBoardMessage,
+    MagazineIssue,
+    NewsIndexPage,
+)
+from ifi_home_app.models.pages.article import ARTICLE_ORDER
 from ifi_home_app.models.event.constants import EVENT_ORDER
 from ifi_home_app.models.event.dates import group_events_by_day
-from ifi_home_app.models.event.pages import EventIndexPage, EventPage
 
-from ..models.home_models import HomeBoardMessage
-from ..models.magazine import MagazineIssue
 from ..models.instagram import (
     shown_posts,
     visible_posts,

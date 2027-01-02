@@ -4,7 +4,8 @@ Design rationale/history: docs/claude/context/article_block_style.md"""
 
 from django.db import models
 
-from .constants import COLOR_CHOICES, CONTENT_ALIGNMENT_CHOICES, HEX_COLOR_VALIDATOR
+from .choices import COLOR_CHOICES, CONTENT_ALIGNMENT_CHOICES
+from ..colors import HEX_COLOR_VALIDATOR
 
 BLOCK_STYLE_DEFAULTS = {
     "heading": {

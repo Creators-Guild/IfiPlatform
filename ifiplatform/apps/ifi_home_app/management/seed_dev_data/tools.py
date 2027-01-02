@@ -4,8 +4,7 @@ Student?" demo articles under Praktisk."""
 
 from django.utils import timezone
 
-from ifi_home_app.models import ArticlePage
-from ifi_home_app.models.article_models import CategoryPage, ToolIndexPage, ToolPage
+from ifi_home_app.models import ArticlePage, CategoryPage, ToolIndexPage, ToolPage
 
 from .constants import NEW_STUDENT_ARTICLE_SPECS
 

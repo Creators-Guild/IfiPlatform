@@ -13,8 +13,13 @@ from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone, translation
 
-from ifi_home_app.models import InstagramAccount, InstagramAccountRequest, InstagramPost
-from ifi_home_app.models.instagram import InstagramSyncLog, InstagramSyncState
+from ifi_home_app.models import (
+    InstagramAccount,
+    InstagramAccountRequest,
+    InstagramPost,
+    InstagramSyncLog,
+    InstagramSyncState,
+)
 from ifi_home_app.models.instagram_request import (
     APPROVED,
     DECLINED,

@@ -1,11 +1,11 @@
-# models/article/style.py and models/page_mixins.py — design notes
+# models/editor_style/article_style.py and models/page_mixins.py — design notes
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/models/article/style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
+Covers: ifiplatform/apps/ifi_home_app/models/editor_style/article_style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
 
 Context for future Claude sessions. Not a human-facing doc.
 
-## ArticleStyle (article/style.py)
+## ArticleStyle (editor_style/article_style.py)
 
 Whole-article styling — side padding/alignment/font-size for the body and
 title/meta/intro, background color, hero image display, table-of-contents
@@ -59,7 +59,7 @@ reproduces that exact shadow.
 ## page_mixins.py
 
 Named `page_mixins`, not `article_mixins`: `TranslationWarningMixin` is
-used by `models/event/pages.py`'s `EventPage`/`EventIndexPage` too, not just the
+used by `models/pages/events.py`'s `EventPage`/`EventIndexPage` too, not just the
 article/union/tool page types.
 
 ### EditorModeMixin

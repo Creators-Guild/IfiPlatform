@@ -21,11 +21,11 @@ from wagtail.models import Locale, Page
 
 from ifi_home_app.models import (
     ArticlePage,
+    CategoryPage,
     InfoIndexPage,
     NewsIndexPage,
     SiteRootPage,
 )
-from ifi_home_app.models.article_models import CategoryPage
 
 from .constants import CATEGORY_TITLES
 from .events import EventSeedMixin

@@ -1,5 +1,5 @@
 """Mixins shared across page model types -- named `page_mixins`, not
-`article_mixins`: TranslationWarningMixin is used by models/event/pages.py's
+`article_mixins`: TranslationWarningMixin is used by pages/events.py's
 EventPage/EventIndexPage too, not just the article/union/tool page types.
 
 EditorModeMixin is the shared authorization rule for on-page editor-mode
@@ -13,7 +13,7 @@ from django.utils.functional import cached_property
 
 from django.db import models
 
-from .article.constants import HEX_COLOR_VALIDATOR
+from .colors import HEX_COLOR_VALIDATOR
 from ..translation.status import page_needs_translation, translation_status
 
 

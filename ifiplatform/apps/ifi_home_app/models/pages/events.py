@@ -16,27 +16,23 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
 
-from ifi_home_app.models.article_models import (
-    HEX_COLOR_VALIDATOR,
-    TranslationWarningMixin,
-    article_card_block,
-)
-
-from .blocks import (
+from ..article_blocks import article_card_block
+from ..colors import HEX_COLOR_VALIDATOR
+from ..event.blocks import (
     calendar_legend_entry_block,
     event_union_block,
     location_map_link_block,
 )
-from .calendar_layout import build_calendar_days
-from .constants import (
+from ..event.calendar_layout import build_calendar_days
+from ..event.constants import (
     EVENT_CALENDAR_COLOR_CHOICES,
     EVENT_ORDER,
     EVENT_TYPE_CHOICES,
-    SITE_TIMEZONE,
     UNION_ROLE_CHOICES,
 )
-from .dates import group_events_by_month
-from .peoply import PEOPLY_SYNCED_FIELDS
+from ..event.dates import group_events_by_month
+from ..event.peoply import PEOPLY_SYNCED_FIELDS
+from ..page_mixins import TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 
 

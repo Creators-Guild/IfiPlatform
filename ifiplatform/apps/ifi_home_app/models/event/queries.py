@@ -6,7 +6,7 @@ from django.db import models
 from django.utils import timezone
 
 from .constants import EVENT_ORDER
-from .pages import EventPage
+from ..pages.events import EventPage
 
 
 def _tags_union(event, union):

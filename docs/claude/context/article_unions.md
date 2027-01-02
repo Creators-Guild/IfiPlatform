@@ -1,17 +1,9 @@
-# models/article/unions.py — design notes
+# models/pages/unions.py — design notes
 
-Last updated: 2027-01-01
-Covers: ifiplatform/apps/ifi_home_app/management/seed_dev_data/unions.py, ifiplatform/apps/ifi_home_app/models/article/unions.py
+Last updated: 2027-01-02
+Covers: ifiplatform/apps/ifi_home_app/management/seed_dev_data/unions.py, ifiplatform/apps/ifi_home_app/models/pages/unions.py
 
 Context for future Claude sessions. Not a human-facing doc.
-
-## UnionPage.get_context — the local import
-
-`upcoming_events_for_union` is imported inside the method, not at module
-level: `models/event/pages.py` imports `TranslationWarningMixin` (and other
-symbols) from the `models.article_models` compatibility shim, which in
-turn imports from this module — a module-level import the other way would
-be circular.
 
 ## UnionIndexPage: the old name
 
@@ -100,7 +92,7 @@ scope on its own -- captured here so it isn't rediscovered from scratch:
   `forms.ModelChoiceField` (a `<select>`, not a chooser modal -- Wagtail
   7.4's `ChooserViewSet` could build a nicer modal later if the user list
   grows large enough to need search).
-- `ArticlePage.author` (`article/pages.py`) is the closest existing
+- `ArticlePage.author` (`pages/article.py`) is the closest existing
   precedent -- a plain FK with an `author_attribution` choice
   (real name vs. `Profile.nickname`) picked *per article* by whoever
   wrote it -- but that pattern doesn't fit here: for a linked union

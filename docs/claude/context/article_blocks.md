@@ -1,7 +1,7 @@
-# models/article/blocks.py — design notes
+# models/article_blocks.py — design notes
 
-Last updated: 2027-01-01
-Covers: ifiplatform/apps/ifi_home_app/models/article/blocks.py
+Last updated: 2027-01-02
+Covers: ifiplatform/apps/ifi_home_app/models/article_blocks.py
 
 Context for future Claude sessions. Not a human-facing doc.
 

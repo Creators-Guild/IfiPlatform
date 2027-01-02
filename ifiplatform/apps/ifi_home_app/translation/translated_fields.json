@@ -1,7 +1,7 @@
 {
-  "ifi_home_app.HomeBoardMessage": {
-    "body": "body",
-    "sender_role": "sender_role",
+  "ifi_home_app.SiteRootPage": {
+    "search_description": "search_description",
+    "seo_title": "seo_title",
     "title": "title"
   },
   "ifi_home_app.ArticlePage": {
@@ -42,6 +42,34 @@
     "seo_title": "seo_title",
     "title": "title"
   },
+  "ifi_home_app.ToolPage": {
+    "description": "description",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.ToolIndexPage": {
+    "general_info": "general_info",
+    "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.EventIndexPage": {
+    "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.EventPage": {
+    "calendar_legend → entry → label": "calendar_legend.*.label",
+    "intro": "intro",
+    "location": "location",
+    "location_map_links → map_link → title": "location_map_links.*.title",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
   "ifi_home_app.UnionPage": {
     "activities": "activities",
     "purpose": "purpose",
@@ -67,40 +95,12 @@
     "union_groups → row → groups → [] → title": "union_groups.*.groups.*.title",
     "union_groups → row → title": "union_groups.*.title"
   },
-  "ifi_home_app.ToolPage": {
-    "description": "description",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title"
-  },
-  "ifi_home_app.ToolIndexPage": {
-    "general_info": "general_info",
-    "intro": "intro",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title"
-  },
-  "ifi_home_app.SiteRootPage": {
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title"
-  },
   "ifi_home_app.HeaderMessage": {
     "text": "text"
   },
-  "ifi_home_app.EventIndexPage": {
-    "intro": "intro",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
-    "title": "title"
-  },
-  "ifi_home_app.EventPage": {
-    "calendar_legend → entry → label": "calendar_legend.*.label",
-    "intro": "intro",
-    "location": "location",
-    "location_map_links → map_link → title": "location_map_links.*.title",
-    "search_description": "search_description",
-    "seo_title": "seo_title",
+  "ifi_home_app.HomeBoardMessage": {
+    "body": "body",
+    "sender_role": "sender_role",
     "title": "title"
   },
   "ifi_home_app.Location": {

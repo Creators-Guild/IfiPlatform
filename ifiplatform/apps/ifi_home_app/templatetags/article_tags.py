@@ -5,8 +5,7 @@ from django.utils import timezone
 
 from ifi_home_app.models import menus
 from ifi_home_app.models.event.constants import SITE_TIMEZONE
-from ifi_home_app.models.event.pages import EventIndexPage
-from ifi_home_app.models.event.peoply import PeoplySyncState
+from ifi_home_app.models import EventIndexPage, PeoplySyncState
 
 register = template.Library()
 

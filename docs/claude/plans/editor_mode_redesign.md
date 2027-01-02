@@ -1,6 +1,6 @@
 # Editor mode redesign (Claude plan)
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 Working plan for replacing Editor mode (on-page article styling) with a small
 set of named choices saved as a Wagtail draft, a React panel, and the article
@@ -128,7 +128,7 @@ image's own settings.
 - Not in `translated_fields`, so Norwegian and English share it. Part of every
   revision, so draft and publish need no extra code. Copying a block in Wagtail
   doesn't copy its style (accepted).
-- One schema, `models/article/style_schema.py` (new): per block type the
+- One schema, `models/style_schema.py` (new): per block type the
   allowed keys, choices and defaults (the banner becomes one more type),
   and per page type which keys it has. Used to validate saves, to render, and
   sent to the panel as JSON (`json_script`) so the panel builds its controls
@@ -167,10 +167,11 @@ image's own settings.
 - CSS: new `static/css/06_components/article/article_styles.css`, one rule per
   choice, colours from `ifiplatform/static/css/01_settings/tokens.css`.
   `article_multicolumn.css` becomes the grid's CSS.
-- Auto colours in Python (`models/article/colors.py`: luminance, contrast
-  ratio, `auto_text`). Custom and contrast-shifted text colours are computed by
-  the panel and saved as `text_hex`, so Python needs no HSL maths. Python and
-  the panel test the same colour fixtures.
+- Auto colours in Python (`models/colors.py`, which already holds
+  `HEX_COLOR_VALIDATOR`: luminance, contrast ratio, `auto_text`). Custom and
+  contrast-shifted text colours are computed by the panel and saved as
+  `text_hex`, so Python needs no HSL maths. Python and the panel test the
+  same colour fixtures.
 - `static/css/05_objects/article_layout.css`: one fixed article width
   replaces `--content-side-padding`. Image floats in
   `static/css/06_components/article/article_image.css` go.
@@ -243,7 +244,7 @@ JSONField is stored inside `Revision.content` before writing `styles` there.
 2. **Content migration:**
    - `multi_column` → `grid`; each column title → a Level 3 heading block at
      the top of its column; `column_alignment` → the grid's vertical alignment
-     style. Update `_iter_toc_entries` (`models/article/blocks.py`).
+     style. Update `_iter_toc_entries` (`models/article_blocks.py`).
    - Hero image → a new image block at the top of the body (title, alt,
      caption); `hero_image` renamed `card_image` (keeps the image);
      `hero_image_title/_alt/_caption` removed after copying.
@@ -278,7 +279,7 @@ JSONField is stored inside `Revision.content` before writing `styles` there.
    | font sizes (paragraphs too, the user's choice), paddings, margins, text shadow, shadow strength/colour, border width, content alignment, exclude flags, TOC icon size, caption styles | dropped |
 
 4. **Later, separately:** drop `ArticleStyle`, `ArticleBlockStyle` and
-   `models/article/block_style.py`.
+   the `models/editor_style/` folder they are in.
 
 ## Steps
 

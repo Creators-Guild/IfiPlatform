@@ -60,7 +60,7 @@ ifi_api_urlpatterns = [
         name="article_unpublish",
     ),
     # not article-specific -- CategoryPage/InfoIndexPage/NewsIndexPage's own title
-    # banner, see BannerStyleMixin/PageBannerStyle in article_models.py.
+    # banner, see BannerStyleMixin/PageBannerStyle in models/page_mixins.py.
     path(
         "api/pages/<int:page_id>/banner-style/",
         article_views.save_banner_style,

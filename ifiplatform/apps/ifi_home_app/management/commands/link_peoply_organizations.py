@@ -22,7 +22,7 @@ import requests
 from django.core.management.base import BaseCommand
 
 from ifi_home_app.integrations.peoply_api import apply_peoply_match, find_exact_match
-from ifi_home_app.models.article.unions import UnionPage
+from ifi_home_app.models import UnionPage
 
 PEOPLY_ORGANIZATIONS_URL = "https://api.peoply.app/organizations"
 

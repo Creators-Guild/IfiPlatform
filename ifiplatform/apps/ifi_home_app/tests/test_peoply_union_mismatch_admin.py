@@ -8,8 +8,7 @@ from django.utils import timezone
 
 from wagtail.models import Locale, Page
 
-from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
-from ifi_home_app.models.event.peoply import PeoplyUnionMismatch
+from ifi_home_app.models import PeoplyUnionMismatch, UnionIndexPage, UnionPage
 
 User = get_user_model()
 

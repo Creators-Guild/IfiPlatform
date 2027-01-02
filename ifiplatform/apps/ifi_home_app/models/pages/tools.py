@@ -7,7 +7,7 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.models import Page
 
-from .pages import ARTICLE_ORDER, ArticlePage, _articles_including_drafts_for_editor
+from .article import ARTICLE_ORDER, ArticlePage, _articles_including_drafts_for_editor
 from ..page_mixins import EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 

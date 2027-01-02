@@ -17,7 +17,7 @@ from wagtail.admin.forms import WagtailAdminModelForm
 from wagtail.admin.panels import FieldPanel, FieldRowPanel
 from wagtail.models import Locale
 
-from .article.unions import UnionPage
+from .pages.unions import UnionPage
 
 # Account types (user, 2026-11-17). Each shows as a tag on its posts.
 UNION, DEMOCRACY, UNIVERSITY, MEDIA, HUMOUR = (

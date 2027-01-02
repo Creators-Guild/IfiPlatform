@@ -1,4 +1,4 @@
-"""Models for small site-wide content, e.g. the rotating header message."""
+"""HeaderMessage, the rotating message in the site header."""
 
 from django.db import models
 from django.utils.html import strip_tags

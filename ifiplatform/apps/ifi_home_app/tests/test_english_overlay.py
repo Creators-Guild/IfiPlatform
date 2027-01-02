@@ -308,7 +308,7 @@ class StorageTests(OverlayTestCase):
 
     def test_excluded_block_paths_and_technical_fields(self):
         from django.core.exceptions import ImproperlyConfigured
-        from ifi_home_app.models.article.unions import UnionPage
+        from ifi_home_app.models import UnionPage
 
         self.assertIn(
             "sitting_members → member → role", page_segments.places(UnionPage)

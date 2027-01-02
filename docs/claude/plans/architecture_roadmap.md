@@ -38,7 +38,7 @@ semester start become contributor issues.
 | 4. Editor mode | Named choices in one `styles` field, React panel, grid, hero image as a block. Replaces about 7,400 lines. All of it before semester start (user, 2026-12-30). | `editor_mode_redesign.md` |
 | 5. Production on Docker | The real site moves to the Docker setup the Halloween site used. React gets built inside the image, and Node leaves the server. | `docker_servers.md` (phase 2) |
 | 6. Banners | Every index and category page can have a banner: simple pictures for the three main categories, abstract shapes for the rest, or an uploaded image. Styled on the new panel and saved in `styles`. The last old editor code goes. | decided 2026-12-30 (see Decisions); a plan when it starts |
-| 7. Folders | `models/`: a `pages/` folder with one file per page type (`info.py`, `news.py`, `unions.py`, …), file names that say what they hold, and one import path per model (the `article_models.py` shim keeps only what old migrations import). Later the same for the templates: `templates/info_articles/pages/` holds the union and tool pages too. Decided 2027-01-02 (see Decisions). | not written; a plan when it starts |
+| 7. Folders | `models/`: a `pages/` folder with one file per page type (`info.py`, `news.py`, `unions.py`, …), file names that say what they hold, and one import path per model (the `article_models.py` shim keeps only what old migrations import). Later the same for the templates: `templates/info_articles/pages/` holds the union and tool pages too. Decided 2027-01-02 (see Decisions). | models done 2027-01-02; templates: a plan when it starts |
 | 8. Home page menus | The menus on the home page repeat each other and follow no system. Give them one. | not written (later) |
 | 9. Union pages | A redesign of the union pages. | not written (later) |
 | 10. Cards | A redesign of all cards (article, category, union, tool): one look, no category colours, and the rendering problems fixed. Decided 2026-12-30: no colours on cards. | not written (later) |
@@ -55,9 +55,9 @@ semester start become contributor issues.
 | React setup | nothing | Tooling, plus the Editor mode switch island: the first React code on the live site. So the current server gets Node, and `deploy/deploy.sh` builds the React code before the backup and `migrate`, so a failed build stops the deploy before anything changes (user, 2026-12-30). Both go when production moves to Docker. |
 | Editor mode storage | Safety net | Adds the `styles` field and the save endpoint. |
 | Editor mode panel | React setup, Editor mode storage | The panel is an island that saves through the new endpoint. |
-| Editor mode switch-over | Page tree, the panel, React setup | Page tree and Editor mode both change `models/article/pages.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The React build on the server is in place from the React setup. |
+| Editor mode switch-over | Page tree, the panel, React setup | Page tree and Editor mode both change `models/pages/article.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The React build on the server is in place from the React setup. |
 | Banners | Page tree, Editor mode switch-over | Banners sit on the index pages the page tree replaces, and reuse the new panel, its `styles` field and save address (built for any page, decided 2026-12-30). Until then banner editing keeps `article_unsaved_changes.js` and four editor CSS files. |
-| Folders (models) | Page tree release 2 | Moves the files release 2 changes. Before Editor mode storage, so its new files (`style_schema.py`, `colors.py`, `StylesMixin`) land in the new layout; the Folders plan says where. Before semester start, while no contributor has a pull request open and before issues name file paths. |
+| Folders (models) | Page tree release 2 | Moves the files release 2 changes. Before Editor mode storage, so its new files (`style_schema.py`, `colors.py`, `StylesMixin`) land in the new layout; `editor_mode_redesign.md` says where. Before semester start, while no contributor has a pull request open and before issues name file paths. |
 | Folders (templates) | Editor mode clean-up | The clean-up deletes many article templates, which then don't need moving. |
 | Home page menus | Page tree | Menus link to the index pages that the page tree changes. |
 | Union pages | Page tree | The union pages move and their index is rebuilt in page tree release 1; redesign them after that, not twice. |
@@ -98,8 +98,8 @@ articles soon, on the new content model. Target dates:
 4. **Folders, models** (5 January, about half a day): the `pages/`
    folder, clearer file names, one import path. No migration: Django
    finds a model by app and class name, and old migrations only import
-   `article_models.py` and `page_mixins.py`, which stay. Its own pull
-   request, deployed like any other.
+   `article_models.py` and `page_mixins.py`, which stay. Done 2027-01-02,
+   in one pull request with the page tree clean-up.
 5. **React setup** (by 6 January): Vite, CI, the dev container, Node and a
    build step on the current server (`deploy/deploy.sh`, before the backup
    and `migrate`; `docs/operations/server_setup.md`), the example island
@@ -292,3 +292,9 @@ Asked when the part starts. My recommendation first.
     and `unions/` and `tools/` would each hold one file. Renaming the files
     in place was the other choice; it leaves union and tool pages in
     `models/article/`.
+  - Models (the user, 2027-01-02): code outside `models/` imports a model
+    from `ifi_home_app.models` and a helper from its file; `translation/`
+    imports from the file, since the models load it. Renamed
+    `home_models.py` → `home_board.py`, `site_models.py` →
+    `header_message.py`, `glossary_models.py` → `glossary.py`. The old
+    Editor mode's models are in `models/editor_style/`, deleted with it.

@@ -20,8 +20,12 @@ from wagtail.admin.panels import get_edit_handler
 from wagtail.models import Locale, Site
 
 from ifi_home_app.integrations import instagram
-from ifi_home_app.models import InstagramAccount, InstagramPost, InstagramSyncState
-from ifi_home_app.models.article.unions import UnionPage
+from ifi_home_app.models import (
+    InstagramAccount,
+    InstagramPost,
+    InstagramSyncState,
+    UnionPage,
+)
 from ifi_home_app.models.instagram import (
     DEMOCRACY,
     HUMOUR,
