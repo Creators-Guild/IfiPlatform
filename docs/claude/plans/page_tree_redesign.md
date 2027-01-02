@@ -39,7 +39,11 @@ Release 2, on the same branch `task/page_tree_redesign`, in steps:
 3. the old home tables removed (0178, which also deletes their content
    types and permissions): done. The home view no longer fills them on
    every load. `IfiPitbullsLogo.jpg` stays: the seed uses it.
-4. the one-off `flatten_news` and its test
+4. the one-off `flatten_news` and its test: done. Like
+   `move_sections_to_root`, plus: it moves draft articles too (a draft
+   left behind would go with its category), it refreshes the menu groups'
+   references before listing pages that still link a deleted category, and
+   it doesn't list links from pages it deletes itself.
 5. seed, docs and notes (`articles.md` also names `pages.py` for all
    three models)
 
