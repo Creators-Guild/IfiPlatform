@@ -3,7 +3,8 @@
 __all__ = [
     "StudentUnion",
     "ArticlePage",
-    "ArticleIndexPage",
+    "InfoIndexPage",
+    "NewsIndexPage",
     "SiteRootPage",
     "HeaderMessage",
     "HomeBoardMessage",
@@ -30,7 +31,7 @@ __all__ = [
 ]
 
 from .home_models import *
-from .article_models import ArticlePage, ArticleIndexPage
+from .article_models import ArticlePage, InfoIndexPage, NewsIndexPage
 from .site_root import SiteRootPage
 from .site_models import HeaderMessage
 from .event.pages import EventIndexPage, EventPage

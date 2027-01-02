@@ -3,7 +3,7 @@ dropmenus, homepage shortcuts) -- same layout migration 0152_menus builds
 for existing databases. Each group's title and link labels get stored
 English (_store_english)."""
 
-from ifi_home_app.models import ArticleIndexPage, EventIndexPage
+from ifi_home_app.models import EventIndexPage, InfoIndexPage, NewsIndexPage
 from ifi_home_app.models.article_models import (
     CategoryPage,
     ToolIndexPage,
@@ -29,8 +29,8 @@ class MenuSeedMixin:
         def children(parent):
             return list(parent.get_children().live()) if parent else []
 
-        info_index = nb_page(ArticleIndexPage, section="info_articles")
-        news_index = nb_page(ArticleIndexPage, section="news")
+        info_index = nb_page(InfoIndexPage)
+        news_index = nb_page(NewsIndexPage)
         event_index = nb_page(EventIndexPage)
         unions_category = nb_page(UnionIndexPage)
         tool_index = nb_page(ToolIndexPage)
@@ -103,9 +103,7 @@ class MenuSeedMixin:
             pages(top_categories),
             icon="info",
         )
-        news = group(
-            ("Nyheter", "News"), news_index, pages(children(news_index)), icon="news"
-        )
+        news = group(("Nyheter", "News"), news_index, icon="news")
         events = group(("Arrangementer", "Events"), event_index, icon="events")
         help_group = group(("hJELP", "hELP"), nb_page(CategoryPage, slug="hjelp"))
         unions = group(

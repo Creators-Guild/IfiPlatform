@@ -6,7 +6,7 @@ from django.test import TestCase
 from django.utils import timezone, translation
 from wagtail.models import Locale, Page, Site
 
-from ifi_home_app.models import ArticleIndexPage
+from ifi_home_app.models import InfoIndexPage
 from ifi_home_app.models.article_models import CategoryPage
 from ifi_home_app.models.menus import (
     SHORTCUT_ICONS,
@@ -26,7 +26,7 @@ class MenuTests(TestCase):
 
     def setUp(self):
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
-        self.index = ArticleIndexPage(
+        self.index = InfoIndexPage(
             locale=self.nb, title="Artikler", slug="artikler", section="info_articles"
         )
         Page.get_first_root_node().add_child(instance=self.index)

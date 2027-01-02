@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // scatters a handful of soft, flat-color circles behind an optional
   // title banner (see .title-banner in category_card.css, CategoryPage.
-  // show_banner/ArticleIndexPage.show_banner) -- generated here rather
+  // show_banner/InfoIndexPage.show_banner) -- generated here rather
   // than a fixed background image so it's genuinely "generic": no asset to
   // keep up to date, same random-ish look on every load.
   const CIRCLE_COUNT = 14;

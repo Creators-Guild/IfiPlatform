@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const banner = document.querySelector(".title-banner");
   // the page's own plain (bannerless) title -- always rendered alongside
   // .title-banner now, whichever one is currently [hidden] is decided by
-  // show_banner (see article_category_page.html/article_index_page.html/
-  // union_index_page.html), so toggling the checkbox can flip
+  // show_banner (see article_category_page.html/info_index_page.html/
+  // news_index_page.html/union_index_page.html), so toggling the checkbox can flip
   // between them live instead of needing a save+reload to see anything.
   const plainTitle = document.getElementById("page-title-plain");
   if (!panel) {
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // no banner rendered at all yet (show_banner was already false on page
-  // load, see article_category_page.html/article_index_page.html) --
+  // load, see article_category_page.html/info_index_page.html) --
   // live preview has nothing to update, but the panel itself (show/hide
   // toggle, save) still works.
   const applyBannerColors = () => {

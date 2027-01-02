@@ -1,19 +1,26 @@
 # models/article/pages.py — design notes
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/models/article/pages.py
 
 Context for future Claude sessions. Not a human-facing doc.
 
-## Why ArticlePage/CategoryPage/ArticleIndexPage stay in one file
+## Why ArticlePage/CategoryPage/InfoIndexPage stay in one file
 
-`get_context()` on `CategoryPage` and `ArticleIndexPage` queries the other
+`get_context()` on `CategoryPage` and `InfoIndexPage` queries the other
 models, through helpers the two share (`ARTICLE_ORDER`,
 `_articles_including_drafts_for_editor`, `_split_categories_by_season`).
 Splitting further would need artificial local imports for no real benefit —
 deliberately not split, unlike the rest of the original `article_models.py`
 monolith. (`ArticlePage.can_create_at()` and `ArticlePage.category` used to
 tie them together too; both went in page tree release 1.)
+
+`NewsIndexPage` (`news.py`), `ToolIndexPage` (`tools.py`) and
+`UnionIndexPage` (`unions.py`) only read `ArticlePage` and the shared
+helpers, so they import from this file and live in their own.
+`SectionIndexPage`, the abstract base `InfoIndexPage` and `NewsIndexPage`
+share (intro, general info, banner, once under the site root), stays
+here next to `InfoIndexPage`.
 
 ## _articles_including_drafts_for_editor
 
@@ -81,7 +88,7 @@ first. Don't sort an article list by `published_date` alone.
   property instead, since the header's accent underline needs its margin
   to move together with the indent.
 
-## CategoryPage / ArticleIndexPage get_context
+## CategoryPage / SectionIndexPage get_context
 
 Both add `can_edit_style` (same permission check `save_banner_style`
 enforces), `english_editor_url` and `translation_nudge`.

@@ -1,4 +1,5 @@
-"""ArticlePage, CategoryPage and ArticleIndexPage.
+"""ArticlePage, CategoryPage, InfoIndexPage and SectionIndexPage, the base
+InfoIndexPage shares with NewsIndexPage (news.py).
 
 Design rationale/history: docs/claude/context/article_pages.md"""
 
@@ -51,11 +52,12 @@ def _articles_including_drafts_for_editor(queryset, listing_page, user):
 
 
 def get_section_index(section):
-    """The site's live ArticleIndexPage for `section` ('info_articles' or 'news')."""
-    return ArticleIndexPage.objects.live().filter(section=section).first()
+    """The site's live InfoIndexPage for `section` ('info_articles')."""
+    return InfoIndexPage.objects.live().filter(section=section).first()
 
 
-# Tree: SiteRootPage -> ArticleIndexPage -> CategoryPage -> ArticlePage
+# Tree: SiteRootPage -> InfoIndexPage -> CategoryPage -> ArticlePage
+#       SiteRootPage -> NewsIndexPage -> ArticlePage
 
 
 class ArticlePage(
@@ -138,7 +140,8 @@ class ArticlePage(
 
     parent_page_types = [
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.ArticleIndexPage",
+        "ifi_home_app.InfoIndexPage",
+        "ifi_home_app.NewsIndexPage",
         "ifi_home_app.ToolIndexPage",
     ]
     subpage_types = []
@@ -308,7 +311,7 @@ class CategoryPage(
         FieldPanel("active_until"),
     ]
 
-    parent_page_types = ["ifi_home_app.ArticleIndexPage", "ifi_home_app.CategoryPage"]
+    parent_page_types = ["ifi_home_app.InfoIndexPage", "ifi_home_app.CategoryPage"]
     subpage_types = [
         "ifi_home_app.ArticlePage",
         "ifi_home_app.CategoryPage",
@@ -347,23 +350,46 @@ class CategoryPage(
         return context
 
 
-class ArticleIndexPage(
+class SectionIndexPage(
     EnglishPreviewMixin,
     EditorModeMixin,
     BannerStyleMixin,
     TranslationWarningMixin,
     Page,
 ):  # pylint: disable=too-many-ancestors
-    """Landing page listing all article categories and suggested articles."""
-
-    template = "info_articles/pages/article_index_page.html"
-    translated_fields = ["intro", "general_info"]
+    """What the info and news indexes share: an intro, general info and the
+    title banner, once each under the site root."""
 
     intro = RichTextField(blank=True)
     general_info = RichTextField(
         blank=True,
         help_text="Optional -- a short paragraph of general information about this section, shown below the intro.",
     )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("intro"),
+        FieldPanel("general_info"),
+    ]
+
+    parent_page_types = ["ifi_home_app.SiteRootPage"]
+    max_count_per_parent = 1
+
+    class Meta:
+        abstract = True
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)
+        context["english_editor_url"] = self.english_editor_url(request.user)
+        context["translation_nudge"] = self.translation_nudge(request.user)
+        return context
+
+
+class InfoIndexPage(SectionIndexPage):  # pylint: disable=too-many-ancestors
+    """The info articles: their categories and the newest articles."""
+
+    template = "info_articles/pages/info_index_page.html"
+    translated_fields = ["intro", "general_info"]
 
     SECTION_CHOICES = [
         ("info_articles", "Info articles"),
@@ -381,13 +407,8 @@ class ArticleIndexPage(
         ),
     )
 
-    content_panels = Page.content_panels + [
-        FieldPanel("intro"),
-        FieldPanel("general_info"),
-        FieldPanel("section"),
-    ]
+    content_panels = SectionIndexPage.content_panels + [FieldPanel("section")]
 
-    parent_page_types = ["ifi_home_app.SiteRootPage"]
     subpage_types = [
         "ifi_home_app.CategoryPage",
         "ifi_home_app.ArticlePage",
@@ -395,9 +416,6 @@ class ArticleIndexPage(
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
-        context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)
-        context["english_editor_url"] = self.english_editor_url(request.user)
-        context["translation_nudge"] = self.translation_nudge(request.user)
         categories = CategoryPage.objects.child_of(self).live()
         context["main_categories"], context["seasonal_categories"] = (
             _split_categories_by_season(categories)

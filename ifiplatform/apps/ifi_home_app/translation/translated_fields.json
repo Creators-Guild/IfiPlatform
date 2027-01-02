@@ -28,7 +28,14 @@
     "seo_title": "seo_title",
     "title": "title"
   },
-  "ifi_home_app.ArticleIndexPage": {
+  "ifi_home_app.InfoIndexPage": {
+    "general_info": "general_info",
+    "intro": "intro",
+    "search_description": "search_description",
+    "seo_title": "seo_title",
+    "title": "title"
+  },
+  "ifi_home_app.NewsIndexPage": {
     "general_info": "general_info",
     "intro": "intro",
     "search_description": "search_description",

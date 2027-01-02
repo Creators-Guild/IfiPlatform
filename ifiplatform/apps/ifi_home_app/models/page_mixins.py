@@ -62,7 +62,8 @@ class EditorModeMixin:
 
 class PageBannerStyle(models.Model):
     """Optional decorative banner behind a page's title. Used by
-    CategoryPage and ArticleIndexPage (see BannerStyleMixin), edited
+    CategoryPage, InfoIndexPage, NewsIndexPage and UnionIndexPage (see
+    BannerStyleMixin), edited
     on-page via editor mode (banner_style.js), outside Wagtail's
     revision/publish system. See
     docs/claude/context/article_style_and_page_mixins.md."""
@@ -90,7 +91,7 @@ class PageBannerStyle(models.Model):
 class BannerStyleMixin:
     """Adds .banner_style (get-or-create PageBannerStyle row, keyed by this
     page's translation_key) to any Page subclass that mixes this in.
-    Currently CategoryPage and ArticleIndexPage."""
+    Currently CategoryPage, InfoIndexPage, NewsIndexPage and UnionIndexPage."""
 
     @cached_property
     def banner_style(self):

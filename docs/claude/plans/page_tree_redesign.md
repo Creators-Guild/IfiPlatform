@@ -1,6 +1,6 @@
 # Page tree redesign (Claude plan)
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 Working plan for the to_fix.md entry "Redesign the page tree: one page
 type per job". Every choice below was made by the user on 2026-12-30
@@ -20,7 +20,20 @@ articles too (UiO Printer, Outlook), so all three tool categories were
 emptied and deleted. Left for an editor: the link in "Semesterstart 2026
 nærmer seg..." that pointed at the old "Verktøy" category.
 
-Next: release 2, on the same branch `task/page_tree_redesign`.
+Release 2, on the same branch `task/page_tree_redesign`, in steps:
+1. `NewsIndexPage` (0175, the news index swapped with the helper) and
+   `ArticleIndexPage` renamed `InfoIndexPage` (0176), both once under the
+   site root, sharing the abstract `SectionIndexPage`: done. The home
+   view already finds the news index by type, since `get_section_index`
+   can't find a `NewsIndexPage`. The news index lists every article,
+   newest first, in its own template (the user's choice, 2027-01-02:
+   reusing the info index's template would show an empty "Categories"
+   heading and only the 4 newest). The seed puts news articles directly
+   under it.
+2. `section` and `get_section_index` removed
+3. the old home tables removed
+4. the one-off `flatten_news` and its test
+5. seed, docs and notes
 
 Production on 2027-01-02 (read-only query): `NewsItem`, `StudentUnion` and
 `IfiTool` hold only the dummy entries (4, 4, 3), so they can go. One info
@@ -239,8 +252,8 @@ Tests:
   `NewsIndexPage.objects.live().first()` (`category_section` went in
   release 1); then `RemoveField section` and `get_section_index`.
 - Shared fields and template: a small abstract base for the two indexes
-  (intro, general_info, banner style mixins); NewsIndexPage can reuse
-  `article_index_page.html` until the news behaviour issue.
+  (intro, general_info, banner style mixins). NewsIndexPage has its own
+  template listing every article (see the status above).
 - New model names → `update_translation_snapshot`; stored English follows
   through the helper and the rename.
 - The home templates crash if an index is missing (CLAUDE.md rule; guards

@@ -15,10 +15,10 @@ from django.utils import timezone
 from wagtail.models import Locale, Page
 
 from ifi_home_app.models import (
-    ArticleIndexPage,
     ArticlePage,
     EnglishSlug,
     GlossarySyncState,
+    InfoIndexPage,
     MenuGroup,
     MenuGroupLink,
     SegmentTranslation,
@@ -49,7 +49,7 @@ class AutoTranslateTestCase(TestCase):
         self.enterContext(override_settings(DEEPL_API_KEY="test-key"))
         self.deepl = deepl.translate_texts
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
-        self.index = ArticleIndexPage(
+        self.index = InfoIndexPage(
             locale=self.nb, title="Artikler", slug="artikler", section="info_articles"
         )
         Page.get_first_root_node().add_child(instance=self.index)

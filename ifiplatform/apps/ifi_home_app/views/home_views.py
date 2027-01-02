@@ -3,8 +3,9 @@
 from django.db.models import Q
 from django.shortcuts import render
 from django.utils import timezone
+from ifi_home_app.models.article.news import NewsIndexPage
 from ifi_home_app.models.article.pages import ARTICLE_ORDER
-from ifi_home_app.models.article_models import ArticlePage, get_section_index
+from ifi_home_app.models.article_models import ArticlePage
 from ifi_home_app.models.event.constants import EVENT_ORDER
 from ifi_home_app.models.event.dates import group_events_by_day
 from ifi_home_app.models.event.pages import EventIndexPage, EventPage
@@ -36,7 +37,7 @@ def main_view(request):
 
     # create context
     news_items = NewsItem.objects.order_by("-created_at")[:4]
-    news_index_page = get_section_index("news")
+    news_index_page = NewsIndexPage.objects.live().first()
     news_articles = (
         ArticlePage.objects.descendant_of(news_index_page)
         .live()

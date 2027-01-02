@@ -1,6 +1,6 @@
 # views/article_views.py — design notes
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/views/article_views.py
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -94,7 +94,7 @@ step 4 of the translation redesign, together with `sync_mirrored_page`.
 
 Not `ArticlePage`-specific — looks up the plain Wagtail `Page` then
 its `.specific` subtype, since `CategoryPage`,
-`ArticleIndexPage`, and `UnionIndexPage` all share this one
+`InfoIndexPage`, `NewsIndexPage` and `UnionIndexPage` all share this one
 endpoint via `BannerStyleMixin`. `banner_width_rem`/`height_rem`/
 `font_size`: blank or `0` both mean "auto" — stored as `None` either way,
 no distinction preserved between the two input shapes.
