@@ -312,11 +312,12 @@ All paths are inside `apps/ifi_home_app/`.
 - **Removing or renaming a block type** in `_body_content_blocks()` needs
   a migration that reads and writes the body with raw SQL. Wagtail stores
   old bodies in revisions too.
-- **`models/article_models.py` and `models/page_mixins.py` must stay
-  where they are.** Old migrations import them by that exact path.
-  `article_models.py` only re-exports `TranslationWarningMixin` and
-  `UnionPage` for them; new code imports models from
-  `ifi_home_app.models`.
+- **A page mixin is an abstract model** (it subclasses `models.Model` and
+  has `abstract = True` in its `Meta`), like those in
+  `models/page_mixins.py`. A migration records a plain class by its file
+  path, and then that file could never move. `tests/test_migration_paths.py`
+  fails if a migration names the app's code. For the same reason a data
+  migration uses `apps.get_model()` instead of importing a model.
 - **Style rows are never cleaned up.** Deleting a block or a page leaves
   its `ArticleStyle` and `ArticleBlockStyle` rows behind. Copying a page
   in Wagtail gives it a new `translation_key`, so the copy starts with

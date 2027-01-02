@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 
-from django.db import connections
+from django.db import connections, models
 from django.db.backends.signals import connection_created
 from django.http import HttpResponsePermanentRedirect
 from django.utils import translation
@@ -210,9 +210,13 @@ def translation_status(page):
     return status
 
 
-class EnglishPreviewMixin:
+class EnglishPreviewMixin(models.Model):
     """Adds an English preview next to the Norwegian one in Wagtail's
-    preview panel. Previews never call DeepL."""
+    preview panel. Previews never call DeepL. An abstract model, not a plain
+    class, so migrations don't record this file's path."""
+
+    class Meta:
+        abstract = True
 
     @property
     def preview_modes(self):

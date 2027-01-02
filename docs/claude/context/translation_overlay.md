@@ -1,6 +1,6 @@
 # English overlay (translation/*.py, models/translation.py) — design notes
 
-Last updated: 2026-10-13
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/translation/page_segments.py, ifiplatform/apps/ifi_home_app/translation/stored_translations.py, ifiplatform/apps/ifi_home_app/translation/english_overlay.py, ifiplatform/apps/ifi_home_app/translation/english_urls.py, ifiplatform/apps/ifi_home_app/translation/auto_translate.py, ifiplatform/apps/ifi_home_app/translation/deepl.py, ifiplatform/apps/ifi_home_app/translation/english_editor.py, ifiplatform/apps/ifi_home_app/models/translation.py, ifiplatform/apps/ifi_home_app/management/commands/update_translation_snapshot.py, ifiplatform/apps/ifi_home_app/management/commands/translate_english.py
 
 Context for future Claude sessions. Not a human-facing doc. The plan and
@@ -63,6 +63,8 @@ URL, email, slug and non-text fields.
 - `EnglishPreviewMixin.serve_preview()` renders the response **inside**
   `english()`: `TemplateResponse` renders lazily, after the block would
   have ended.
+- `EnglishPreviewMixin` is an abstract model, not a plain class, so
+  migrations don't record this file's path (`migrations.md`).
 
 ## page_segments.py (the only wagtail-localize importer)
 

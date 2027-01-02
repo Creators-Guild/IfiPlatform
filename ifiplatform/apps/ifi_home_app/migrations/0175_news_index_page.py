@@ -6,8 +6,6 @@ articles up after the deploy.
 Part of the page tree redesign, release 2."""
 
 import django.db.models.deletion
-import ifi_home_app.models.page_mixins
-import ifi_home_app.translation.english_overlay
 import wagtail.fields
 from django.db import migrations, models
 
@@ -64,13 +62,8 @@ class Migration(migrations.Migration):
             options={
                 "abstract": False,
             },
-            bases=(
-                ifi_home_app.translation.english_overlay.EnglishPreviewMixin,
-                ifi_home_app.models.page_mixins.EditorModeMixin,
-                ifi_home_app.models.page_mixins.BannerStyleMixin,
-                ifi_home_app.models.page_mixins.TranslationWarningMixin,
-                "wagtailcore.page",
-            ),
+            # Page mixins left out on purpose: docs/claude/context/migrations.md
+            bases=("wagtailcore.page",),
         ),
         migrations.RunPython(swap_news_indexes),
     ]

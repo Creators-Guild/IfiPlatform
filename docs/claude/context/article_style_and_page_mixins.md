@@ -62,6 +62,10 @@ Named `page_mixins`, not `article_mixins`: `TranslationWarningMixin` is
 used by `models/pages/events.py`'s `EventPage`/`EventIndexPage` too, not just the
 article/union/tool page types.
 
+The mixins are abstract models with no fields, not plain classes, so
+migrations don't record this file's path (`migrations.md`). The file can
+move like any other.
+
 ### EditorModeMixin
 
 Before this module existed, each page type's `get_context()` and each of

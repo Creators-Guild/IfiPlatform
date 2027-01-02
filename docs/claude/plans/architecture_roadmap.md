@@ -38,7 +38,7 @@ semester start become contributor issues.
 | 4. Editor mode | Named choices in one `styles` field, React panel, grid, hero image as a block. Replaces about 7,400 lines. All of it before semester start (user, 2026-12-30). | `editor_mode_redesign.md` |
 | 5. Production on Docker | The real site moves to the Docker setup the Halloween site used. React gets built inside the image, and Node leaves the server. | `docker_servers.md` (phase 2) |
 | 6. Banners | Every index and category page can have a banner: simple pictures for the three main categories, abstract shapes for the rest, or an uploaded image. Styled on the new panel and saved in `styles`. The last old editor code goes. | decided 2026-12-30 (see Decisions); a plan when it starts |
-| 7. Folders | `models/`: a `pages/` folder with one file per page type (`info.py`, `news.py`, `unions.py`, …), file names that say what they hold, and one import path per model (the `article_models.py` shim keeps only what old migrations import). Later the same for the templates: `templates/info_articles/pages/` holds the union and tool pages too. Decided 2027-01-02 (see Decisions). | models done 2027-01-02; templates: a plan when it starts |
+| 7. Folders | `models/`: a `pages/` folder with one file per page type (`info.py`, `news.py`, `unions.py`, …), file names that say what they hold, and one import path per model; old migrations no longer tie files to their paths. Later the same for the templates: `templates/info_articles/pages/` holds the union and tool pages too. Decided 2027-01-02 (see Decisions). | models done 2027-01-02; templates: a plan when it starts |
 | 8. Home page menus | The menus on the home page repeat each other and follow no system. Give them one. | not written (later) |
 | 9. Union pages | A redesign of the union pages. | not written (later) |
 | 10. Cards | A redesign of all cards (article, category, union, tool): one look, no category colours, and the rendering problems fixed. Decided 2026-12-30: no colours on cards. | not written (later) |
@@ -97,9 +97,9 @@ articles soon, on the new content model. Target dates:
    Done 2027-01-02.
 4. **Folders, models** (5 January, about half a day): the `pages/`
    folder, clearer file names, one import path. No migration: Django
-   finds a model by app and class name, and old migrations only import
-   `article_models.py` and `page_mixins.py`, which stay. Done 2027-01-02,
-   in one pull request with the page tree clean-up.
+   finds a model by app and class name. Old migrations no longer name
+   app code, so `article_models.py` is gone and every file can move. Done
+   2027-01-02, in one pull request with the page tree clean-up.
 5. **React setup** (by 6 January): Vite, CI, the dev container, Node and a
    build step on the current server (`deploy/deploy.sh`, before the backup
    and `migrate`; `docs/operations/server_setup.md`), the example island
@@ -152,9 +152,8 @@ slip: union, category and index pages are where many issues land.
 - **Home page menus, Union pages, Cards, Tool pages** and **Colours:** not
   planned yet. Each gets its own plan, discussed with the user, when its turn
   comes. When they happen is open.
-- **Maybe:** squash `ifi_home_app`'s 170 migrations. That would also let
-  `models/article_models.py` go (kept only because old migrations import it).
-  Only if test setup gets slow; decide then.
+- **Maybe:** squash `ifi_home_app`'s 178 migrations, so test setup gets
+  faster. Only if it gets slow; decide then.
 
 ## Every part
 
@@ -298,3 +297,9 @@ Asked when the part starts. My recommendation first.
     `home_models.py` → `home_board.py`, `site_models.py` →
     `header_message.py`, `glossary_models.py` → `glossary.py`. The old
     Editor mode's models are in `models/editor_style/`, deleted with it.
+  - Old migrations (the user, 2027-01-02): they no longer name app code,
+    so no file is tied to its path. Mixins taken out of their `bases=`,
+    0149 a no-op, `article_models.py` deleted, page mixins are abstract
+    models, and `test_migration_paths.py` keeps it so
+    (`docs/claude/context/migrations.md`). Squashing was the other
+    choice: bigger, and it wouldn't stop new ties.
