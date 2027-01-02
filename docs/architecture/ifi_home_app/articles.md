@@ -26,8 +26,8 @@ events in [events.md](events.md), and the side menu in [menus.md](menus.md).
 
 ## Where it sits in the page tree
 
-The models are in `apps/ifi_home_app/models/article/`: `ArticlePage` in
-`pages.py`, `InfoIndexPage` and `CategoryPage` in `info.py`, and
+The models are in `apps/ifi_home_app/models/pages/`: `ArticlePage` in
+`article.py`, `InfoIndexPage` and `CategoryPage` in `info.py`, and
 `NewsIndexPage` in `news.py`.
 
 ```
@@ -62,7 +62,7 @@ SiteRootPage                                the site root, see overview.md
 | `intro`, `general_info` | Rich text under the title |
 
 Both get these fields and the title banner from an abstract base,
-`SectionIndexPage` in `pages.py`.
+`SectionIndexPage` in `section_index.py`.
 
 - `InfoIndexPage.get_context()` adds `main_categories` and
   `seasonal_categories` (live child categories) and `suggested_articles`:
@@ -113,7 +113,7 @@ Useful properties:
 ## The StreamField blocks
 
 The block definitions are functions in
-`apps/ifi_home_app/models/article/blocks.py`. They are functions, not
+`apps/ifi_home_app/models/article_blocks.py`. They are functions, not
 shared objects, because Wagtail can't reuse one block object in several
 places. `_body_content_blocks()` lists the blocks allowed at the top level
 of `ArticlePage.body`.
@@ -152,9 +152,9 @@ change needs no translation or publish.
 
 | Model | File | One row per | Saved by |
 | --- | --- | --- | --- |
-| `ArticleStyle` | `models/article/style.py` | article | the "Global editor" panel, and the title/intro/meta, hero image and contents icon panels |
-| `ArticleBlockStyle` | `models/article/block_style.py` | block in an article (`translation_key` + `block_id`) | the per-block style panel |
-| `PageBannerStyle` | `models/page_mixins.py` | index or category page | the banner panel |
+| `ArticleStyle` | `models/old_editor_style/article_style.py` | article | the "Global editor" panel, and the title/intro/meta, hero image and contents icon panels |
+| `ArticleBlockStyle` | `models/old_editor_style/block_style.py` | block in an article (`translation_key` + `block_id`) | the per-block style panel |
+| `PageBannerStyle` | `models/old_editor_style/banner_style.py` | index or category page | the banner panel |
 
 Nobody edits these in the Wagtail or Django admin. They are only edited on
 the page, in Editor mode.
@@ -226,8 +226,9 @@ sizes, so a style made on a big screen can't break the phone layout.
 
 ### The save endpoints
 
-The panels send JSON to small views in `views/article_views.py`. The URLs
-are in `urls.py` under `api/articles/<page_id>/` and `api/pages/<page_id>/`.
+The panels send JSON to small views in `views/old_editor_views.py`, and
+Publish and Unpublish are in `views/editor_views.py`. The URLs are in
+`urls.py` under `api/articles/<page_id>/` and `api/pages/<page_id>/`.
 
 | View | Saves |
 | --- | --- |
@@ -275,7 +276,7 @@ tree and calls its `get_context()` and `template`:
   pages.
 - Index and category pages show the title through `page_title_banner.html`,
   with an optional coloured banner from `PageBannerStyle`
-  (`BannerStyleMixin` in `models/page_mixins.py`).
+  (`BannerStyleMixin` in `models/old_editor_style/banner_style.py`).
 
 ## Translations
 
@@ -295,14 +296,14 @@ special here:
 
 | If you want to… | Look at |
 | --- | --- |
-| Add a field to an article, category or index | `models/article/pages.py` (articles, and both indexes through `SectionIndexPage`), `info.py` (the info index, categories) or `news.py`, then `makemigrations` |
-| Add or change a body block | `_body_content_blocks()` in `models/article/blocks.py`, and `article_body_blocks.html` (and `article_column_content.html` if it can go in a column) |
-| Make a new block styleable | `_effective_block_styles()` and `BLOCK_STYLE_DEFAULTS` in `block_style.py`, `BLOCK_STYLE_FIELDS` in `views/article_views.py`, and `article_block_style.js` |
-| Change a style default | `BLOCK_STYLE_DEFAULTS` (blocks) or the field's `default=` in `models/article/style.py` (whole article) |
+| Add a field to an article, category or index | `models/pages/article.py` (articles), `section_index.py` (both indexes), `info.py` (the info index, categories) or `news.py`, then `makemigrations` |
+| Add or change a body block | `_body_content_blocks()` in `models/article_blocks.py`, and `article_body_blocks.html` (and `article_column_content.html` if it can go in a column) |
+| Make a new block styleable | `_effective_block_styles()` and `BLOCK_STYLE_DEFAULTS` in `block_style.py`, `BLOCK_STYLE_FIELDS` in `views/old_editor_views.py`, and `article_block_style.js` |
+| Change a style default | `BLOCK_STYLE_DEFAULTS` (blocks) or the field's `default=` in `models/old_editor_style/article_style.py` (whole article) |
 | Change what the index or category page lists | `get_context()` of that model in `info.py` or `news.py` |
 | Change how an article looks | `article_page.html`, and the CSS in `static/css/05_objects/article_layout.css` and `06_components/article/` |
 | Change the article card | `info_articles/partials/article_card.html`, `06_components/cards/article_card.css` |
-| Change the table of contents | `_iter_toc_entries()` in `blocks.py`, `article_page.html`, `06_components/article_toc/`, `static/js/table_of_content.js` |
+| Change the table of contents | `_iter_toc_entries()` in `article_blocks.py`, `article_page.html`, `06_components/article_toc/`, `static/js/table_of_content.js` |
 | Change who may use Editor mode | `EditorModeMixin` and `editor_mode_allowed()` in `models/page_mixins.py` |
 
 All paths are inside `apps/ifi_home_app/`.
@@ -312,9 +313,12 @@ All paths are inside `apps/ifi_home_app/`.
 - **Removing or renaming a block type** in `_body_content_blocks()` needs
   a migration that reads and writes the body with raw SQL. Wagtail stores
   old bodies in revisions too.
-- **`models/article_models.py` must stay.** It only re-exports names from
-  `models/article/` and `page_mixins.py`, but old migrations and many
-  imports use that exact path.
+- **A page mixin is an abstract model** (it subclasses `models.Model` and
+  has `abstract = True` in its `Meta`), like those in
+  `models/page_mixins.py`. A migration records a plain class by its file
+  path, and then that file could never move. `tests/test_migration_paths.py`
+  fails if a migration names the app's code. For the same reason a data
+  migration uses `apps.get_model()` instead of importing a model.
 - **Style rows are never cleaned up.** Deleting a block or a page leaves
   its `ArticleStyle` and `ArticleBlockStyle` rows behind. Copying a page
   in Wagtail gives it a new `translation_key`, so the copy starts with

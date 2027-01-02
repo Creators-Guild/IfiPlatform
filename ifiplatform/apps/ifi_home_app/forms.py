@@ -8,16 +8,16 @@ import re
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from .models import InstagramAccount, InstagramAccountRequest
 from .models.instagram import (
     DEMOCRACY,
     HUMOUR,
     MEDIA,
     UNION,
     UNIVERSITY,
-    InstagramAccount,
     instagram_username,
 )
-from .models.instagram_request import PENDING, InstagramAccountRequest
+from .models.instagram_request import PENDING
 
 USERNAME = re.compile(r"[a-z0-9._]{1,30}")
 KIND_LABELS = [

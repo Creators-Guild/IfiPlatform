@@ -1,6 +1,6 @@
 # Wishlist
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 Features we'd like to add some day. None of them has a plan yet. Bugs and
 work that has to be done are in [to_fix.md](to_fix.md). When a wish gets a
@@ -68,7 +68,7 @@ plan or an issue, take it off this list. Paths are inside
     and which header message shows, is worked out from the time when a
     page loads. The counts come with the Peoply sync, which already runs
     several times a day.
-  - `is_highlighted` on `EventPage` (`models/event/pages.py`) already
+  - `is_highlighted` on `EventPage` (`models/pages/events.py`) already
     means something else: for a sub-event, show it in its parent's
     dropdown on the home page. The tick needs its own name, and the old
     field a clearer label.

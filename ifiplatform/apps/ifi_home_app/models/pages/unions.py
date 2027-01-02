@@ -12,10 +12,12 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.models import Page
 
-from .blocks import union_group_block
+from ..article_blocks import union_group_block
 from ..event.calendar_layout import build_calendar_days, hour_range_for_events
 from ..event.dates import group_events_by_month, semester_bounds, week_bounds
-from ..page_mixins import BannerStyleMixin, EditorModeMixin, TranslationWarningMixin
+from ..event.queries import events_for_union_between, upcoming_events_for_union
+from ..old_editor_style.banner_style import BannerStyleMixin
+from ..page_mixins import EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 
 
@@ -291,14 +293,8 @@ class UnionPage(
         this union, grouped by month into upcoming_event_month_groups for
         the template -- same events/partials/event_month_groups.html
         listing EventIndexPage uses) and union_calendar (this week's events
-        on the reusable week-calendar grid, navigable via ?calendar_date=).
-        The two query helpers are imported locally: event.queries imports
-        EventPage, which imports the article models this file belongs to.
-        The calendar/date helpers import nothing, so they load normally at
-        the top -- see docs/claude/context/article_unions.md."""
+        on the reusable week-calendar grid, navigable via ?calendar_date=)."""
         context = super().get_context(request, *args, **kwargs)
-        from ..event.queries import events_for_union_between, upcoming_events_for_union
-
         context["upcoming_events"] = upcoming_events_for_union(self)
         context["upcoming_event_month_groups"] = group_events_by_month(
             context["upcoming_events"]

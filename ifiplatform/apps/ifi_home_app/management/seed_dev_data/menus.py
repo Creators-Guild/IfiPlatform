@@ -3,14 +3,19 @@ dropmenus, homepage shortcuts) -- same layout migration 0152_menus builds
 for existing databases. Each group's title and link labels get stored
 English (_store_english)."""
 
-from ifi_home_app.models import EventIndexPage, InfoIndexPage, NewsIndexPage
-from ifi_home_app.models.article_models import (
+from ifi_home_app.models import (
     CategoryPage,
+    EventIndexPage,
+    InfoIndexPage,
+    Menu,
+    MenuGroup,
+    MenuGroupLink,
+    MenuSlot,
+    NewsIndexPage,
     ToolIndexPage,
     UnionIndexPage,
     UnionPage,
 )
-from ifi_home_app.models.menus import Menu, MenuGroup, MenuGroupLink, MenuSlot
 
 from .constants import CATEGORY_TITLES, LONG_UNION_NAME
 

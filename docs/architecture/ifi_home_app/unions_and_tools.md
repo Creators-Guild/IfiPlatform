@@ -1,6 +1,6 @@
 # Student unions and tools
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 How the student union pages and the tool pages are built: the page types,
 how they are listed, the cards that show them, and how a
@@ -21,13 +21,13 @@ events and the Peoply sync in [events.md](events.md), and menus in
 | `ToolPage` | One useful tool made for IFI students: a picture, a description, screenshots and an "Open tool" button | a calendar or map website |
 
 All four are Wagtail pages, so editors create and translate them in the
-Wagtail admin. The models are in `apps/ifi_home_app/models/article/`:
+Wagtail admin. The models are in `apps/ifi_home_app/models/`:
 
 | File | Holds |
 | --- | --- |
-| `unions.py` | `UnionPage` and `UnionIndexPage` |
-| `tools.py` | `ToolPage` and `ToolIndexPage` |
-| `blocks.py` | `union_card_block()`, `union_group_block()` and `tool_card_block()` |
+| `pages/unions.py` | `UnionPage` and `UnionIndexPage` |
+| `pages/tools.py` | `ToolPage` and `ToolIndexPage` |
+| `article_blocks.py` | `union_card_block()`, `union_group_block()` and `tool_card_block()` |
 
 ## Where they sit in the page tree
 
@@ -140,7 +140,7 @@ when empty, except "All active unions".
 - **`group`**: a title, an optional short text, and a list of union cards.
 - **`row`**: an optional title and several groups shown side by side.
 
-Both use `union_group_block()` from `blocks.py`, and each group is
+Both use `union_group_block()` from `article_blocks.py`, and each group is
 rendered by `info_articles/partials/union_group.html`.
 
 ## ToolPage
@@ -281,12 +281,12 @@ Paths are in `apps/ifi_home_app/`.
 
 | If you want to… | Look at |
 | --- | --- |
-| Add a field to a union or tool | `models/article/unions.py` or `tools.py`, then `makemigrations` |
+| Add a field to a union or tool | `models/pages/unions.py` or `tools.py`, then `makemigrations` |
 | Change which sections the union index shows | `UnionIndexPage.get_context()` and `union_index_page.html` |
-| Change what editors can put in a union group | `union_group_block()` in `models/article/blocks.py` |
+| Change what editors can put in a union group | `union_group_block()` in `models/article_blocks.py` |
 | Change the look of a union card | `templates/info_articles/partials/union_card.html`, `static/css/06_components/cards/union_card.css` |
 | Change the look of a tool card | `templates/info_articles/partials/tool_card.html`, `static/css/06_components/cards/tool_card.css` |
-| Change how the tool index lists tools | `ToolIndexPage.get_context()` in `models/article/tools.py` and `tool_index_page.html` |
+| Change how the tool index lists tools | `ToolIndexPage.get_context()` in `models/pages/tools.py` and `tool_index_page.html` |
 | Change a union's board member cards | `templates/info_articles/partials/union_position_card.html`, `06_components/union/union_member_card.css` |
 | Change when the union calendar shows | `UnionPage.get_context()` and `CALENDAR_AUTO_MIN_EVENTS` |
 | Change which events count as a union's | `_tags_union()`, `upcoming_events_for_union()` and `events_for_union_between()` in `models/event/queries.py` |

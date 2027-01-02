@@ -17,13 +17,20 @@ from django.utils import translation
 from wagtail.models import Page, Site
 
 from ifi_home_app.management.check_pages.page_html import PageHTML
-from ifi_home_app.models import ArticlePage, InfoIndexPage, NewsIndexPage
-from ifi_home_app.models.article.pages import ARTICLE_ORDER
-from ifi_home_app.models.article.tools import ToolIndexPage, ToolPage
-from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
-from ifi_home_app.models.article_models import CategoryPage
-from ifi_home_app.models.event.pages import EventIndexPage, EventPage
-from ifi_home_app.models.site_root import SiteRootPage
+from ifi_home_app.models import (
+    ArticlePage,
+    CategoryPage,
+    EventIndexPage,
+    EventPage,
+    InfoIndexPage,
+    NewsIndexPage,
+    SiteRootPage,
+    ToolIndexPage,
+    ToolPage,
+    UnionIndexPage,
+    UnionPage,
+)
+from ifi_home_app.models.pages.article import ARTICLE_ORDER
 from ifi_home_app.translation.english_overlay import english
 
 HOSTS = {"testserver"}

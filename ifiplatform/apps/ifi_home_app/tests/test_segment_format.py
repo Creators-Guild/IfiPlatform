@@ -16,8 +16,7 @@ from pathlib import Path
 
 from django.test import TestCase
 
-from ifi_home_app.models import ArticlePage, MenuGroupLink
-from ifi_home_app.models.article.unions import UnionPage
+from ifi_home_app.models import ArticlePage, MenuGroupLink, UnionPage
 from ifi_home_app.translation import page_segments
 
 GOLDEN = Path(__file__).with_name("golden_segments.json")

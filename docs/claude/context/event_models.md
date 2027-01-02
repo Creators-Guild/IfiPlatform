@@ -1,32 +1,34 @@
-# models/event/ — design notes
+# models/event/ and models/pages/events.py — design notes
 
-Last updated: 2027-01-01
-Covers: ifiplatform/apps/ifi_home_app/models/event/
+Last updated: 2027-01-02
+Covers: ifiplatform/apps/ifi_home_app/models/event/, ifiplatform/apps/ifi_home_app/models/pages/events.py
 
 Context for future Claude sessions. Not a human-facing doc.
 
 Kept at this filename after the package split: the module docstrings in
-`models/event/*.py` all point here, as do several other docs.
+`models/event/*.py` and `models/pages/events.py` all point here, as do
+several other docs.
 
 ## Layout
 
-Was one 899-line `models/event_models.py`; now a package:
+Was one 899-line `models/event_models.py`; now the page models are in
+`models/pages/events.py` (`EventPageTag`, `EventPageForm`, `EventIndexPage`,
+`EventPage`) and what they use is in `models/event/`:
 
 | module | holds |
 |---|---|
 | `constants.py` | `SITE_TIMEZONE`, `EVENT_ORDER`, `EVENT_TYPE_CHOICES`, `EVENT_CALENDAR_COLOR_CHOICES` |
 | `blocks.py` | the StreamField blocks `EventPage` uses |
-| `pages.py` | `EventPageTag`, `EventPageForm`, `EventIndexPage`, `EventPage` |
 | `peoply.py` | the Peoply sync-state/mismatch/removed-event models |
 | `calendar_layout.py` | week-grid layout; pure functions, imports nothing |
 | `dates.py` | `week_bounds`, `semester_bounds`, `group_events_by_month`; no ORM |
 | `queries.py` | `upcoming_events_for_union`, `events_for_union_between` |
 
-`__init__.py` deliberately imports nothing (same as `models/article/`), so
-that importing e.g. `event.calendar_layout` doesn't drag in the article
-models `pages.py` depends on. Model registration is done by
-`models/__init__.py`, which imports both `event.pages` and `event.peoply` —
-without that second import Django would stop seeing the Peoply models and
+`__init__.py` deliberately imports nothing (same as `models/pages/`), so
+that importing e.g. `event.calendar_layout` doesn't drag in the page
+models. Model registration is done by `models/__init__.py`, which imports
+`pages/events.py` and the Peoply models in `event/peoply.py` — without
+that second import Django would stop seeing the Peoply models and
 `makemigrations` would propose dropping their tables.
 
 ## Shape
@@ -64,7 +66,7 @@ an existing edge case elsewhere on the site too, not one this introduces.
 
 ## EVENT_ORDER
 
-Every event list sorts with it (`pages.py`, `queries.py`,
+Every event list sorts with it (`pages/events.py`, `queries.py`,
 `views/home_views.py`). Date and time alone tie often (several events at
 17:30), and Postgres returns ties in any order, so lists changed between
 loads and `check_pages --compare` reported false text changes. `title`
@@ -72,9 +74,9 @@ then `pk` make the order fixed. Don't sort an event list by date alone.
 
 ## EVENT_CALENDAR_COLOR_CHOICES
 
-Same "fixed palette + custom hex fallback" pattern as
-`article/constants.py`'s `COLOR_CHOICES` (reusing `HEX_COLOR_VALIDATOR` from
-there), but its own list: a pastel set matched to a printed program's own
+Same "fixed palette + custom hex fallback" pattern as the old Editor
+mode's `COLOR_CHOICES` (`old_editor_style/choices.py`; `HEX_COLOR_VALIDATOR` is
+in `models/colors.py`), but its own list: a pastel set matched to a printed program's own
 color-coded legend, not the article box/border palette. `""` means "derive
 one from `event_type`" (see `_resolve_calendar_color`), not a fixed default.
 
@@ -83,10 +85,9 @@ one from `event_type`" (see `_resolve_calendar_color`), not a fixed default.
 Filtered in Python, not `.filter()` — `related_unions` is a StreamField, not
 a real relation. Compares by page id (one page tree since the English
 overlay switch-over; it used to compare `translation_key` across locale
-copies). Imported into `article/unions.py` via a **function-local** import to
-avoid a circular import (this module imports from the `article_models` shim
-at module level; `unions.py` importing this module at module level too
-would cycle back).
+copies). `pages/unions.py` imports it at the top since 2027-01-02: until
+then `event/pages.py` imported the `article_models` shim, which imported
+`unions.py`, so `UnionPage.get_context` had to import it locally.
 
 ## all_related_unions
 

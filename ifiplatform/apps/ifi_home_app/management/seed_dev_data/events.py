@@ -6,8 +6,7 @@ from datetime import datetime, timedelta
 from django.utils import timezone
 from django.utils.text import slugify
 
-from ifi_home_app.models import EventIndexPage, EventPage
-from ifi_home_app.models.article_models import UnionPage
+from ifi_home_app.models import EventIndexPage, EventPage, UnionPage
 from ifi_home_app.translation import english_urls
 
 from .constants import (

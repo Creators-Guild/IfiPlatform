@@ -1,7 +1,9 @@
-"""API endpoints backing the on-page style panels on article pages
-(padding/alignment/font size).
+"""The old Editor mode's save endpoints: the style panels on article pages,
+and the banner panel on category and index pages. Deleted with the old
+Editor mode: the article endpoints at its clean-up, save_banner_style with
+the Banners part. New Editor mode endpoints go in editor_views.py.
 
-Design rationale/history: docs/claude/context/article_views.md"""
+Design rationale/history: docs/claude/context/editor_views.md"""
 
 import json
 
@@ -11,18 +13,20 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
 from wagtail.models import Page
 
-from ifi_home_app.models.article_models import (
-    BOX_COLOR_CHOICES,
-    COLOR_CHOICES,
-    CONTENT_ALIGNMENT_CHOICES,
-    HERO_POSITION_CHOICES,
-    HEX_COLOR_VALIDATOR,
+from ifi_home_app.models import (
     ArticleBlockStyle,
     ArticlePage,
     ArticleStyle,
     PageBannerStyle,
-    alignment_capable_block_ids,
 )
+from ifi_home_app.models.old_editor_style.choices import (
+    BOX_COLOR_CHOICES,
+    COLOR_CHOICES,
+    CONTENT_ALIGNMENT_CHOICES,
+    HERO_POSITION_CHOICES,
+)
+from ifi_home_app.models.colors import HEX_COLOR_VALIDATOR
+from ifi_home_app.models.old_editor_style.block_style import alignment_capable_block_ids
 
 BOX_FIELDS = {
     "box_enabled",
@@ -53,7 +57,7 @@ TEXT_COLOR_FIELDS = {
 EXCLUDE_FROM_GLOBAL_ALIGNMENT_FIELD = {"exclude_from_global_alignment"}
 
 # Per-block-type allow-list for save_block_style. See
-# docs/claude/context/article_views.md for what each entry means.
+# docs/claude/context/editor_views.md for what each entry means.
 BLOCK_STYLE_FIELDS = {
     "heading": {"side_padding", "alignment", "font_size"}
     | BOX_FIELDS
@@ -102,7 +106,7 @@ BLOCK_STYLE_FIELDS = {
 def save_quick_style(request, page_id):
     """Upsert onto the page's shared ArticleStyle row. Live immediately, no
     Wagtail revision/publish. apply_alignment_to_blocks and reset_header are
-    the two destructive exceptions -- see docs/claude/context/article_views.md."""
+    the two destructive exceptions -- see docs/claude/context/editor_views.md."""
     page = get_object_or_404(ArticlePage, pk=page_id)
 
     if not page.can_edit_in_editor_mode(request.user):
@@ -337,7 +341,7 @@ def save_block_style(request, page_id):
         )
 
     # "" is a real value for these, not "unset" -- see
-    # docs/claude/context/article_views.md.
+    # docs/claude/context/editor_views.md.
     for color_field, custom_field in (
         ("box_border_color", "box_border_custom_color"),
         ("box_bg_color", "box_bg_custom_color"),
@@ -502,42 +506,6 @@ def save_toc_icon_style(request, page_id):
     style = page.style
     style.toc_icon_size = toc_icon_size
     style.save()
-
-    return JsonResponse({"ok": True})
-
-
-@require_POST
-def publish_page(request, page_id):
-    """Publish the latest draft revision of one ArticlePage from its
-    front-end URL, bypassing wagtail-admin. See
-    docs/claude/context/article_views.md."""
-    page = get_object_or_404(ArticlePage, pk=page_id)
-
-    if not page.can_publish_in_editor_mode(request.user):
-        return JsonResponse(
-            {"error": "You don't have permission to publish this page."}, status=403
-        )
-
-    revision = page.get_latest_revision()
-    if revision is None:
-        return JsonResponse({"error": "This page has no draft to publish."}, status=400)
-
-    revision.publish(user=request.user)
-
-    return JsonResponse({"ok": True})
-
-
-@require_POST
-def unpublish_page(request, page_id):
-    """Unpublish one ArticlePage from its front-end URL."""
-    page = get_object_or_404(ArticlePage, pk=page_id)
-
-    if not page.can_unpublish_in_editor_mode(request.user):
-        return JsonResponse(
-            {"error": "You don't have permission to unpublish this page."}, status=403
-        )
-
-    page.unpublish(user=request.user)
 
     return JsonResponse({"ok": True})
 

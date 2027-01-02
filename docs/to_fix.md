@@ -17,15 +17,15 @@ When you create an issue for one, delete it here. Paths are inside
   byline and intro. The block panel resets from
   `BLOCK_STYLE_DEFAULTS["article_header"]` (left-aligned, intro size 1). The
   Global editor resets from the `ArticleStyle` field defaults (centred,
-  intro size 1.3). Where: `models/article/block_style.py`,
-  `models/article/style.py`. Fix: pick one set of defaults.
+  intro size 1.3). Where: `models/old_editor_style/block_style.py`,
+  `models/old_editor_style/article_style.py`. Fix: pick one set of defaults.
 - [ ] **Headings with the same text get the same `id`**, so the table of
   contents always jumps to the first one. Where: `_iter_toc_entries()` in
-  `models/article/blocks.py`. Fix: add `-2`, `-3` to repeated ids.
+  `models/article_blocks.py`. Fix: add `-2`, `-3` to repeated ids.
 - [ ] **Hand-picked union groups show retired and unpublished unions.**
   The `union_groups` cards on the `UnionIndexPage` aren't filtered
   for live or status. Where: `UnionIndexPage.get_context()`
-  in `models/article/unions.py`.
+  in `models/pages/unions.py`.
 - [ ] **`--after` is read as midnight UTC**, not Oslo midnight. Where:
   `management/commands/sync_peoply_events.py`.
 - [ ] **Wagtail's publishing schedule never runs.** The page editor lets you
@@ -72,8 +72,8 @@ When you create an issue for one, delete it here. Paths are inside
   stays published at the same address, so don't use Wagtail's own expiry,
   which unpublishes the page. When no news is current, the home page shows
   the 3 newest anyway, marked as earlier news. Work it out from the date
-  when a page loads, with no timer. Where: `models/article/news.py`,
-  `models/article/pages.py`, `views/home_views.py`.
+  when a page loads, with no timer. Where: `models/pages/news.py`,
+  `models/pages/article.py`, `views/home_views.py`.
 - [ ] **"Also show in": an article in more than one category.** Each
   article has one category, its parent, which sets its address. Decided
   December 2026: an optional field (a `ParentalManyToManyField` to
@@ -81,8 +81,8 @@ When you create an issue for one, delete it here. Paths are inside
   article, a tool or a news item also show in other categories. Category
   pages list those next to their own, sorted by date, and the card links
   to the one address. Links to deleted or unpublished categories disappear
-  without an error. Where: `models/article/pages.py`,
-  `models/article/info.py`, `models/article/tools.py`.
+  without an error. Where: `models/pages/article.py`,
+  `models/pages/info.py`, `models/pages/tools.py`.
 - [ ] **Location pages:** one page per place, with its opening hours and
   upcoming events, in a new "Steder" section under the site root. The
   opening hours move into the place pages, and events get a "Place" field.
@@ -174,12 +174,11 @@ those features launch.
   (`content_side_padding`), `save_header_style` (font sizes, padding) and
   `save_toc_icon_style` have no range check, unlike `save_block_style` and
   `save_hero_image_style`. Only editors can call them. Where:
-  `views/article_views.py`.
+  `views/old_editor_views.py`.
 - [ ] **Style rows are never cleaned up.** `ArticleStyle`,
   `ArticleBlockStyle` and `PageBannerStyle` rows stay behind when a page or
   block is deleted, and `get_or_create` writes to the database during a
-  normal page view. Where: `models/article/style.py`,
-  `models/article/block_style.py`, `models/page_mixins.py`.
+  normal page view. Where: `models/old_editor_style/`.
 - [ ] **Menus aren't cached.** `get_menu()` makes several queries per group
   and per link, on every page, three times on the home page. Only worth
   doing if pages feel slow. Where: `models/menus.py`.

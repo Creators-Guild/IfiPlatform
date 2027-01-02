@@ -2,7 +2,7 @@
 demo unions, and the Fadderuke-hosting union roster used by events.py's
 sub-event seeding."""
 
-from ifi_home_app.models.article_models import UnionIndexPage, UnionPage
+from ifi_home_app.models import UnionIndexPage, UnionPage
 
 from .constants import (
     FADDERUKE_UNION_PEOPLY_IDS,

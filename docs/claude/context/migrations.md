@@ -1,7 +1,7 @@
 # ifi_home_app migrations — gotchas
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py, ifiplatform/apps/ifi_home_app/migrations/_page_type_swap.py, ifiplatform/apps/ifi_home_app/migrations/0171_site_root_page.py, ifiplatform/apps/ifi_home_app/migrations/0175_news_index_page.py, ifiplatform/apps/ifi_home_app/migrations/0177_remove_infoindexpage_section.py
+Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py, ifiplatform/apps/ifi_home_app/migrations/_page_type_swap.py, ifiplatform/apps/ifi_home_app/migrations/0171_site_root_page.py, ifiplatform/apps/ifi_home_app/migrations/0175_news_index_page.py, ifiplatform/apps/ifi_home_app/migrations/0177_remove_infoindexpage_section.py, ifiplatform/apps/ifi_home_app/migrations/0028_studentunioncategorypage_unionpage.py, ifiplatform/apps/ifi_home_app/migrations/0029_toolpage.py, ifiplatform/apps/ifi_home_app/migrations/0117_eventindexpage_eventpage.py, ifiplatform/apps/ifi_home_app/migrations/0149_resync_union_translation_segments.py, ifiplatform/apps/ifi_home_app/migrations/0173_tool_index_page.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py, ifiplatform/apps/ifi_home_app/tests/test_migration_paths.py
 
 Lessons from real data-loss bugs in this app's migrations. The migrations
 listed above carry the full per-migration story in their own docstrings;
@@ -89,6 +89,64 @@ permissions by hand, as Django doesn't).
   up old model names (`ArticleIndexPage`) that no longer exist once a later
   migration renames them, so it can't run in the tests. The rehearsal runs
   the migrations themselves.
+
+## Moving or deleting pages: a one-off command, not a migration
+
+Migrations don't fire Wagtail's page-move signals, so a page moved in a
+migration gets no redirects. Move pages in a one-off management command
+run right after the deploy (`docs/operations/releases.md`), then delete
+the command and its test. Two are in git history: `move_sections_to_root`
+(c9a04e3) and `flatten_news` (535b985).
+
+- `page.move()` makes the Norwegian redirects (Wagtail) and the English
+  ones (`translation/english_urls.py`). Move drafts too: a draft left
+  under a page the command deletes goes with it.
+- A deleted page gets no redirect. Before deleting, point the `Redirect`
+  rows that lead to it at the new page (they're deleted with it), then
+  add Norwegian and English redirects from its old addresses.
+- Menu links are deleted with their page (`MenuGroupLink.page` is
+  `CASCADE`, `MenuGroup.link_page` is `SET_NULL`): point them at the new
+  page first, or remove a link whose group already links it.
+- Find menu links from the menu rows, not the reference index: on
+  production it listed a menu group as linking two news categories no row
+  linked. Refresh the menu groups' references
+  (`ReferenceIndex.create_or_update_for_object`) before listing the pages
+  that still link a deleted page.
+- All in one transaction, and a second run finds nothing to do.
+
+## Migrations must not name this app's code
+
+A migration records a page's plain mixin classes in `bases=` by their file
+path, and a data migration that imports live code names it too. Every
+fresh database (each test run, each new contributor) runs every
+migration, so such a file could never move or be renamed. Until
+2027-01-02 that kept `models/article_models.py` (a shim for 0028, 0029,
+0117 and 0149) and `models/page_mixins.py` (0173, 0175) in place.
+
+Cut on 2027-01-02:
+- The mixins were taken out of `bases=` in 0028, 0029, 0117, 0173 and
+  0175. Django doesn't track bases, so `makemigrations` stays quiet and
+  the tables are the same. The historical models lose only mixin
+  methods, and no migration calls one.
+- 0149 imported the live `UnionPage` and became a no-op: it had run on
+  production, and a fresh database has no union pages to fix.
+- The page mixins (`page_mixins.py`, and `EnglishPreviewMixin` in
+  `translation/english_overlay.py`) are abstract models. Django replaces
+  an abstract parent with its own parents, so a migration writes
+  `models.Model`, not our path. A plain class is written by its path.
+- `tests/test_migration_paths.py` fails if a migration names app code.
+  One exception: `rename_segment_path` in
+  `translation/stored_translations.py` is written for migrations (0159
+  uses it). Keep its name, place and arguments.
+
+Rules:
+- A new page mixin subclasses `models.Model` with `abstract = True`.
+- A data migration uses `apps.get_model()`, never the live model. If it
+  really needs live code, make it a one-off command (above) or copy the
+  code into the migration.
+- An old migration may be edited as long as it still builds the same
+  database: production only remembers which migrations ran. The full
+  suite checks it, since the test database is built from every migration.
 
 ## Data-consolidating migrations are forward-only
 

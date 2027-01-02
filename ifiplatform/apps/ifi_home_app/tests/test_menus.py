@@ -6,16 +6,15 @@ from django.test import TestCase
 from django.utils import timezone, translation
 from wagtail.models import Locale, Page, Site
 
-from ifi_home_app.models import InfoIndexPage
-from ifi_home_app.models.article_models import CategoryPage
-from ifi_home_app.models.menus import (
-    SHORTCUT_ICONS,
+from ifi_home_app.models import (
+    CategoryPage,
+    InfoIndexPage,
     Menu,
     MenuGroup,
     MenuGroupLink,
     MenuSlot,
-    get_menu,
 )
+from ifi_home_app.models.menus import SHORTCUT_ICONS, get_menu
 from ifi_home_app.templatetags.article_tags import get_shortcut_columns
 from ifi_home_app.translation import page_segments, stored_translations
 from ifi_home_app.translation.english_overlay import english

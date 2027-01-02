@@ -13,11 +13,13 @@ from django.urls import reverse
 from wagtail.models import Locale, Page
 
 from ifi_home_app.integrations.peoply_api import get_events
-from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
-from ifi_home_app.models.event.pages import EventIndexPage, EventPage
-from ifi_home_app.models.event.peoply import (
+from ifi_home_app.models import (
+    EventIndexPage,
+    EventPage,
     PeoplyRemovedEvent,
     PeoplyUnionMismatch,
+    UnionIndexPage,
+    UnionPage,
 )
 from ifi_home_app.models.event.queries import upcoming_events_for_union
 

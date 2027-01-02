@@ -4,7 +4,7 @@ On-page "global editor" panel (still id/class "quick-style-panel" and
 "quick-style-*" throughout -- renamed on-screen only, a rename of every
 id here would be a much bigger diff for no real benefit): lets someone
 with edit rights on this exact ArticlePage (see can_edit_style in
-article_models.py's get_context()) publish/unpublish it (see the Publish
+models/pages/article.py's get_context()) publish/unpublish it (see the Publish
 section below) and tweak content_side_padding/content_alignment/
 content_font_size_multiplier (Layout section below) and content_bg_enabled/
 content_bg_color/content_bg_custom_color (Style section below) directly on
@@ -15,7 +15,7 @@ interact). Neither section has a Save button of its own -- saving happens
 via the global floating save
 bar (article_save_bar.html), which this panel's save() registers itself
 with (registerSaveHandler), publishing for real via
-article_views.save_quick_style -- Publish/Unpublish act immediately
+old_editor_views.save_quick_style -- Publish/Unpublish act immediately
 instead, see their own comment below. Alignment is the one field here
 that's destructive to save: it overwrites every alignment-capable
 block's own alignment throughout the article (see save_quick_style's

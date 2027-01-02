@@ -11,7 +11,7 @@ from django.db import models
 
 class PeoplySyncState(models.Model):
     """Singleton row (always pk=1) -- see touch()/last_synced_at(). Mirrors
-    GlossarySyncState's own pattern (glossary_models.py)."""
+    GlossarySyncState's own pattern (glossary.py)."""
 
     synced_at = models.DateTimeField(auto_now=True)
 

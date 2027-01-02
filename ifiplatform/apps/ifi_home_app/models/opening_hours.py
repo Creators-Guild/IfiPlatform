@@ -398,7 +398,7 @@ def location_status(location, now, events=()):
 def opening_hours_now(now=None):
     """The status of every active Location, in box order. Events come from
     the synced EventPages whose location matches a place's event_location."""
-    from .event.pages import EventPage  # pylint: disable=import-outside-toplevel
+    from .pages.events import EventPage  # pylint: disable=import-outside-toplevel
 
     now = timezone.localtime(now or timezone.now(), SITE_TIMEZONE)
     locations = list(

@@ -33,18 +33,18 @@ semester start become contributor issues.
 | Part | What changes | Plan |
 | --- | --- | --- |
 | 1. Safety net | `check_pages`: opens every page in Norwegian and English, compares before and after, and checks that the Wagtail editor loads the same text visitors see. `deploy/rehearse.sh`: a rehearsal on a copy of production, on the server. Tests for what the page tree changes. Releases deployed by hand. Every deploy ends with `check_pages`. | done 2027-01-01; how-to in `docs/operations/releases.md` |
-| 2. Page tree | One page type per job: `SiteRootPage`, `InfoIndexPage`, `NewsIndexPage`, `UnionIndexPage`, `ToolIndexPage`; `section` and the category colour removed; news one list; old home tables deleted. Two releases. | `page_tree_redesign.md` |
+| 2. Page tree | One page type per job: `SiteRootPage`, `InfoIndexPage`, `NewsIndexPage`, `UnionIndexPage`, `ToolIndexPage`; `section` and the category colour removed; news one list; old home tables deleted. Two releases. | done 2027-01-02; the tree is in `docs/architecture/overview.md` |
 | 3. React setup | Vite + django-vite, Node in CI, the dev container and (until Docker) the current server, one small example island to copy (the Editor mode switch). | `react_islands.md` |
 | 4. Editor mode | Named choices in one `styles` field, React panel, grid, hero image as a block. Replaces about 7,400 lines. All of it before semester start (user, 2026-12-30). | `editor_mode_redesign.md` |
 | 5. Production on Docker | The real site moves to the Docker setup the Halloween site used. React gets built inside the image, and Node leaves the server. | `docker_servers.md` (phase 2) |
 | 6. Banners | Every index and category page can have a banner: simple pictures for the three main categories, abstract shapes for the rest, or an uploaded image. Styled on the new panel and saved in `styles`. The last old editor code goes. | decided 2026-12-30 (see Decisions); a plan when it starts |
-| 7. Folders | `models/`: a `pages/` folder with one file per page type (`info.py`, `news.py`, `unions.py`, …), file names that say what they hold, and one import path per model (the `article_models.py` shim keeps only what old migrations import). Later the same for the templates: `templates/info_articles/pages/` holds the union and tool pages too. Decided 2027-01-02 (see Decisions). | not written; a plan when it starts |
+| 7. Folders | `models/`: a `pages/` folder with one file per page type (`info.py`, `news.py`, `unions.py`, …), file names that say what they hold, and one import path per model; old migrations no longer tie files to their paths. Later the same for the templates: `templates/info_articles/pages/` holds the union and tool pages too. Decided 2027-01-02 (see Decisions). | models done 2027-01-02; templates: a plan when it starts |
 | 8. Home page menus | The menus on the home page repeat each other and follow no system. Give them one. | not written (later) |
 | 9. Union pages | A redesign of the union pages. | not written (later) |
 | 10. Cards | A redesign of all cards (article, category, union, tool): one look, no category colours, and the rendering problems fixed. Decided 2026-12-30: no colours on cards. | not written (later) |
 | 11. Tool pages | A redesign of the tool page. | not written (later) |
 | 12. Colours | One simple colour system with a palette (and themes). Today `tokens.css` has 57 colour variables, with several names for the same colour (`--color-bright`, `--color-bg`, `--color-bg-light` and `--color-on-accent` are all `#fffff9`), and 35 colours are written straight into 7 other CSS files. The names Editor mode saves were decided 2026-12-30 (by colour, full words, `offwhite`; see `editor_mode_redesign.md`), and so were the rules that keep the jobs few (see Decisions). | not written (later) |
-| 13. Location pages | A new page type, one page per place, in its own section ("Steder"). Opening hours move into the place page; events get a "Place" field. Decided 2026-12-30, see `page_tree_redesign.md`. | `page_tree_redesign.md` for now |
+| 13. Location pages | A new page type, one page per place, in its own section ("Steder"). Opening hours move into the place page; events get a "Place" field. Decided 2026-12-30. | `location_pages.md` |
 | 14. Leftovers | `to_fix.md` entries that no part fixes become issues. | `docs/to_fix.md` |
 
 ## What each part needs first
@@ -55,9 +55,9 @@ semester start become contributor issues.
 | React setup | nothing | Tooling, plus the Editor mode switch island: the first React code on the live site. So the current server gets Node, and `deploy/deploy.sh` builds the React code before the backup and `migrate`, so a failed build stops the deploy before anything changes (user, 2026-12-30). Both go when production moves to Docker. |
 | Editor mode storage | Safety net | Adds the `styles` field and the save endpoint. |
 | Editor mode panel | React setup, Editor mode storage | The panel is an island that saves through the new endpoint. |
-| Editor mode switch-over | Page tree, the panel, React setup | Page tree and Editor mode both change `models/article/pages.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The React build on the server is in place from the React setup. |
+| Editor mode switch-over | Page tree, the panel, React setup | Page tree and Editor mode both change `models/pages/article.py`, `seed_dev_data`, the translation snapshot and stored English: one after the other. The React build on the server is in place from the React setup. |
 | Banners | Page tree, Editor mode switch-over | Banners sit on the index pages the page tree replaces, and reuse the new panel, its `styles` field and save address (built for any page, decided 2026-12-30). Until then banner editing keeps `article_unsaved_changes.js` and four editor CSS files. |
-| Folders (models) | Page tree release 2 | Moves the files release 2 changes. Before Editor mode storage, so its new files (`style_schema.py`, `colors.py`, `StylesMixin`) land in the new layout; the Folders plan says where. Before semester start, while no contributor has a pull request open and before issues name file paths. |
+| Folders (models) | Page tree release 2 | Moves the files release 2 changes. Before Editor mode storage, so its new files (`style_schema.py`, `colors.py`, `StylesMixin`) land in the new layout; `editor_mode_redesign.md` says where. Before semester start, while no contributor has a pull request open and before issues name file paths. |
 | Folders (templates) | Editor mode clean-up | The clean-up deletes many article templates, which then don't need moving. |
 | Home page menus | Page tree | Menus link to the index pages that the page tree changes. |
 | Union pages | Page tree | The union pages move and their index is rebuilt in page tree release 1; redesign them after that, not twice. |
@@ -94,11 +94,12 @@ articles soon, on the new content model. Target dates:
 3. **Page tree release 2:** info and news index pages, `section` removed,
    "Siste nytt" flattened, old home tables deleted (by 5 January).
    Rehearse, deploy, run `flatten_news`, check the redirects and menus.
+   Done 2027-01-02.
 4. **Folders, models** (5 January, about half a day): the `pages/`
    folder, clearer file names, one import path. No migration: Django
-   finds a model by app and class name, and old migrations only import
-   `article_models.py` and `page_mixins.py`, which stay. Its own pull
-   request, deployed like any other.
+   finds a model by app and class name. Old migrations no longer name
+   app code, so `article_models.py` is gone and every file can move. Done
+   2027-01-02, in one pull request with the page tree clean-up.
 5. **React setup** (by 6 January): Vite, CI, the dev container, Node and a
    build step on the current server (`deploy/deploy.sh`, before the backup
    and `migrate`; `docs/operations/server_setup.md`), the example island
@@ -128,7 +129,7 @@ slip: union, category and index pages are where many issues land.
 ### January – February
 
 - **Contributors:** the news behaviour (30-day rule, "Show until",
-  "Earlier news"; see `page_tree_redesign.md`), the location page parts
+  "Earlier news"; in `docs/to_fix.md`), the location page parts
   once the models are in, and the free leftovers. Later: "Also show in".
 - **Project lead and Claude:**
   - Location pages, right after semester start: the models and moving the
@@ -151,9 +152,8 @@ slip: union, category and index pages are where many issues land.
 - **Home page menus, Union pages, Cards, Tool pages** and **Colours:** not
   planned yet. Each gets its own plan, discussed with the user, when its turn
   comes. When they happen is open.
-- **Maybe:** squash `ifi_home_app`'s 170 migrations. That would also let
-  `models/article_models.py` go (kept only because old migrations import it).
-  Only if test setup gets slow; decide then.
+- **Maybe:** squash `ifi_home_app`'s 178 migrations, so test setup gets
+  faster. Only if it gets slow; decide then.
 
 ## Every part
 
@@ -178,7 +178,6 @@ Wait with these; a part fixes them or rewrites the code they're in:
 | Images with text can't get an English version | Editor mode (the image block changes) |
 | Editor mode On/Off label always English | React setup (the first island is the switch) |
 | `save_banner_style` says "auto"; banner style rows never cleaned up | Banners |
-| The page tree entry; `section` help text; union groups show retired unions; two union headings in Norwegian; template comments about union and tool cards | Page tree |
 | Most Peoply events at Escape don't count as events at Escape | Location pages (the "Place" field replaces matching by name) |
 | Move the real site to Docker; limited server access; uploads over 1 MB fail; Gunicorn's 30-minute timeout | Production on Docker |
 | Tidy the link fields in the menu group editor; menus aren't cached | Home page menus |
@@ -187,7 +186,8 @@ Free from semester start: the "Sync Peoply now" button, `--after` read as
 UTC, the timer for Wagtail's publishing schedule, ifiavis Sanity access, deleted Instagram posts, more thorough logs
 (needs decisions first), out-of-date comments (timer, Peoply docstrings and
 proxies), the ifi commands entry, an EU email service, a DeepL key for
-development. Also a good first issue: the Gunicorn entry is out of date
+development, union groups showing retired unions, the two union headings
+in Norwegian. Also a good first issue: the Gunicorn entry is out of date
 (`gunicorn` has been in `requirements.txt` since 2026-10-14); update it and
 `docs/operations/server_setup.md`.
 
@@ -202,7 +202,8 @@ Asked when the part starts. My recommendation first.
 - **Safety net:** all decided 2026-12-30 (rehearsals on the server, releases
   deployed by hand, text only, the editor check with a save test,
   `check_pages` after every deploy). Done; see `docs/operations/releases.md`.
-- **Page tree:** all decided 2026-12-30, see `page_tree_redesign.md`.
+- **Page tree:** all decided 2026-12-30; done 2027-01-02. Location pages: see
+  `location_pages.md`.
 - **React setup:** all decided 2026-12-30, see `react_islands.md`:
   TypeScript; translations through props; built in CI and the dev
   container, on the current server with Node until production moves to
@@ -290,3 +291,19 @@ Asked when the part starts. My recommendation first.
     and `unions/` and `tools/` would each hold one file. Renaming the files
     in place was the other choice; it leaves union and tool pages in
     `models/article/`.
+  - Models (the user, 2027-01-02): code outside `models/` imports a model
+    from `ifi_home_app.models` and a helper from its file; `translation/`
+    imports from the file, since the models load it. Renamed
+    `home_models.py` → `home_board.py`, `site_models.py` →
+    `header_message.py`, `glossary_models.py` → `glossary.py`.
+  - Editor mode code (the user, 2027-01-02): the old code has "old" in
+    its name (`models/old_editor_style/`, banner models included, and
+    `views/old_editor_views.py`), deleted whole with the banners; the new
+    code goes by kind (`editor_mode_redesign.md`, "Where the code goes").
+    The other choices: leave it as it was, or one folder for old and new.
+  - Old migrations (the user, 2027-01-02): they no longer name app code,
+    so no file is tied to its path. Mixins taken out of their `bases=`,
+    0149 a no-op, `article_models.py` deleted, page mixins are abstract
+    models, and `test_migration_paths.py` keeps it so
+    (`docs/claude/context/migrations.md`). Squashing was the other
+    choice: bigger, and it wouldn't stop new ties.

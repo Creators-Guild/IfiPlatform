@@ -4,7 +4,8 @@ Design rationale/history: docs/claude/context/article_block_style.md"""
 
 from django.db import models
 
-from .constants import COLOR_CHOICES, CONTENT_ALIGNMENT_CHOICES, HEX_COLOR_VALIDATOR
+from .choices import COLOR_CHOICES, CONTENT_ALIGNMENT_CHOICES
+from ..colors import HEX_COLOR_VALIDATOR
 
 BLOCK_STYLE_DEFAULTS = {
     "heading": {
@@ -417,7 +418,7 @@ def _effective_block_styles(
 def alignment_capable_block_ids(body_stream):
     """Every block_id (including synthesized ones) with its own 'alignment'
     field. Used by the global Alignment control's bulk-overwrite (see
-    article_views.save_quick_style)."""
+    old_editor_views.save_quick_style)."""
     styles = _effective_block_styles(body_stream, {})
     return [block_id for block_id, style in styles.items() if "alignment" in style]
 

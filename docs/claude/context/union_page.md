@@ -1,6 +1,6 @@
 # union_page.html — layout rationale
 
-Last updated: 2026-09-22
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/static/css/05_objects/union_layout.css, ifiplatform/apps/ifi_home_app/static/css/06_components/union/union_core.css, ifiplatform/apps/ifi_home_app/static/css/06_components/union/union_header.css, ifiplatform/apps/ifi_home_app/static/css/06_components/union/union_info_box.css, ifiplatform/apps/ifi_home_app/static/css/06_components/union/union_member_card.css, ifiplatform/apps/ifi_home_app/static/css/06_components/union/union_position_info.css, ifiplatform/apps/ifi_home_app/static/css/06_components/union/union_sections.css, ifiplatform/apps/ifi_home_app/templates/info_articles/pages/union_page.html
 
 Covers `ifi_home_app/templates/info_articles/pages/union_page.html` and its
@@ -178,7 +178,7 @@ visible with no JS/CSS.
   taller.
 - `.union-position-responsibilities` renders one `<li>` per
   `member.responsibilities` item; the item is richtext limited to
-  bold/italic (`article/unions.py`), so each `<li>` contains a `<p>`. It's
+  bold/italic (`models/pages/unions.py`), so each `<li>` contains a `<p>`. It's
   shared by the inline Open Positions card and the Sitting Members info
   popover.
 - `.union-position-responsibilities p { font-size: inherit; margin: 0;

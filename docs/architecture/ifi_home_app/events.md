@@ -1,6 +1,6 @@
 # Events
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 How events work on the site: the event pages, the event list and the
 sub-event calendar, the events box on the home page, and the sync that
@@ -41,8 +41,9 @@ SiteRootPage
 
 ## Models
 
-All in `apps/ifi_home_app/models/event/` (`pages.py` for the page models,
-`peoply.py` for the sync models).
+The page models are in `apps/ifi_home_app/models/pages/events.py`. What
+they use is in `apps/ifi_home_app/models/event/`: the sync models in
+`peoply.py`, and the calendar layout, dates, queries, blocks and constants.
 
 ### EventIndexPage
 
@@ -297,7 +298,7 @@ shows who clicked.
 
 | If you want to… | Look at |
 | --- | --- |
-| Add or change an event field | `EventPage` in `models/event/pages.py`, then a migration |
+| Add or change an event field | `EventPage` in `models/pages/events.py`, then a migration |
 | Let editors change a field the sync owns, or the other way round | `PEOPLY_SYNCED_FIELDS` in `models/event/peoply.py`, and `_peoply_fields` in `sync_peoply_events.py` |
 | Change how Peoply data is turned into fields | `_peoply_fields`, `_infer_event_type` in `management/commands/sync_peoply_events.py` |
 | Change the Peoply API calls | `integrations/peoply_api.py` |

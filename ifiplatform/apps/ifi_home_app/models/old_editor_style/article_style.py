@@ -3,14 +3,14 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
-from .constants import (
+from .choices import (
     BOX_COLOR_CHOICES,
     COLOR_CHOICES,
     CONTENT_ALIGNMENT_CHOICES,
     HERO_POSITION_CHOICES,
-    HEX_COLOR_VALIDATOR,
     TITLE_ALIGNMENT_CHOICES,
 )
+from ..colors import HEX_COLOR_VALIDATOR
 
 
 class ArticleStyle(models.Model):

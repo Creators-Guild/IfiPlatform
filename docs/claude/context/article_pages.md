@@ -1,22 +1,28 @@
-# models/article/pages.py and info.py — design notes
+# models/pages/article.py, section_index.py and info.py — design notes
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/models/article/pages.py, ifiplatform/apps/ifi_home_app/models/article/info.py
+Covers: ifiplatform/apps/ifi_home_app/models/pages/article.py, ifiplatform/apps/ifi_home_app/models/pages/section_index.py, ifiplatform/apps/ifi_home_app/models/pages/info.py
 
 Context for future Claude sessions. Not a human-facing doc.
 
 ## What goes where
 
-One file per section: `info.py` (`InfoIndexPage`, `CategoryPage`),
-`news.py`, `tools.py`, `unions.py`. `pages.py` holds what several sections
-use: `ArticlePage` (under a category and the info, news and tool indexes),
-`SectionIndexPage` (the abstract base of the info and news indexes: intro,
-general info, banner, once under the site root), `ARTICLE_ORDER` and
-`_articles_including_drafts_for_editor`.
+`models/pages/` has one file per page type: `site_root.py`, `info.py`
+(`InfoIndexPage`, `CategoryPage`), `news.py`, `tools.py`, `unions.py`,
+`events.py`. Two files hold what several of them use: `article.py`
+(`ArticlePage`, under a category and the info, news and tool indexes,
+plus `ARTICLE_ORDER` and `_articles_including_drafts_for_editor`) and
+`section_index.py` (`SectionIndexPage`, the abstract base of the info and
+news indexes: intro, general info, banner, once under the site root).
 
-The section files import from `pages.py`, never the other way round:
-`ArticlePage` names its parents as strings. Keep it so, or the imports go
-in a circle. Split on 2027-01-02 (page tree release 2). Until release 1,
+The section files import from `article.py` and `section_index.py`, never
+the other way round: `ArticlePage` names its parents as strings. Keep it
+so, or the imports go in a circle. `pages/__init__.py` imports nothing,
+for the same reason; `models/__init__.py` imports every model.
+
+History: one `models/article_models.py`, then the `models/article/`
+package, split further on 2027-01-02 (page tree release 2) and moved into
+`models/pages/` the same day. Until release 1,
 `ArticlePage.can_create_at()` and `ArticlePage.category` queried the
 category and index models, which kept all three in one file.
 

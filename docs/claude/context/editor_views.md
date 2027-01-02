@@ -1,9 +1,14 @@
-# views/article_views.py — design notes
+# views/old_editor_views.py and views/editor_views.py — design notes
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/views/article_views.py
+Covers: ifiplatform/apps/ifi_home_app/views/old_editor_views.py, ifiplatform/apps/ifi_home_app/views/editor_views.py
 
 Context for future Claude sessions. Not a human-facing doc.
+
+`editor_views.py` holds what stays when the old Editor mode goes
+(`publish_page`, `unpublish_page`, later the new save endpoint);
+everything else here is in `old_editor_views.py`. Split on 2027-01-02
+from `views/article_views.py`.
 
 ## BLOCK_STYLE_FIELDS
 

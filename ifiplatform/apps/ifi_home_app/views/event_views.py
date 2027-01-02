@@ -1,5 +1,5 @@
 """Views for event-related actions that aren't tied to Wagtail's own page
-edit flow (see article_views.py for that side)."""
+edit flow (see editor_views.py for that side)."""
 
 from django.core.exceptions import PermissionDenied
 from django.core.management import call_command
@@ -7,7 +7,7 @@ from django.shortcuts import redirect
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from ifi_home_app.models.event.peoply import PeoplySyncLog
+from ifi_home_app.models import PeoplySyncLog
 
 
 @require_POST
