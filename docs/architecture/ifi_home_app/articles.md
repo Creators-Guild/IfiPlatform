@@ -1,9 +1,9 @@
 # Articles
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
-How information articles and news are built: the three page types
-(`ArticleIndexPage`, `CategoryPage` and `ArticlePage`), the StreamField
+How information articles and news are built: the four page types
+(`InfoIndexPage`, `NewsIndexPage`, `CategoryPage` and `ArticlePage`), the StreamField
 blocks editors put in an article body, and the on-page style system
 (`ArticleStyle` and `ArticleBlockStyle`). Read
 [overview.md](../overview.md) first for the page tree, and
@@ -13,9 +13,9 @@ events in [events.md](events.md), and the side menu in [menus.md](menus.md).
 
 ## What it is
 
-- **Visitors** see an index page ("Informasjonsartikkler" or "Nyheter")
-  with category cards and suggested articles. A category lists its
-  subcategories and articles. An article has a title, a byline, an
+- **Visitors** see an index page: "Informasjonsartikkler" with category
+  cards and suggested articles, or "Nyheter" with every news article,
+  newest first. A category lists its subcategories and articles. An article has a title, a byline, an
   intro, an optional hero image, a table of contents and a body.
 - **Editors** write the content (title, intro, body and so on) in the
   Wagtail admin, like any other Wagtail page.
@@ -26,50 +26,49 @@ events in [events.md](events.md), and the side menu in [menus.md](menus.md).
 
 ## Where it sits in the page tree
 
-All three models are in `apps/ifi_home_app/models/article/pages.py`.
+The models are in `apps/ifi_home_app/models/article/`: `ArticlePage` in
+`pages.py`, `InfoIndexPage` and `CategoryPage` in `info.py`, and
+`NewsIndexPage` in `news.py`.
 
 ```
 SiteRootPage                                the site root, see overview.md
-├── ArticleIndexPage (section = info_articles)
+├── InfoIndexPage
 │   └── CategoryPage
 │       ├── ArticlePage
 │       └── CategoryPage                    categories can be nested
-└── ArticleIndexPage (section = news)
-    └── CategoryPage
-        └── ArticlePage
+└── NewsIndexPage
+    └── ArticlePage                         news has no categories
 ```
 
 | Page type | May sit under (`parent_page_types`) | May hold (`subpage_types`) |
 | --- | --- | --- |
-| `ArticleIndexPage` | `SiteRootPage` | `CategoryPage`, `ArticlePage` |
-| `CategoryPage` | `ArticleIndexPage`, `CategoryPage` | `ArticlePage`, `CategoryPage` |
-| `ArticlePage` | `CategoryPage`, `ArticleIndexPage`, `ToolIndexPage` | nothing |
+| `InfoIndexPage` | `SiteRootPage` | `CategoryPage`, `ArticlePage` |
+| `NewsIndexPage` | `SiteRootPage` | `ArticlePage` |
+| `CategoryPage` | `InfoIndexPage`, `CategoryPage` | `ArticlePage`, `CategoryPage` |
+| `ArticlePage` | `CategoryPage`, `InfoIndexPage`, `NewsIndexPage`, `ToolIndexPage` | nothing |
 
-**The `section` field** on `ArticleIndexPage` says which part of the site
-an index belongs to:
-
-| Value | Meaning |
-| --- | --- |
-| `info_articles` | The information articles (the default) |
-| `news` | News. The home page's newsbar takes its articles from here |
-
-- `get_section_index(section)` returns the live index for a section in
-  the active language. The home page uses it to find the news index.
-- Menus don't use `section`. Editors pick menu links by hand, see
+- Each index exists once, straight under the root.
+- The home page's newsbar takes its articles from the news index, which
+  it finds by its type.
+- Menus don't follow the tree. Editors pick menu links by hand, see
   [menus.md](menus.md).
 
 ## The models and the fields that matter
 
-### ArticleIndexPage
+### InfoIndexPage and NewsIndexPage
 
 | Field | For |
 | --- | --- |
 | `intro`, `general_info` | Rich text under the title |
-| `section` | See above |
 
-`get_context()` adds `main_categories` and `seasonal_categories` (live
-child categories) and `suggested_articles`: the 4 newest articles anywhere
-below the index.
+Both get these fields and the title banner from an abstract base,
+`SectionIndexPage` in `pages.py`.
+
+- `InfoIndexPage.get_context()` adds `main_categories` and
+  `seasonal_categories` (live child categories) and `suggested_articles`:
+  the 4 newest articles anywhere below the index.
+- `NewsIndexPage.get_context()` adds `articles`: every article in it,
+  newest first.
 
 ### CategoryPage
 
@@ -258,11 +257,12 @@ tree and calls its `get_context()` and `template`:
 
 | Page | Template | Section CSS (`section_css`) |
 | --- | --- | --- |
-| `ArticleIndexPage` | `info_articles/pages/article_index_page.html` | `css_links/category.html` |
+| `InfoIndexPage` | `info_articles/pages/info_index_page.html` | `css_links/category.html` |
+| `NewsIndexPage` | `info_articles/pages/news_index_page.html` | `css_links/category.html` |
 | `CategoryPage` | `info_articles/pages/article_category_page.html` | `css_links/category.html` |
 | `ArticlePage` | `info_articles/pages/article_page.html` | `css_links/article.html` |
 
-- All three extend `home_base.html` and use the side menu from
+- All four extend `home_base.html` and use the side menu from
   `templates/partials/sidemenu/sidemenu.html`.
 - For editors (`can_edit_style` in the context), `page_css` also loads
   `css_links/article_editor.html`, and the template includes the panels
@@ -295,11 +295,11 @@ special here:
 
 | If you want to… | Look at |
 | --- | --- |
-| Add a field to an article, category or index | `models/article/pages.py`, then `makemigrations` |
+| Add a field to an article, category or index | `models/article/pages.py` (articles, and both indexes through `SectionIndexPage`), `info.py` (the info index, categories) or `news.py`, then `makemigrations` |
 | Add or change a body block | `_body_content_blocks()` in `models/article/blocks.py`, and `article_body_blocks.html` (and `article_column_content.html` if it can go in a column) |
 | Make a new block styleable | `_effective_block_styles()` and `BLOCK_STYLE_DEFAULTS` in `block_style.py`, `BLOCK_STYLE_FIELDS` in `views/article_views.py`, and `article_block_style.js` |
 | Change a style default | `BLOCK_STYLE_DEFAULTS` (blocks) or the field's `default=` in `models/article/style.py` (whole article) |
-| Change what the index or category page lists | `get_context()` of that model in `pages.py` |
+| Change what the index or category page lists | `get_context()` of that model in `info.py` or `news.py` |
 | Change how an article looks | `article_page.html`, and the CSS in `static/css/05_objects/article_layout.css` and `06_components/article/` |
 | Change the article card | `info_articles/partials/article_card.html`, `06_components/cards/article_card.css` |
 | Change the table of contents | `_iter_toc_entries()` in `blocks.py`, `article_page.html`, `06_components/article_toc/`, `static/js/table_of_content.js` |
@@ -326,5 +326,3 @@ All paths are inside `apps/ifi_home_app/`.
   list jumps to the first one.
 - **Seasonal categories** are hidden from listings outside their dates,
   but their URL still works.
-- The home templates crash if the info-articles or news index is missing
-  in a language. This is known, and the fix is on hold.

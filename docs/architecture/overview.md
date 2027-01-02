@@ -1,6 +1,6 @@
 # Architecture overview
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 A map of how IfiPlatform fits together: which app does what, how pages are
 organized, and what happens between a browser request and the HTML that
@@ -279,8 +279,8 @@ types are in `apps/ifi_home_app/models/`.
 
 ```mermaid
 flowchart TD
-    root["SiteRootPage"] --> info["ArticleIndexPage (info_articles)"]
-    root --> news["ArticleIndexPage (news)"]
+    root["SiteRootPage"] --> info["InfoIndexPage"]
+    root --> news["NewsIndexPage"]
     root --> evidx["EventIndexPage"]
     root --> uidx["UnionIndexPage"]
     root --> tidx["ToolIndexPage"]
@@ -289,8 +289,7 @@ flowchart TD
     cat --> art["ArticlePage"]
     cat --> subcat["CategoryPage"]
 
-    news --> ncat["CategoryPage"]
-    ncat --> nart["ArticlePage"]
+    news --> nart["ArticlePage"]
 
     evidx --> ev["EventPage"]
     uidx --> union["UnionPage"]
@@ -307,18 +306,17 @@ flowchart TD
   site, and each section exists once. Unions and tools are one flat list
   each. The tool section also holds articles about things that aren't
   tools themselves, such as the printers.
-- **(info_articles), (news)** are the index page's `section` field.
-- **CategoryPage** examples: "Sosialt", "Praktisk", and "Siste nytt"
-  under news. Categories can be nested.
+- **CategoryPage** examples: "Sosialt" and "Praktisk". Categories can be
+  nested. News has no categories: the news index lists every news
+  article, newest first.
 - **EventPage** can hold sub-events (more `EventPage`s).
 
 This is how the site is set up (the `seed_dev_data` command builds the same
 shape locally). The rules allow a bit more. For example, an `ArticlePage`
-may sit directly under an info or news index, but never directly under
-the root. The `section` field on `ArticleIndexPage`
-tells the site which part an index is: the home page finds the news index
-by it. Menus don't use it, since editors
-pick every menu link by hand (see [ifi_home_app/menus.md](ifi_home_app/menus.md)).
+may sit directly under the info index, but never directly under the root.
+The home page finds the news index by its type. Menus don't follow the
+tree, since editors pick every menu link by hand (see
+[ifi_home_app/menus.md](ifi_home_app/menus.md)).
 
 A guide to Wagtail itself in this project (pages vs snippets, StreamField
 and how to add a new page type) is planned as

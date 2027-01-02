@@ -44,8 +44,16 @@ Release 2, on the same branch `task/page_tree_redesign`, in steps:
    left behind would go with its category), it refreshes the menu groups'
    references before listing pages that still link a deleted category, and
    it doesn't list links from pages it deletes itself.
-5. seed, docs and notes (`articles.md` also names `pages.py` for all
-   three models)
+5. seed, docs and notes: done (the seed already changed in step 1).
+   `overview.md`, `articles.md`, `to_fix.md` (the page tree entry replaced
+   by entries for the news behaviour, "Also show in" and Location pages;
+   the `section` help text entry removed), the dashboard guide, the CSS
+   README. A new test opens the home page with both indexes deleted: it
+   works, so the CLAUDE.md rule about the crash was deleted (the user,
+   2027-01-02).
+
+Next: rehearse with `flatten_news`, the pull request, release day, then
+delete `flatten_news` and its test.
 
 Production on 2027-01-02 (read-only query): `NewsItem`, `StudentUnion` and
 `IfiTool` hold only the dummy entries (4, 4, 3), so they can go. One info
@@ -372,5 +380,6 @@ Gets a plan of its own when it starts; the decisions:
     commands rely on that.
   - The CLAUDE.md rule that the home templates crash when an index page is
     missing is probably out of date: the code that crashed (the old
-    article side menu) was removed on 2026-09-29 (c8d6387). Confirm with a
-    test in release 2, then ask the user before changing CLAUDE.md.
+    article side menu) was removed on 2026-09-29 (c8d6387). Confirmed in
+    release 2 step 5 by
+    `test_home_page_opens_without_the_info_and_news_indexes`.

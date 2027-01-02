@@ -71,9 +71,10 @@ apps/ifi_home_app/templates/css_links/
                                included once in home_base.html
   home_index.html           -- section tier: one per page family.
   article.html                 category.html covers
-  category.html                article_index_page,
-  union_index.html             article_category_page and
-  union.html                   tool_index_page, whose stylesheet
+  category.html                info_index_page,
+  union_index.html             news_index_page,
+  union.html                   article_category_page and
+                               tool_index_page, whose stylesheet
                                needs are identical.
   event.html
   event_index.html

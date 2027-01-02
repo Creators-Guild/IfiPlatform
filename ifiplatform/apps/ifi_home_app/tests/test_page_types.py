@@ -217,3 +217,10 @@ class PageTypeTests(TestCase):
         self.assertNotIn(self._url(news[0]), links)
         shown = [self._url(article) for article in news[1:]]
         self.assertEqual([link for link in links if link in shown], shown)
+
+    def test_home_page_opens_without_the_info_and_news_indexes(self):
+        InfoIndexPage.objects.get().delete()
+        NewsIndexPage.objects.get().delete()
+        for url in ("/nb/", "/en/"):
+            with self.subTest(url=url):
+                self._read(url)
