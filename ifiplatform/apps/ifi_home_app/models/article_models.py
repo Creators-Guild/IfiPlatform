@@ -6,7 +6,7 @@ because three historical migrations (0028_studentunioncategorypage_unionpage,
 already targets this exact path. The actual model/logic code now lives in
 page_mixins.py (shared with models/event/) and the models/article/
 package (constants.py/blocks.py/style.py/block_style.py/pages.py/
-news.py/unions.py/tools.py) -- see those files for the real definitions."""
+info.py/news.py/unions.py/tools.py) -- see those files for the real definitions."""
 
 from .article.constants import (
     BOX_COLOR_CHOICES,
@@ -38,7 +38,8 @@ from .article.block_style import (
     ArticleBlockStyle,
     alignment_capable_block_ids,
 )
-from .article.pages import ArticlePage, CategoryPage, InfoIndexPage
+from .article.pages import ArticlePage
+from .article.info import CategoryPage, InfoIndexPage
 from .article.news import NewsIndexPage
 from .article.unions import UnionIndexPage, UnionPage
 from .article.tools import ToolIndexPage, ToolPage

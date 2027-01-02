@@ -33,9 +33,13 @@ Release 2, on the same branch `task/page_tree_redesign`, in steps:
 2. `section` and `get_section_index` removed (0177): done. Old
    revisions still hold `section`; a test checks that they open and
    publish.
+   Then `pages.py` split (the user's choice, 2027-01-02): `info.py` holds
+   `InfoIndexPage` and `CategoryPage`, like the other section files;
+   `pages.py` keeps `ArticlePage` and what the sections share. Done.
 3. the old home tables removed
 4. the one-off `flatten_news` and its test
-5. seed, docs and notes
+5. seed, docs and notes (`articles.md` also names `pages.py` for all
+   three models)
 
 Production on 2027-01-02 (read-only query): `NewsItem`, `StudentUnion` and
 `IfiTool` hold only the dummy entries (4, 4, 3), so they can go. One info
