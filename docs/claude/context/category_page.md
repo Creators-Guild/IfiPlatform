@@ -1,6 +1,6 @@
-# CategoryPage / ArticleIndexPage CSS — design rationale
+# CategoryPage / InfoIndexPage / NewsIndexPage CSS — design rationale
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/static/css/05_objects/category_layout.css, ifiplatform/apps/ifi_home_app/static/css/06_components/category/category_header.css
 
 Covers `ifi_home_app/static/css/05_objects/category_layout.css` and
@@ -48,7 +48,7 @@ Covers `ifi_home_app/static/css/05_objects/category_layout.css` and
   `article_quick_style.css`.
 - `.intro` (lead paragraph, 1.15rem) and `.general-info` (smaller, muted
   secondary note) — see `CategoryPage.general_info`/
-  `ArticleIndexPage.general_info` help_text.
+  `SectionIndexPage.general_info` help_text.
 - `.intro p` / `.general-info p { font-size: inherit }` is required: both
   render via `|richtext` as `<p>`, and the global `p { font-size: 1.05rem }`
   in `elements.css` is set on the tag directly, which always beats

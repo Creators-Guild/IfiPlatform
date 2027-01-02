@@ -1,6 +1,6 @@
 # To fix
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 Bugs and work that has to be done, waiting to be turned into GitHub issues.
 Features we'd like but have no plan for are in [wishlist.md](wishlist.md).
@@ -62,45 +62,31 @@ When you create an issue for one, delete it here. Paths are inside
 
 ## Features
 
-- [ ] **Finish the page tree: one page type per job.** The root, the
-  union and tool sections and the removal of the category colour are done.
-  `ArticleIndexPage` is still both the info index and the news index, told
-  apart by its `section` field. The goal (decided December 2026):
-  ```
-  SiteRootPage           the site root; never shown        done
-  ├── InfoIndexPage      once                              to do
-  │   ├── CategoryPage   folders, can nest
-  │   └── ArticlePage
-  ├── NewsIndexPage      once; news is one list of articles   to do
-  ├── EventIndexPage     once                              done
-  ├── UnionIndexPage     once                              done
-  ├── ToolIndexPage      once                              done
-  └── LocationIndexPage  once; places, added later (see below)
-  ```
-  What is left:
-  - **New types for the two indexes.** The news index's type is swapped
-    in place (with `migrations/_page_type_swap.py`, like the site root),
-    so it keeps its id, and `ArticleIndexPage` is renamed
-    `InfoIndexPage`. Forward-only data migrations, rehearsed on a copy of
-    the production database first (see
-    [releases.md](operations/releases.md)).
-  - **The articles in "Siste nytt" move** to the news index with a
-    one-off command after the deploy, so Wagtail creates redirects in
-    both languages. Menu links are deleted together with the page they
-    point at, so the command points them at the news index before it
-    removes the emptied category.
-  - **Removed:** `section` and everything that reads it; the old home
-    tables `NewsItem`, `StudentUnion` and `IfiTool` with the dummy data
-    the home page creates.
-  - **After that, as issues:** news is current for 30 days (or until an
-    optional "Show until" date) and then moves to an "Earlier news" list;
-    an "Also show in" field so an article can show in more categories.
-  - **Location pages** (one page per place, with opening hours and
-    upcoming events) come after semester start, as their own piece of
-    work.
-  - Update `seed_dev_data`, the menus, the dashboard guide
-    (`templates/wagtailadmin/home/guide.html` describes the tree), and
-    `overview.md`, `articles.md`, `menus.md`, `opening_hours.md`.
+- [ ] **News that stays current, then moves to "Earlier news".** News is
+  one list of articles under the news index. Decided December 2026: news
+  is current for 30 days after its `published_date` (a number on
+  `NewsIndexPage`, default 30), or until an optional "Show until" date on
+  the article, which info articles may use too. The editor sees the date
+  that applies. After it, the article leaves the home page and the top of
+  the news index, and shows in an "Earlier news" list there instead. It
+  stays published at the same address, so don't use Wagtail's own expiry,
+  which unpublishes the page. When no news is current, the home page shows
+  the 3 newest anyway, marked as earlier news. Work it out from the date
+  when a page loads, with no timer. Where: `models/article/news.py`,
+  `models/article/pages.py`, `views/home_views.py`.
+- [ ] **"Also show in": an article in more than one category.** Each
+  article has one category, its parent, which sets its address. Decided
+  December 2026: an optional field (a `ParentalManyToManyField` to
+  `CategoryPage`, so it is saved with drafts and versions) lets an
+  article, a tool or a news item also show in other categories. Category
+  pages list those next to their own, sorted by date, and the card links
+  to the one address. Links to deleted or unpublished categories disappear
+  without an error. Where: `models/article/pages.py`,
+  `models/article/info.py`, `models/article/tools.py`.
+- [ ] **Location pages:** one page per place, with its opening hours and
+  upcoming events, in a new "Steder" section under the site root. The
+  opening hours move into the place pages, and events get a "Place" field.
+  Planned right after semester start, as its own piece of work.
 
 - [ ] **Tidy the link fields in the menu group editor.** (The broken
   "Links" panel was fixed by renaming `prefix` to `label_prefix`.) Each
@@ -223,8 +209,6 @@ those features launch.
 
 ## Out-of-date comments and help texts
 
-- [ ] `ArticleIndexPage.section` help text (`models/article/pages.py`) says
-  it keeps news out of the side menu. Menus don't use `section` any more.
 - [ ] `deploy/systemd/sync-peoply-events.timer`: `Description=` says
   "plus 14:00", but it also runs at 16:00.
 - [ ] `sync_peoply_events` and `check_peoply_union_matches` docstrings say

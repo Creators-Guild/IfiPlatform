@@ -45,10 +45,6 @@
   must filter on `content_type`, never `base_content_type`.
   Data-consolidating migrations are forward-only: don't test-reverse them
   on SQLite. Details: `docs/claude/context/migrations.md`.
-- The home templates crash with `ValueError` if the info-articles or news
-  `ArticleIndexPage` is missing in a locale (this happened to prod `nb` in
-  Aug 2026). The `{% if %}` guards were deliberately deferred. Don't add
-  them unless asked.
 - CSS: no comments unless one short line is truly needed. Prefer native
   HTML/CSS over JavaScript.
 

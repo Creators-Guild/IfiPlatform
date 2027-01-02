@@ -15,7 +15,6 @@ from .integrations.peoply_api import (
     find_exact_match,
     get_organizations,
 )
-from .models import StudentUnion
 from .models.instagram import InstagramSyncLog
 from .models.article.unions import UnionIndexPage, UnionPage
 from .models.event.peoply import (
@@ -26,8 +25,6 @@ from .models.event.peoply import (
     UnionsWithoutPeoplyOrg,
     UnionsWithStalePeoplyLink,
 )
-
-admin.site.register(StudentUnion)
 
 
 @admin.register(PeoplySyncLog)

@@ -19,7 +19,12 @@ from django.utils import timezone
 
 from wagtail.models import Locale, Page
 
-from ifi_home_app.models import ArticleIndexPage, ArticlePage, SiteRootPage
+from ifi_home_app.models import (
+    ArticlePage,
+    InfoIndexPage,
+    NewsIndexPage,
+    SiteRootPage,
+)
 from ifi_home_app.models.article_models import CategoryPage
 
 from .constants import CATEGORY_TITLES
@@ -90,21 +95,13 @@ class Command(
         self._translate_page(artikkler)
 
         nyheter = self._get_or_create_page(
-            artikkler,
-            ArticleIndexPage,
-            "Nyheter",
-            nb_locale,
-            section="news",
+            artikkler, NewsIndexPage, "Nyheter", nb_locale
         )
         self._translate_page(nyheter)
         self._seed_news_articles(nyheter, nb_locale)
 
         info_articles = self._get_or_create_page(
-            artikkler,
-            ArticleIndexPage,
-            "Informasjonsartikkler",
-            nb_locale,
-            section="info_articles",
+            artikkler, InfoIndexPage, "Informasjonsartikkler", nb_locale
         )
         self._translate_page(info_articles)
 

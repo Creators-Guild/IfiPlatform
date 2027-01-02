@@ -1,6 +1,6 @@
 # Page tree redesign (Claude plan)
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 Working plan for the to_fix.md entry "Redesign the page tree: one page
 type per job". Every choice below was made by the user on 2026-12-30
@@ -12,27 +12,59 @@ their own in January (`architecture_roadmap.md`). Delete this file when
 release 2 is deployed and the Location pages section has moved into a plan
 of its own.
 
-Status (2027-01-01): release 1 started on branch `task/page_tree_redesign`,
-in steps:
-1. the swap helper, `SiteRootPage` and the hub swapped (0171): done
-2. unions: `UnionIndexPage` (0172), the union card gone: done
-3. tools: `ToolIndexPage` (0173), one flat list, no groups (the user's
-   choice, 2027-01-01; groups are a wish in `docs/wishlist.md`): done
-4. category colour removed (0174), with `category_section` and
-   `ArticlePage.category`, which had no readers left: done
-5. the one-off command `move_sections_to_root` and its test: done. A
-   menu link is removed instead of re-pointed when its group already
-   links the tool index (no double "Verktøy" entries). After the first
-   rehearsal (2027-01-01) the user decided the tool index may hold
-   articles too: "UIO Verktøy" has two (UiO Printer, Outlook), so the
-   command moves articles that sit next to a tool as well, and then all
-   three tool categories end up empty and are deleted.
-6. seed, docs and notes: done
+Status (2027-01-01): release 1 is deployed (pull request #100), and
+`move_sections_to_root` ran on production the same day; the command and
+its test are deleted. Decided along the way: tools are one flat list
+(groups are a wish in `docs/wishlist.md`), and the tool index may hold
+articles too (UiO Printer, Outlook), so all three tool categories were
+emptied and deleted. Left for an editor: the link in "Semesterstart 2026
+nærmer seg..." that pointed at the old "Verktøy" category.
 
-Next: rehearse with
-`bash /home/ubuntu/IfiPlatform/deploy/rehearse.sh task/page_tree_redesign move_sections_to_root`
-on the server, then release day (`docs/operations/releases.md`). After
-the command has run on production, delete it and its test.
+Release 2, on the same branch `task/page_tree_redesign`, in steps:
+1. `NewsIndexPage` (0175, the news index swapped with the helper) and
+   `ArticleIndexPage` renamed `InfoIndexPage` (0176), both once under the
+   site root, sharing the abstract `SectionIndexPage`: done. The home
+   view already finds the news index by type, since `get_section_index`
+   can't find a `NewsIndexPage`. The news index lists every article,
+   newest first, in its own template (the user's choice, 2027-01-02:
+   reusing the info index's template would show an empty "Categories"
+   heading and only the 4 newest). The seed puts news articles directly
+   under it.
+2. `section` and `get_section_index` removed (0177): done. Old
+   revisions still hold `section`; a test checks that they open and
+   publish.
+   Then `pages.py` split (the user's choice, 2027-01-02): `info.py` holds
+   `InfoIndexPage` and `CategoryPage`, like the other section files;
+   `pages.py` keeps `ArticlePage` and what the sections share. Done.
+3. the old home tables removed (0178, which also deletes their content
+   types and permissions): done. The home view no longer fills them on
+   every load. `IfiPitbullsLogo.jpg` stays: the seed uses it.
+4. the one-off `flatten_news` and its test: done. Like
+   `move_sections_to_root`, plus: it moves draft articles too (a draft
+   left behind would go with its category), it refreshes the menu groups'
+   references before listing pages that still link a deleted category, and
+   it doesn't list links from pages it deletes itself.
+5. seed, docs and notes: done (the seed already changed in step 1).
+   `overview.md`, `articles.md`, `to_fix.md` (the page tree entry replaced
+   by entries for the news behaviour, "Also show in" and Location pages;
+   the `section` help text entry removed), the dashboard guide, the CSS
+   README. A new test opens the home page with both indexes deleted: it
+   works, so the CLAUDE.md rule about the crash was deleted (the user,
+   2027-01-02).
+
+Next: rehearse with `flatten_news`, the pull request, release day, then
+delete `flatten_news` and its test.
+
+Production on 2027-01-02 (read-only query): `NewsItem`, `StudentUnion` and
+`IfiTool` hold only the dummy entries (4, 4, 3), so they can go. One info
+index (26) and one news index (25). Under the news index: no articles
+directly; "Semesterstart 2026" (30) with 1 article and the sub-category
+"Fadderuke 2026" (61) with 1 article; "IfiPlattform Oppdateringer" (103)
+with 3 articles. The "Nyheter" menu heading already links the news index;
+no menu link points at a news category, though the reference index still
+lists the "Nyheter" group as linking to 30 and 103 (stale), so the command
+must look at the menu rows, not the reference index. No page links to the
+news categories.
 
 The helper updates more tables than listed below: see
 `docs/claude/context/migrations.md`.
@@ -144,6 +176,9 @@ new index.
 
 ## Release 1: root, unions, tools, colour
 
+Deployed 2027-01-01. Kept for reference while release 2 follows the same
+pattern.
+
 Models (`models/article/`, or wherever the folders part puts them later):
 - `SiteRootPage(Page)`: `parent_page_types = ["wagtailcore.Page"]`,
   `max_count = 1`, `subpage_types` = ArticleIndexPage (until release 2),
@@ -237,8 +272,8 @@ Tests:
   `NewsIndexPage.objects.live().first()` (`category_section` went in
   release 1); then `RemoveField section` and `get_section_index`.
 - Shared fields and template: a small abstract base for the two indexes
-  (intro, general_info, banner style mixins); NewsIndexPage can reuse
-  `article_index_page.html` until the news behaviour issue.
+  (intro, general_info, banner style mixins). NewsIndexPage has its own
+  template listing every article (see the status above).
 - New model names → `update_translation_snapshot`; stored English follows
   through the helper and the rename.
 - The home templates crash if an index is missing (CLAUDE.md rule; guards
@@ -257,7 +292,9 @@ Tests:
   docstring.
 
 The command `flatten_news` (one-off), run after the deploy: move every
-article in the news categories ("Siste nytt") up to the news index, point
+article in the news categories (on production: "Semesterstart 2026",
+"Fadderuke 2026" inside it, "IfiPlattform Oppdateringer"; in the seed:
+"Siste nytt") up to the news index, point
 menu links at the news index, delete the emptied categories and add
 redirects (see "Key technique"). Deploy order as in release 1.
 
@@ -343,5 +380,6 @@ Gets a plan of its own when it starts; the decisions:
     commands rely on that.
   - The CLAUDE.md rule that the home templates crash when an index page is
     missing is probably out of date: the code that crashed (the old
-    article side menu) was removed on 2026-09-29 (c8d6387). Confirm with a
-    test in release 2, then ask the user before changing CLAUDE.md.
+    article side menu) was removed on 2026-09-29 (c8d6387). Confirmed in
+    release 2 step 5 by
+    `test_home_page_opens_without_the_info_and_news_indexes`.

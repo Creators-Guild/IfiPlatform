@@ -10,7 +10,7 @@ from django.urls import reverse
 from django.utils import timezone
 from wagtail.models import Locale, Page, Site
 
-from ifi_home_app.models import ArticleIndexPage, SegmentTranslation, WaitingForEnglish
+from ifi_home_app.models import InfoIndexPage, SegmentTranslation, WaitingForEnglish
 from ifi_home_app.translation import (
     english_editor,
     nudge,
@@ -43,7 +43,7 @@ class TranslationNudgeTests(TestCase):
         )
 
     def _page(self, parent, title):
-        page = ArticleIndexPage(locale=self.nb, title=title, slug=title.lower())
+        page = InfoIndexPage(locale=self.nb, title=title, slug=title.lower())
         parent.add_child(instance=page)
         page.save_revision().publish()
         return Page.objects.get(pk=page.pk).specific

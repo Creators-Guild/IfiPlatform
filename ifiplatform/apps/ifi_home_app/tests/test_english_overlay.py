@@ -11,11 +11,12 @@ from wagtail.contrib.redirects.models import Redirect
 from wagtail.models import Locale, Page, Site
 
 from ifi_home_app.models import (
-    ArticleIndexPage,
     ArticlePage,
     EnglishSlug,
+    InfoIndexPage,
     MenuGroup,
     MenuGroupLink,
+    NewsIndexPage,
     SegmentTranslation,
 )
 from ifi_home_app.translation import english_urls, page_segments, stored_translations
@@ -59,9 +60,7 @@ def store_deepl(page, english_by_norwegian):
 class OverlayTestCase(TestCase):
     def setUp(self):
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
-        self.index = ArticleIndexPage(
-            locale=self.nb, title="Artikler", slug="artikler", section="info_articles"
-        )
+        self.index = InfoIndexPage(locale=self.nb, title="Artikler", slug="artikler")
         Page.get_first_root_node().add_child(instance=self.index)
         self.index.save_revision().publish()
         self.article = self.make_article("Fadderuke", "fadderuke")
@@ -438,9 +437,7 @@ class AddressChangeRedirectTests(OverlayTestCase):
         site.root_page = Page.get_first_root_node()
         site.save()
         english_urls.set_english_slug(self.index, "Articles", "human")
-        self.other = ArticleIndexPage(
-            locale=self.nb, title="Annet", slug="annet", section="news"
-        )
+        self.other = NewsIndexPage(locale=self.nb, title="Annet", slug="annet")
         Page.get_first_root_node().add_child(instance=self.other)
         self.other.save_revision().publish()
 
@@ -466,7 +463,7 @@ class AddressChangeRedirectTests(OverlayTestCase):
 
         def move():
             ArticlePage.objects.get(pk=self.article.pk).move(
-                ArticleIndexPage.objects.get(pk=self.other.pk), pos="last-child"
+                NewsIndexPage.objects.get(pk=self.other.pk), pos="last-child"
             )
 
         for language in ("nb", "en"):

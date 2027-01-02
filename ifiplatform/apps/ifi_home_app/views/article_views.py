@@ -545,8 +545,8 @@ def unpublish_page(request, page_id):
 @require_POST
 def save_banner_style(request, page_id):
     """Upsert onto the page's shared PageBannerStyle row. Not
-    ArticlePage-specific -- shared by CategoryPage/ArticleIndexPage/
-    UnionIndexPage via BannerStyleMixin."""
+    ArticlePage-specific -- shared by CategoryPage/InfoIndexPage/
+    NewsIndexPage/UnionIndexPage via BannerStyleMixin."""
     page = get_object_or_404(Page, pk=page_id).specific
 
     if not page.can_edit_in_editor_mode(request.user):

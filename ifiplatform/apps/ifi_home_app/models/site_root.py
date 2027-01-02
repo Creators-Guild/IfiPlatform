@@ -11,7 +11,8 @@ class SiteRootPage(Page):  # pylint: disable=too-many-ancestors
 
     parent_page_types = ["wagtailcore.Page"]
     subpage_types = [
-        "ifi_home_app.ArticleIndexPage",
+        "ifi_home_app.InfoIndexPage",
+        "ifi_home_app.NewsIndexPage",
         "ifi_home_app.EventIndexPage",
         "ifi_home_app.UnionIndexPage",
         "ifi_home_app.ToolIndexPage",

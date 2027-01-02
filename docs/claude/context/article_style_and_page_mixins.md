@@ -1,6 +1,6 @@
 # models/article/style.py and models/page_mixins.py — design notes
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/models/article/style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
 
 Context for future Claude sessions. Not a human-facing doc.
@@ -87,10 +87,10 @@ concerns separated.
 
 ### PageBannerStyle
 
-Used by `CategoryPage` and `ArticleIndexPage` (via `BannerStyleMixin`) —
-genuinely shared across both since it's keyed by `translation_key` alone,
-not scoped to one Page subclass (unlike `ArticleStyle`, which only
-`ArticlePage` uses). Edited on-page via editor mode (`banner_style.js`),
+Used by `CategoryPage`, `InfoIndexPage`, `NewsIndexPage` and
+`UnionIndexPage` (via `BannerStyleMixin`) — genuinely shared since it's
+keyed by `translation_key` alone, not scoped to one Page subclass (unlike
+`ArticleStyle`, which only `ArticlePage` uses). Edited on-page via editor mode (`banner_style.js`),
 not a Wagtail `FieldPanel` — same reasoning as `ArticleStyle`.
 
 Every color field is blank by default rather than a fixed hex — "never

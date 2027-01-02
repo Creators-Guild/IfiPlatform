@@ -1,7 +1,7 @@
 # pylint: disable=C0114,C0115,C0116
 """What the page tree changes, tested by meaning rather than exact HTML:
-breadcrumbs, the lists of child pages on index, category and union index
-pages, and the news on the home page. Pages are found by what they are (a
+breadcrumbs, the lists of child pages on index, category, news and union
+index pages, and the news on the home page. Pages are found by what they are (a
 union's parent, a category's articles), not by model names the page tree
 renames. Menus are tested in test_menus.py; that every page opens, in
 test_check_pages.py."""
@@ -17,8 +17,8 @@ from django.utils import translation
 from wagtail.models import Page, Site
 
 from ifi_home_app.management.check_pages.page_html import PageHTML
-from ifi_home_app.models import ArticleIndexPage, ArticlePage
-from ifi_home_app.models.article.pages import ARTICLE_ORDER, get_section_index
+from ifi_home_app.models import ArticlePage, InfoIndexPage, NewsIndexPage
+from ifi_home_app.models.article.pages import ARTICLE_ORDER
 from ifi_home_app.models.article.tools import ToolIndexPage, ToolPage
 from ifi_home_app.models.article.unions import UnionIndexPage, UnionPage
 from ifi_home_app.models.article_models import CategoryPage
@@ -78,23 +78,27 @@ class PageTypeTests(TestCase):
 
     def test_each_page_type_only_goes_where_it_belongs(self):
         site_root = SiteRootPage.objects.get()
-        info = get_section_index("info_articles")
+        info = InfoIndexPage.objects.get()
+        news = NewsIndexPage.objects.get()
         category = CategoryPage.objects.child_of(info).first()
         union_index = UnionIndexPage.objects.get()
         tool_index = ToolIndexPage.objects.get()
-        for section in (union_index, tool_index, EventIndexPage.objects.get()):
+        sections = (info, news, union_index, tool_index, EventIndexPage.objects.get())
+        for section in sections:
             self.assertEqual(section.get_parent().pk, site_root.pk)
         allowed = {
             Page.get_first_root_node(): [],  # the site root exists already
-            site_root: [ArticleIndexPage],  # the other sections exist already
+            site_root: [],  # every section exists already, and only once
             info: [CategoryPage, ArticlePage],
+            news: [ArticlePage],
             category: [CategoryPage, ArticlePage],
             union_index: [UnionPage],
             tool_index: [ToolPage, ArticlePage],
         }
         page_types = [
             SiteRootPage,
-            ArticleIndexPage,
+            InfoIndexPage,
+            NewsIndexPage,
             EventIndexPage,
             UnionIndexPage,
             ToolIndexPage,
@@ -127,7 +131,7 @@ class PageTypeTests(TestCase):
                     self.assertIn(self._url(child), links)
 
     def test_info_index_lists_its_categories(self):
-        index = get_section_index("info_articles")
+        index = InfoIndexPage.objects.get()
         categories = [
             c for c in CategoryPage.objects.child_of(index).live() if c.is_visible
         ]
@@ -136,6 +140,19 @@ class PageTypeTests(TestCase):
         for category in categories:
             with self.subTest(category=category.title):
                 self.assertIn(self._url(category), links)
+
+    def test_news_index_lists_every_live_article_newest_first(self):
+        index = NewsIndexPage.objects.get()
+        hidden = ArticlePage.objects.child_of(index).live().first()
+        hidden.unpublish()
+        articles = list(
+            ArticlePage.objects.child_of(index).live().order_by(*ARTICLE_ORDER)
+        )
+        self.assertGreater(len(articles), 1)
+        links = self._read(self._url(index)).links
+        self.assertNotIn(self._url(hidden), links)
+        shown = [self._url(article) for article in articles]
+        self.assertEqual([link for link in links if link in shown], shown)
 
     def test_tool_index_lists_every_live_tool_and_article(self):
         index = ToolIndexPage.objects.get()
@@ -192,8 +209,7 @@ class PageTypeTests(TestCase):
         self.assertLess(*positions)
 
     def test_home_page_shows_the_news_newest_first_and_only_live(self):
-        # Release 2 of the page tree: NewsIndexPage.objects.live().first()
-        news = ArticlePage.objects.descendant_of(get_section_index("news")).live()
+        news = ArticlePage.objects.child_of(NewsIndexPage.objects.get()).live()
         news = list(news.filter(show_on_homepage=True).order_by(*ARTICLE_ORDER))
         self.assertGreater(len(news), 1)
         news[0].unpublish()
@@ -201,3 +217,10 @@ class PageTypeTests(TestCase):
         self.assertNotIn(self._url(news[0]), links)
         shown = [self._url(article) for article in news[1:]]
         self.assertEqual([link for link in links if link in shown], shown)
+
+    def test_home_page_opens_without_the_info_and_news_indexes(self):
+        InfoIndexPage.objects.get().delete()
+        NewsIndexPage.objects.get().delete()
+        for url in ("/nb/", "/en/"):
+            with self.subTest(url=url):
+                self._read(url)

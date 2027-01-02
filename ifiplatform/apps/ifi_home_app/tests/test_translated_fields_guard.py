@@ -14,7 +14,7 @@ from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 from wagtail.models import Locale, Page, TranslatableMixin
 
-from ifi_home_app.models import ArticleIndexPage, ArticlePage, SegmentTranslation
+from ifi_home_app.models import ArticlePage, InfoIndexPage, SegmentTranslation
 from ifi_home_app.translation import page_segments, stored_translations
 from ifi_home_app.translation.page_segments import SNAPSHOT_PATH, current_places
 
@@ -140,9 +140,7 @@ class WagtailLocalizeIsolationTests(SimpleTestCase):
 class RenameSegmentPathTests(TestCase):
     def test_moves_stored_english(self):
         nb, _ = Locale.objects.get_or_create(language_code="nb")
-        index = ArticleIndexPage(
-            locale=nb, title="A", slug="a", section="info_articles"
-        )
+        index = InfoIndexPage(locale=nb, title="A", slug="a")
         Page.get_first_root_node().add_child(instance=index)
         article = ArticlePage(
             locale=nb,

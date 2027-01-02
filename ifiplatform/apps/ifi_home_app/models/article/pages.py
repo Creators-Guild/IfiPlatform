@@ -1,11 +1,12 @@
-"""ArticlePage, CategoryPage and ArticleIndexPage.
+"""ArticlePage, and what the sections share: SectionIndexPage, the base of
+InfoIndexPage (info.py) and NewsIndexPage (news.py), and the order and
+draft rule every article list uses.
 
 Design rationale/history: docs/claude/context/article_pages.md"""
 
 from django.conf import settings
 from django.db import models
 from django.http import Http404
-from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 from wagtail.admin.panels import FieldPanel
@@ -35,13 +36,6 @@ from ...translation.english_overlay import EnglishPreviewMixin
 ARTICLE_ORDER = ("-published_date", "-pk")
 
 
-def _split_categories_by_season(categories):
-    """Split live categories into (main, seasonal) lists, seasonal filtered to currently-active ones."""
-    main = [c for c in categories if not c.is_seasonal]
-    seasonal = [c for c in categories if c.is_seasonal and c.is_currently_active]
-    return main, seasonal
-
-
 def _articles_including_drafts_for_editor(queryset, listing_page, user):
     """`queryset` with draft articles included too if `user` can edit
     `listing_page`. See docs/claude/context/article_pages.md."""
@@ -50,18 +44,16 @@ def _articles_including_drafts_for_editor(queryset, listing_page, user):
     return queryset.live()
 
 
-def get_section_index(section):
-    """The site's live ArticleIndexPage for `section` ('info_articles' or 'news')."""
-    return ArticleIndexPage.objects.live().filter(section=section).first()
-
-
-# Tree: SiteRootPage -> ArticleIndexPage -> CategoryPage -> ArticlePage
+# Tree: SiteRootPage -> InfoIndexPage -> CategoryPage -> ArticlePage
+#       SiteRootPage -> NewsIndexPage -> ArticlePage
+#       SiteRootPage -> ToolIndexPage -> ArticlePage
 
 
 class ArticlePage(
     EnglishPreviewMixin, EditorModeMixin, TranslationWarningMixin, Page
 ):  # pylint: disable=too-many-ancestors
-    """A single article page, published under a CategoryPage."""
+    """A single article, in a category or directly under the info, news or
+    tool index."""
 
     template = "info_articles/pages/article_page.html"
     translated_fields = [
@@ -138,7 +130,8 @@ class ArticlePage(
 
     parent_page_types = [
         "ifi_home_app.CategoryPage",
-        "ifi_home_app.ArticleIndexPage",
+        "ifi_home_app.InfoIndexPage",
+        "ifi_home_app.NewsIndexPage",
         "ifi_home_app.ToolIndexPage",
     ]
     subpage_types = []
@@ -274,90 +267,15 @@ class ArticlePage(
         return context
 
 
-class CategoryPage(
+class SectionIndexPage(
     EnglishPreviewMixin,
     EditorModeMixin,
     BannerStyleMixin,
     TranslationWarningMixin,
     Page,
 ):  # pylint: disable=too-many-ancestors
-    """A category of articles, optionally shown only during a specific date range."""
-
-    template = "info_articles/pages/article_category_page.html"
-    translated_fields = ["intro", "general_info"]
-
-    intro = RichTextField(blank=True)
-    general_info = RichTextField(
-        blank=True,
-        help_text="Optional -- a short paragraph of general information about this category, shown below the intro.",
-    )
-
-    # blank = always shown ("main" category); set = shown only while today
-    # falls within the range.
-    active_from = models.DateField(
-        null=True,
-        blank=True,
-        help_text="Leave blank for a category that should always be visible.",
-    )
-    active_until = models.DateField(null=True, blank=True)
-
-    content_panels = Page.content_panels + [
-        FieldPanel("intro"),
-        FieldPanel("general_info"),
-        FieldPanel("active_from"),
-        FieldPanel("active_until"),
-    ]
-
-    parent_page_types = ["ifi_home_app.ArticleIndexPage", "ifi_home_app.CategoryPage"]
-    subpage_types = [
-        "ifi_home_app.ArticlePage",
-        "ifi_home_app.CategoryPage",
-    ]
-
-    @property
-    def is_seasonal(self):
-        return bool(self.active_from or self.active_until)
-
-    @property
-    def is_currently_active(self):
-        today = timezone.now().date()
-        if self.active_from and today < self.active_from:
-            return False
-        if self.active_until and today > self.active_until:
-            return False
-        return True
-
-    @property
-    def is_visible(self):
-        return not self.is_seasonal or self.is_currently_active
-
-    def get_context(self, request, *args, **kwargs):
-        context = super().get_context(request, *args, **kwargs)
-        context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)
-        context["english_editor_url"] = self.english_editor_url(request.user)
-        context["translation_nudge"] = self.translation_nudge(request.user)
-        subcategories = CategoryPage.objects.child_of(self).live()
-        context["main_subcategories"], context["seasonal_subcategories"] = (
-            _split_categories_by_season(subcategories)
-        )
-        articles = ArticlePage.objects.child_of(self)
-        context["articles"] = _articles_including_drafts_for_editor(
-            articles, self, request.user
-        ).order_by(*ARTICLE_ORDER)
-        return context
-
-
-class ArticleIndexPage(
-    EnglishPreviewMixin,
-    EditorModeMixin,
-    BannerStyleMixin,
-    TranslationWarningMixin,
-    Page,
-):  # pylint: disable=too-many-ancestors
-    """Landing page listing all article categories and suggested articles."""
-
-    template = "info_articles/pages/article_index_page.html"
-    translated_fields = ["intro", "general_info"]
+    """What the info and news indexes share: an intro, general info and the
+    title banner, once each under the site root."""
 
     intro = RichTextField(blank=True)
     general_info = RichTextField(
@@ -365,45 +283,20 @@ class ArticleIndexPage(
         help_text="Optional -- a short paragraph of general information about this section, shown below the intro.",
     )
 
-    SECTION_CHOICES = [
-        ("info_articles", "Info articles"),
-        ("news", "News"),
-    ]
-
-    section = models.CharField(
-        max_length=20,
-        choices=SECTION_CHOICES,
-        default="info_articles",
-        help_text=(
-            "Which part of the site this index (and the categories under it) "
-            "belongs to - used to keep e.g. news categories out of the info-articles "
-            "sidemenu, and vice versa."
-        ),
-    )
-
     content_panels = Page.content_panels + [
         FieldPanel("intro"),
         FieldPanel("general_info"),
-        FieldPanel("section"),
     ]
 
     parent_page_types = ["ifi_home_app.SiteRootPage"]
-    subpage_types = [
-        "ifi_home_app.CategoryPage",
-        "ifi_home_app.ArticlePage",
-    ]
+    max_count_per_parent = 1
+
+    class Meta:
+        abstract = True
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         context["can_edit_style"] = self.can_edit_in_editor_mode(request.user)
         context["english_editor_url"] = self.english_editor_url(request.user)
         context["translation_nudge"] = self.translation_nudge(request.user)
-        categories = CategoryPage.objects.child_of(self).live()
-        context["main_categories"], context["seasonal_categories"] = (
-            _split_categories_by_season(categories)
-        )
-        suggested_articles = ArticlePage.objects.descendant_of(self)
-        context["suggested_articles"] = _articles_including_drafts_for_editor(
-            suggested_articles, self, request.user
-        ).order_by(*ARTICLE_ORDER)[:4]
         return context

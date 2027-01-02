@@ -1,19 +1,24 @@
-# models/article/pages.py — design notes
+# models/article/pages.py and info.py — design notes
 
-Last updated: 2027-01-01
-Covers: ifiplatform/apps/ifi_home_app/models/article/pages.py
+Last updated: 2027-01-02
+Covers: ifiplatform/apps/ifi_home_app/models/article/pages.py, ifiplatform/apps/ifi_home_app/models/article/info.py
 
 Context for future Claude sessions. Not a human-facing doc.
 
-## Why ArticlePage/CategoryPage/ArticleIndexPage stay in one file
+## What goes where
 
-`get_context()` on `CategoryPage` and `ArticleIndexPage` queries the other
-models, through helpers the two share (`ARTICLE_ORDER`,
-`_articles_including_drafts_for_editor`, `_split_categories_by_season`).
-Splitting further would need artificial local imports for no real benefit —
-deliberately not split, unlike the rest of the original `article_models.py`
-monolith. (`ArticlePage.can_create_at()` and `ArticlePage.category` used to
-tie them together too; both went in page tree release 1.)
+One file per section: `info.py` (`InfoIndexPage`, `CategoryPage`),
+`news.py`, `tools.py`, `unions.py`. `pages.py` holds what several sections
+use: `ArticlePage` (under a category and the info, news and tool indexes),
+`SectionIndexPage` (the abstract base of the info and news indexes: intro,
+general info, banner, once under the site root), `ARTICLE_ORDER` and
+`_articles_including_drafts_for_editor`.
+
+The section files import from `pages.py`, never the other way round:
+`ArticlePage` names its parents as strings. Keep it so, or the imports go
+in a circle. Split on 2027-01-02 (page tree release 2). Until release 1,
+`ArticlePage.can_create_at()` and `ArticlePage.category` queried the
+category and index models, which kept all three in one file.
 
 ## _articles_including_drafts_for_editor
 
@@ -54,7 +59,8 @@ redesign: there is only one page now.
 ## ARTICLE_ORDER
 
 Every article list sorts with it (the category list and suggested
-articles here, the home page news in `views/home_views.py`).
+articles in `info.py`, the news and tool indexes, the home page news in
+`views/home_views.py`).
 `published_date` is a date, so many articles tie, and Postgres returns
 ties in any order: lists changed between loads and `check_pages
 --compare` reported false text changes. `-pk` puts the newest created
@@ -81,7 +87,7 @@ first. Don't sort an article list by `published_date` alone.
   property instead, since the header's accent underline needs its margin
   to move together with the indent.
 
-## CategoryPage / ArticleIndexPage get_context
+## CategoryPage / SectionIndexPage get_context
 
 Both add `can_edit_style` (same permission check `save_banner_style`
 enforces), `english_editor_url` and `translation_nudge`.

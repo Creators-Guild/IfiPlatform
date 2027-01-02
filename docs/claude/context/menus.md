@@ -1,6 +1,6 @@
 # Menus (`ifi_home_app/models/menus.py`)
 
-Last updated: 2026-10-13
+Last updated: 2027-01-02
 Covers: ifiplatform/apps/ifi_home_app/models/menus.py
 
 The sidemenu, the homepage navbar dropdowns ("home dropmenus") and the

@@ -274,7 +274,6 @@ TRANSLATIONS = {
         "The Extremely Long Student Union for Computer Science Students "
         "with a Special Interest in Artificial Intelligence and Machine Learning"
     ),
-    "Siste nytt": "Latest News",
     "Nyhetsartikkel 1": "News Article 1",
     "Nyhetsartikkel 2": "News Article 2",
     "Nyhetsartikkel 3": "News Article 3",
