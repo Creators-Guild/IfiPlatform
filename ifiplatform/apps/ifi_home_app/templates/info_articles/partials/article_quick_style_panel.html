@@ -15,7 +15,7 @@ interact). Neither section has a Save button of its own -- saving happens
 via the global floating save
 bar (article_save_bar.html), which this panel's save() registers itself
 with (registerSaveHandler), publishing for real via
-article_views.save_quick_style -- Publish/Unpublish act immediately
+old_editor_views.save_quick_style -- Publish/Unpublish act immediately
 instead, see their own comment below. Alignment is the one field here
 that's destructive to save: it overwrites every alignment-capable
 block's own alignment throughout the article (see save_quick_style's

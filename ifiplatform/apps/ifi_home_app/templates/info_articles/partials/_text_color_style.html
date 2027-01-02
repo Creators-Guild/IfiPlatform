@@ -3,7 +3,7 @@ Inline "color: ...; text-shadow: ...;" declarations for one block's text
 color/shadow -- included into the middle of that element's own style="..."
 attribute, alongside font-size. `text_color`/`text_custom_color` and
 `text_shadow_*` are a _effective_heading_style() dict's own fields (see
-models/editor_style/block_style.py) -- text_shadow_offset/text_shadow_blur are already
+models/old_editor_style/block_style.py) -- text_shadow_offset/text_shadow_blur are already
 strength-multiplied there, not raw px literals here (same reasoning as
 _block_box_style.html's own box.shadow_offset/box.shadow_blur). Both apply
 independent of whether that block's box is on -- unlike box's own

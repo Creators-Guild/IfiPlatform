@@ -9,7 +9,7 @@ Covers `ifi_home_app/static/css/06_components/category/title_banner.css`.
 
 Optional decorative banner behind the title — `CategoryPage`/
 `InfoIndexPage`/`NewsIndexPage`'s own `PageBannerStyle` (see
-`BannerStyleMixin` in `models/page_mixins.py`), edited on-page via editor mode
+`BannerStyleMixin` in `models/old_editor_style/banner_style.py`), edited on-page via editor mode
 (`banner_style_panel.html`/`banner_style.js`), not a Wagtail `FieldPanel`.
 Flat color, not a gradient/image — `banner_color`/`--dot-color` and the
 title's own color are all editor-chosen hex values (inline style, see

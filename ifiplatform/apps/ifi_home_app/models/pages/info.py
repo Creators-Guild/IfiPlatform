@@ -13,7 +13,8 @@ from wagtail.models import Page
 
 from .article import ARTICLE_ORDER, ArticlePage, _articles_including_drafts_for_editor
 from .section_index import SectionIndexPage
-from ..page_mixins import BannerStyleMixin, EditorModeMixin, TranslationWarningMixin
+from ..old_editor_style.banner_style import BannerStyleMixin
+from ..page_mixins import EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 
 

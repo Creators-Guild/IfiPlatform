@@ -5,7 +5,8 @@ from wagtail import urls as wagtail_urls
 
 from core_app.deploy_notice import deploy_notice_status_view
 from .views import home_views
-from .views import article_views
+from .views import editor_views
+from .views import old_editor_views
 from .views import event_views
 from .views import instagram_views
 
@@ -26,44 +27,44 @@ ifi_api_urlpatterns = [
     ),
     path(
         "api/articles/<int:page_id>/quick-style/",
-        article_views.save_quick_style,
+        old_editor_views.save_quick_style,
         name="article_quick_style",
     ),
     path(
         "api/articles/<int:page_id>/block-style/",
-        article_views.save_block_style,
+        old_editor_views.save_block_style,
         name="article_block_style",
     ),
     path(
         "api/articles/<int:page_id>/header-style/",
-        article_views.save_header_style,
+        old_editor_views.save_header_style,
         name="article_header_style",
     ),
     path(
         "api/articles/<int:page_id>/hero-image-style/",
-        article_views.save_hero_image_style,
+        old_editor_views.save_hero_image_style,
         name="article_hero_image_style",
     ),
     path(
         "api/articles/<int:page_id>/toc-icon-style/",
-        article_views.save_toc_icon_style,
+        old_editor_views.save_toc_icon_style,
         name="article_toc_icon_style",
     ),
     path(
         "api/articles/<int:page_id>/publish/",
-        article_views.publish_page,
+        editor_views.publish_page,
         name="article_publish",
     ),
     path(
         "api/articles/<int:page_id>/unpublish/",
-        article_views.unpublish_page,
+        editor_views.unpublish_page,
         name="article_unpublish",
     ),
     # not article-specific -- CategoryPage/InfoIndexPage/NewsIndexPage's own title
-    # banner, see BannerStyleMixin/PageBannerStyle in models/page_mixins.py.
+    # banner, see models/old_editor_style/banner_style.py.
     path(
         "api/pages/<int:page_id>/banner-style/",
-        article_views.save_banner_style,
+        old_editor_views.save_banner_style,
         name="page_banner_style",
     ),
     # Every Instagram post as viewer cards, loaded when the viewer opens.

@@ -1,5 +1,5 @@
 """Views for event-related actions that aren't tied to Wagtail's own page
-edit flow (see article_views.py for that side)."""
+edit flow (see editor_views.py for that side)."""
 
 from django.core.exceptions import PermissionDenied
 from django.core.management import call_command

@@ -627,7 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // bottom like every other box-capable type, rather than an early
     // return here. side_padding itself never actually lands anywhere for
     // this type (see BLOCK_STYLE_FIELDS["article_header"] in
-    // article_views.py, which omits it -- header's own side padding is a
+    // old_editor_views.py, which omits it -- header's own side padding is a
     // plain ArticlePage field, save_header_style below, not this row) --
     // the generic path sends it anyway, harmlessly ignored by the backend,
     // rather than special-casing it out here too. Its title_alignment/
@@ -849,7 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // title_font_size/meta_font_size/intro_font_size, saved together via
     // save_header_style regardless of which of the four triggered the
     // save -- that endpoint only ever accepts the whole set at once (see
-    // save_header_style in article_views.py), and headerWrapperEl()'s own
+    // save_header_style in old_editor_views.py), and headerWrapperEl()'s own
     // comment covers why these inputs stay correctly populated no matter
     // which trigger is currently open. Fixed pendingEdits key
     // ("article-header-style", not any of the four's own block_id) so

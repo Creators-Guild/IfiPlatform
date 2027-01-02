@@ -65,9 +65,9 @@ from .pages.news import NewsIndexPage
 from .pages.tools import ToolIndexPage, ToolPage
 from .pages.unions import UnionIndexPage, UnionPage
 from .pages.events import EventIndexPage, EventPage, EventPageTag
-from .editor_style.article_style import ArticleStyle
-from .editor_style.block_style import ArticleBlockStyle
-from .page_mixins import PageBannerStyle
+from .old_editor_style.article_style import ArticleStyle
+from .old_editor_style.banner_style import PageBannerStyle
+from .old_editor_style.block_style import ArticleBlockStyle
 from .event.peoply import (
     PeoplyOrgsWithoutUnion,
     PeoplyRemovedEvent,

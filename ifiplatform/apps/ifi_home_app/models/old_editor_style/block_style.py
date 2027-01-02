@@ -418,7 +418,7 @@ def _effective_block_styles(
 def alignment_capable_block_ids(body_stream):
     """Every block_id (including synthesized ones) with its own 'alignment'
     field. Used by the global Alignment control's bulk-overwrite (see
-    article_views.save_quick_style)."""
+    old_editor_views.save_quick_style)."""
     styles = _effective_block_styles(body_stream, {})
     return [block_id for block_id, style in styles.items() if "alignment" in style]
 

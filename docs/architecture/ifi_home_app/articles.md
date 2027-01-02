@@ -152,9 +152,9 @@ change needs no translation or publish.
 
 | Model | File | One row per | Saved by |
 | --- | --- | --- | --- |
-| `ArticleStyle` | `models/editor_style/article_style.py` | article | the "Global editor" panel, and the title/intro/meta, hero image and contents icon panels |
-| `ArticleBlockStyle` | `models/editor_style/block_style.py` | block in an article (`translation_key` + `block_id`) | the per-block style panel |
-| `PageBannerStyle` | `models/page_mixins.py` | index or category page | the banner panel |
+| `ArticleStyle` | `models/old_editor_style/article_style.py` | article | the "Global editor" panel, and the title/intro/meta, hero image and contents icon panels |
+| `ArticleBlockStyle` | `models/old_editor_style/block_style.py` | block in an article (`translation_key` + `block_id`) | the per-block style panel |
+| `PageBannerStyle` | `models/old_editor_style/banner_style.py` | index or category page | the banner panel |
 
 Nobody edits these in the Wagtail or Django admin. They are only edited on
 the page, in Editor mode.
@@ -226,8 +226,9 @@ sizes, so a style made on a big screen can't break the phone layout.
 
 ### The save endpoints
 
-The panels send JSON to small views in `views/article_views.py`. The URLs
-are in `urls.py` under `api/articles/<page_id>/` and `api/pages/<page_id>/`.
+The panels send JSON to small views in `views/old_editor_views.py`, and
+Publish and Unpublish are in `views/editor_views.py`. The URLs are in
+`urls.py` under `api/articles/<page_id>/` and `api/pages/<page_id>/`.
 
 | View | Saves |
 | --- | --- |
@@ -275,7 +276,7 @@ tree and calls its `get_context()` and `template`:
   pages.
 - Index and category pages show the title through `page_title_banner.html`,
   with an optional coloured banner from `PageBannerStyle`
-  (`BannerStyleMixin` in `models/page_mixins.py`).
+  (`BannerStyleMixin` in `models/old_editor_style/banner_style.py`).
 
 ## Translations
 
@@ -297,8 +298,8 @@ special here:
 | --- | --- |
 | Add a field to an article, category or index | `models/pages/article.py` (articles), `section_index.py` (both indexes), `info.py` (the info index, categories) or `news.py`, then `makemigrations` |
 | Add or change a body block | `_body_content_blocks()` in `models/article_blocks.py`, and `article_body_blocks.html` (and `article_column_content.html` if it can go in a column) |
-| Make a new block styleable | `_effective_block_styles()` and `BLOCK_STYLE_DEFAULTS` in `block_style.py`, `BLOCK_STYLE_FIELDS` in `views/article_views.py`, and `article_block_style.js` |
-| Change a style default | `BLOCK_STYLE_DEFAULTS` (blocks) or the field's `default=` in `models/editor_style/article_style.py` (whole article) |
+| Make a new block styleable | `_effective_block_styles()` and `BLOCK_STYLE_DEFAULTS` in `block_style.py`, `BLOCK_STYLE_FIELDS` in `views/old_editor_views.py`, and `article_block_style.js` |
+| Change a style default | `BLOCK_STYLE_DEFAULTS` (blocks) or the field's `default=` in `models/old_editor_style/article_style.py` (whole article) |
 | Change what the index or category page lists | `get_context()` of that model in `info.py` or `news.py` |
 | Change how an article looks | `article_page.html`, and the CSS in `static/css/05_objects/article_layout.css` and `06_components/article/` |
 | Change the article card | `info_articles/partials/article_card.html`, `06_components/cards/article_card.css` |

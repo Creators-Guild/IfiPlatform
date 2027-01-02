@@ -295,8 +295,12 @@ Asked when the part starts. My recommendation first.
     from `ifi_home_app.models` and a helper from its file; `translation/`
     imports from the file, since the models load it. Renamed
     `home_models.py` → `home_board.py`, `site_models.py` →
-    `header_message.py`, `glossary_models.py` → `glossary.py`. The old
-    Editor mode's models are in `models/editor_style/`, deleted with it.
+    `header_message.py`, `glossary_models.py` → `glossary.py`.
+  - Editor mode code (the user, 2027-01-02): the old code has "old" in
+    its name (`models/old_editor_style/`, banner models included, and
+    `views/old_editor_views.py`), deleted whole with the banners; the new
+    code goes by kind (`editor_mode_redesign.md`, "Where the code goes").
+    The other choices: leave it as it was, or one folder for old and new.
   - Old migrations (the user, 2027-01-02): they no longer name app code,
     so no file is tied to its path. Mixins taken out of their `bases=`,
     0149 a no-op, `article_models.py` deleted, page mixins are abstract

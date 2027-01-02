@@ -1,7 +1,7 @@
-# models/editor_style/block_style.py — design notes
+# models/old_editor_style/block_style.py — design notes
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/models/editor_style/block_style.py
+Covers: ifiplatform/apps/ifi_home_app/models/old_editor_style/block_style.py
 
 Context for future Claude sessions working on per-block article styling. Not
 a human-facing doc — the code itself should read cleanly on its own; this is

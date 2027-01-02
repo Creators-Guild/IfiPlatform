@@ -115,6 +115,14 @@ image's own settings.
 
 ## Design
 
+### Where the code goes (decided 2027-01-02)
+The old Editor mode's code has "old" in its name, so nobody takes it for
+the new one: `models/old_editor_style/` and `views/old_editor_views.py`,
+each deleted whole once the banners are redone. The new code goes by kind
+of file: `StylesMixin` in `models/page_mixins.py`, `models/style_schema.py`,
+`models/colors.py`, the save endpoint in `views/editor_views.py`, the panel
+in `frontend/` (`react_islands.md`).
+
 ### Where styles live
 - `styles = JSONField(default=dict, blank=True)`, no FieldPanel, from a
   `StylesMixin` (abstract model in `models/page_mixins.py`). Built for any
@@ -177,14 +185,16 @@ image's own settings.
   `static/css/06_components/article/article_image.css` go.
 
 ### Saving and publishing
-- One endpoint, `POST api/pages/<id>/styles/` (any page with `StylesMixin`;
-  banners use it later), replaces `save_quick_style`,
-  `save_block_style`, `save_header_style`, `save_hero_image_style` and
-  `save_toc_icon_style` (`views/article_views.py`). Body: the whole styles
+- One endpoint, `POST api/pages/<id>/styles/` in `views/editor_views.py`
+  (any page with `StylesMixin`; banners use it later), replaces
+  `save_quick_style`, `save_block_style`, `save_header_style`,
+  `save_hero_image_style` and `save_toc_icon_style`
+  (`views/old_editor_views.py`). Body: the whole styles
   object. Permission: `can_edit_in_editor_mode`. Anything not in the schema →
   400. Load `page.get_latest_revision_as_object()`, set `styles`, prune,
   `save_revision(user=request.user)`.
-- Keep `publish_page` and `unpublish_page`. Publish publishes the latest
+- Keep `publish_page` and `unpublish_page` (`views/editor_views.py`).
+  Publish publishes the latest
   revision, so it also publishes unpublished Wagtail edits (as today).
 - Editor mode stays a switch in the browser: the React island the React
   setup builds first (decided 2026-12-30), on every page that has the
@@ -279,7 +289,8 @@ JSONField is stored inside `Revision.content` before writing `styles` there.
    | font sizes (paragraphs too, the user's choice), paddings, margins, text shadow, shadow strength/colour, border width, content alignment, exclude flags, TOC icon size, caption styles | dropped |
 
 4. **Later, separately:** drop `ArticleStyle`, `ArticleBlockStyle` and
-   the `models/editor_style/` folder they are in.
+   their files in `models/old_editor_style/` (the folder goes with the
+   banners).
 
 ## Steps
 
@@ -324,8 +335,8 @@ Each step is one pull request.
    `_block_box_data_attrs.html` and `_text_color_style.html`;
    `article_block_trigger.css` (and its line in
    `templates/css_links/article_editor.html`); the five article style
-   endpoints and their
-   URLs; the two style models (migration). Remove the old includes from
+   endpoints in `views/old_editor_views.py` and their URLs; the two style
+   models and their files in `models/old_editor_style/` (migration). Remove the old includes from
    `article_page.html`. Update the context notes (`article_block_style.md`,
    `article_style_and_page_mixins.md` and the others that mention them),
    `docs/architecture/ifi_home_app/articles.md`, and tick the `to_fix.md`
@@ -335,7 +346,9 @@ Each step is one pull request.
    union-category pages use them for banner editing: `banner_style.js`,
    `title_banner.js`, `article_unsaved_changes.js` (`banner_style.js` calls
    `window.ifiUnsavedChanges`), `article_unsaved_changes_modal.html`,
-   `banner_style_panel.html`, `save_banner_style`, `PageBannerStyle`, and the
+   `banner_style_panel.html`, `save_banner_style` (the last view in
+   `old_editor_views.py`), `PageBannerStyle` and `BannerStyleMixin` (the
+   last file in `models/old_editor_style/`), and the
    CSS the banner panel reuses (`article_quick_style.css`,
    `article_block_panel.css`, `article_color_picker.css`,
    `article_unsaved_changes.css`, all in

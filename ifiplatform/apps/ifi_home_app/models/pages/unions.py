@@ -16,7 +16,8 @@ from ..article_blocks import union_group_block
 from ..event.calendar_layout import build_calendar_days, hour_range_for_events
 from ..event.dates import group_events_by_month, semester_bounds, week_bounds
 from ..event.queries import events_for_union_between, upcoming_events_for_union
-from ..page_mixins import BannerStyleMixin, EditorModeMixin, TranslationWarningMixin
+from ..old_editor_style.banner_style import BannerStyleMixin
+from ..page_mixins import EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 
 

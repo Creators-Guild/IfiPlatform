@@ -1,5 +1,5 @@
 """The colour and alignment choices of the old Editor mode: ArticleStyle,
-ArticleBlockStyle and the save endpoints in views/article_views.py."""
+ArticleBlockStyle and the save endpoints in views/old_editor_views.py."""
 
 # shared fixed palette + custom-hex-fallback pattern, used anywhere a block
 # needs a background/border color (image boxes, the box block).

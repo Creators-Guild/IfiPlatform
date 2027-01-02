@@ -75,7 +75,7 @@ then `pk` make the order fixed. Don't sort an event list by date alone.
 ## EVENT_CALENDAR_COLOR_CHOICES
 
 Same "fixed palette + custom hex fallback" pattern as the old Editor
-mode's `COLOR_CHOICES` (`editor_style/choices.py`; `HEX_COLOR_VALIDATOR` is
+mode's `COLOR_CHOICES` (`old_editor_style/choices.py`; `HEX_COLOR_VALIDATOR` is
 in `models/colors.py`), but its own list: a pastel set matched to a printed program's own
 color-coded legend, not the article box/border palette. `""` means "derive
 one from `event_type`" (see `_resolve_calendar_color`), not a fixed default.

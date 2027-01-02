@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // nothing to "preview" here). Both always act on the nb ("OG") copy of
   // this article and sync the en translation to match, regardless of
   // which locale you're actually looking at (see ArticlePage.publish_
-  // target/article_views.publish_page/unpublish_page) -- reloads on
+  // target/editor_views.publish_page/unpublish_page) -- reloads on
   // success so the badge, save-bar dirty state, and any newly-(un)
   // published content all reflect reality rather than trying to patch
   // each of those by hand.
@@ -366,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Alignment is the one destructive field here: saving a changed value
     // overwrites every alignment-capable block's own alignment throughout
     // the article (see save_quick_style's apply_alignment_to_blocks in
-    // article_views.py), except any block individually locked via its own
+    // old_editor_views.py), except any block individually locked via its own
     // exclude_from_global_alignment checkbox. Only warn/apply when it
     // actually changed this session (comparing against lastSavedAlignment,
     // not the block-level dirty flag, which also covers padding/font-size/

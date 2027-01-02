@@ -7,7 +7,8 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
 from wagtail.models import Page
 
-from ..page_mixins import BannerStyleMixin, EditorModeMixin, TranslationWarningMixin
+from ..old_editor_style.banner_style import BannerStyleMixin
+from ..page_mixins import EditorModeMixin, TranslationWarningMixin
 from ...translation.english_overlay import EnglishPreviewMixin
 
 

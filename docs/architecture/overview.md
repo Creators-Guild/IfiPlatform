@@ -136,7 +136,7 @@ flowchart LR
     end
     subgraph code["Code"]
         v1["views/home_views.py"]
-        v2["views/article_views.py<br/>views/event_views.py"]
+        v2["views/editor_views.py<br/>views/old_editor_views.py<br/>views/event_views.py"]
         w["Wagtail looks up the<br/>page tree"]
         m["models/pages/: page types<br/>ArticlePage, CategoryPage, UnionPage,<br/>ToolPage, EventPage ..."]
         sn["Snippets<br/>Menu, HeaderMessage,<br/>HomeBoardMessage, MagazineIssue,<br/>Location"]

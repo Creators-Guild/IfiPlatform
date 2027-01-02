@@ -1,11 +1,11 @@
-# models/editor_style/article_style.py and models/page_mixins.py — design notes
+# models/old_editor_style/article_style.py, banner_style.py and models/page_mixins.py — design notes
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/models/editor_style/article_style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
+Covers: ifiplatform/apps/ifi_home_app/models/old_editor_style/article_style.py, ifiplatform/apps/ifi_home_app/models/old_editor_style/banner_style.py, ifiplatform/apps/ifi_home_app/models/page_mixins.py
 
 Context for future Claude sessions. Not a human-facing doc.
 
-## ArticleStyle (editor_style/article_style.py)
+## ArticleStyle (old_editor_style/article_style.py)
 
 Whole-article styling — side padding/alignment/font-size for the body and
 title/meta/intro, background color, hero image display, table-of-contents
@@ -69,7 +69,7 @@ move like any other.
 ### EditorModeMixin
 
 Before this module existed, each page type's `get_context()` and each of
-`article_views.py`'s save endpoints independently called
+the save endpoints (then `article_views.py`) independently called
 `<target>.permissions_for_user(user).can_edit()`/`.can_publish()`/
 `.can_unpublish()` — 8+ call sites kept in sync by hand. Centralizing here
 means a future rule change (like `account_app`'s editor content-ownership
@@ -89,7 +89,9 @@ concerns separated.
   step 4 of the translation redesign: there are no alias pages any more,
   so every save acts on the page itself.
 
-### PageBannerStyle
+## PageBannerStyle and BannerStyleMixin (old_editor_style/banner_style.py)
+
+In `page_mixins.py` until 2027-01-02.
 
 Used by `CategoryPage`, `InfoIndexPage`, `NewsIndexPage` and
 `UnionIndexPage` (via `BannerStyleMixin`) — genuinely shared since it's

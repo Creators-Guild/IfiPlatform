@@ -13,8 +13,8 @@ from wagtail.models import Page
 from wagtail.url_routing import RouteResult
 
 from ..article_blocks import _body_content_blocks, _iter_toc_entries
-from ..editor_style.article_style import ArticleStyle
-from ..editor_style.block_style import (
+from ..old_editor_style.article_style import ArticleStyle
+from ..old_editor_style.block_style import (
     BLOCK_STYLE_DEFAULTS,
     ArticleBlockStyle,
     _effective_block_styles,
