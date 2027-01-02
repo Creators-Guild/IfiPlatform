@@ -1,7 +1,7 @@
 # ifi_home_app migrations — gotchas
 
 Last updated: 2027-01-02
-Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py, ifiplatform/apps/ifi_home_app/migrations/_page_type_swap.py, ifiplatform/apps/ifi_home_app/migrations/0171_site_root_page.py, ifiplatform/apps/ifi_home_app/migrations/0175_news_index_page.py
+Covers: ifiplatform/apps/ifi_home_app/migrations/0089_merge_paragraph_styled_text.py, ifiplatform/apps/ifi_home_app/migrations/0090_fix_revision_content_type_and_body_shape.py, ifiplatform/apps/ifi_home_app/migrations/0093_articleblockstyle_finalize_translation_key.py, ifiplatform/apps/ifi_home_app/migrations/_page_type_swap.py, ifiplatform/apps/ifi_home_app/migrations/0171_site_root_page.py, ifiplatform/apps/ifi_home_app/migrations/0175_news_index_page.py, ifiplatform/apps/ifi_home_app/migrations/0177_remove_infoindexpage_section.py
 
 Lessons from real data-loss bugs in this app's migrations. The migrations
 listed above carry the full per-migration story in their own docstrings;
@@ -76,16 +76,19 @@ permissions by hand, as Django doesn't).
 - Revision JSON isn't touched: Wagtail takes the type from
   `Revision.content_type` and ignores keys the new model lacks
   (`with_content_json`), so old revisions still load and can be published.
+  The same goes for a removed field: revisions saved before 0177 still
+  hold `section`.
 - Tables missing from the database are skipped: on a fresh test database
   some Wagtail tables are created after this app's migrations, and they're
   empty anyway.
 - The file name starts with `_`, so Django's migration loader skips it.
 - `tests/test_page_type_swap.py` checks copied fields, revisions, log
-  entries, stored English, the English address of a child, the editor and
-  a second run. It calls the helper with today's models: a migration's own
-  function looks up old model names (`ArticleIndexPage`) that no longer
-  exist once a later migration renames them, so it can't run in the tests.
-  The rehearsal runs the migrations themselves.
+  entries, stored English, the English address of a child, the editor
+  (also on a revision that still holds `section`) and a second run. It
+  calls the helper with today's models: a migration's own function looks
+  up old model names (`ArticleIndexPage`) that no longer exist once a later
+  migration renames them, so it can't run in the tests. The rehearsal runs
+  the migrations themselves.
 
 ## Data-consolidating migrations are forward-only
 

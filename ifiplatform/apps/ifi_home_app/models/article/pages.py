@@ -51,11 +51,6 @@ def _articles_including_drafts_for_editor(queryset, listing_page, user):
     return queryset.live()
 
 
-def get_section_index(section):
-    """The site's live InfoIndexPage for `section` ('info_articles')."""
-    return InfoIndexPage.objects.live().filter(section=section).first()
-
-
 # Tree: SiteRootPage -> InfoIndexPage -> CategoryPage -> ArticlePage
 #       SiteRootPage -> NewsIndexPage -> ArticlePage
 
@@ -390,24 +385,6 @@ class InfoIndexPage(SectionIndexPage):  # pylint: disable=too-many-ancestors
 
     template = "info_articles/pages/info_index_page.html"
     translated_fields = ["intro", "general_info"]
-
-    SECTION_CHOICES = [
-        ("info_articles", "Info articles"),
-        ("news", "News"),
-    ]
-
-    section = models.CharField(
-        max_length=20,
-        choices=SECTION_CHOICES,
-        default="info_articles",
-        help_text=(
-            "Which part of the site this index (and the categories under it) "
-            "belongs to - used to keep e.g. news categories out of the info-articles "
-            "sidemenu, and vice versa."
-        ),
-    )
-
-    content_panels = SectionIndexPage.content_panels + [FieldPanel("section")]
 
     subpage_types = [
         "ifi_home_app.CategoryPage",

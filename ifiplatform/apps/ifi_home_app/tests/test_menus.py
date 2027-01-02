@@ -26,9 +26,7 @@ class MenuTests(TestCase):
 
     def setUp(self):
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
-        self.index = InfoIndexPage(
-            locale=self.nb, title="Artikler", slug="artikler", section="info_articles"
-        )
+        self.index = InfoIndexPage(locale=self.nb, title="Artikler", slug="artikler")
         Page.get_first_root_node().add_child(instance=self.index)
         self.index.save_revision().publish()
 

@@ -1,7 +1,8 @@
 # pylint: disable=C0114,C0115,C0116
 """The page tree's type swap (migrations/_page_type_swap.py), as 0175 uses
 it on the news index: the page keeps its id, its copied fields, revisions,
-log entries and stored English, and the editor still opens it. The
+log entries and stored English, and the editor still opens it, also
+from a revision that still holds the removed `section` field. The
 migrations themselves run on a copy of production in the rehearsal. The
 rules for where each page type may go are tested in test_page_types.py."""
 
@@ -127,6 +128,19 @@ class NewsIndexSwapTests(TestCase):
         page = Page.objects.get(pk=self.news_id).specific
         self.assertIsInstance(page, NewsIndexPage)
         self.assertEqual(page.title, "Nyhetter")
+
+    def test_a_revision_that_still_holds_section_opens_and_publishes(self):
+        # Revisions saved before 0177 hold the removed "section" field.
+        self.second.content["section"] = "news"
+        self.second.save(update_fields=["content"])
+        run_swap(self.news_id)
+        self.client.force_login(self.user)
+        response = self.client.get(
+            reverse("wagtailadmin_pages:edit", args=[self.news_id])
+        )
+        self.assertEqual(response.status_code, 200)
+        self.second.__class__.objects.get(pk=self.second.pk).publish()
+        self.assertEqual(Page.objects.get(pk=self.news_id).specific.title, "Nyheter")
 
     def test_the_editor_opens_it(self):
         run_swap(self.news_id)

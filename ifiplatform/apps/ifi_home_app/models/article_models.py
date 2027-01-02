@@ -38,12 +38,7 @@ from .article.block_style import (
     ArticleBlockStyle,
     alignment_capable_block_ids,
 )
-from .article.pages import (
-    ArticlePage,
-    CategoryPage,
-    InfoIndexPage,
-    get_section_index,
-)
+from .article.pages import ArticlePage, CategoryPage, InfoIndexPage
 from .article.news import NewsIndexPage
 from .article.unions import UnionIndexPage, UnionPage
 from .article.tools import ToolIndexPage, ToolPage
@@ -75,7 +70,6 @@ __all__ = [
     "CategoryPage",
     "InfoIndexPage",
     "NewsIndexPage",
-    "get_section_index",
     "UnionIndexPage",
     "UnionPage",
     "ToolIndexPage",

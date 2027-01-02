@@ -101,11 +101,7 @@ class Command(
         self._seed_news_articles(nyheter, nb_locale)
 
         info_articles = self._get_or_create_page(
-            artikkler,
-            InfoIndexPage,
-            "Informasjonsartikkler",
-            nb_locale,
-            section="info_articles",
+            artikkler, InfoIndexPage, "Informasjonsartikkler", nb_locale
         )
         self._translate_page(info_articles)
 

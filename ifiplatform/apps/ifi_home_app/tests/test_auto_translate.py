@@ -49,9 +49,7 @@ class AutoTranslateTestCase(TestCase):
         self.enterContext(override_settings(DEEPL_API_KEY="test-key"))
         self.deepl = deepl.translate_texts
         self.nb, _ = Locale.objects.get_or_create(language_code="nb")
-        self.index = InfoIndexPage(
-            locale=self.nb, title="Artikler", slug="artikler", section="info_articles"
-        )
+        self.index = InfoIndexPage(locale=self.nb, title="Artikler", slug="artikler")
         Page.get_first_root_node().add_child(instance=self.index)
         self.index.save_revision().publish()
         WaitingForEnglish.objects.all().delete()  # start each test with nothing waiting

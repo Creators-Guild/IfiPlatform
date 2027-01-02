@@ -30,7 +30,9 @@ Release 2, on the same branch `task/page_tree_redesign`, in steps:
    reusing the info index's template would show an empty "Categories"
    heading and only the 4 newest). The seed puts news articles directly
    under it.
-2. `section` and `get_section_index` removed
+2. `section` and `get_section_index` removed (0177): done. Old
+   revisions still hold `section`; a test checks that they open and
+   publish.
 3. the old home tables removed
 4. the one-off `flatten_news` and its test
 5. seed, docs and notes
