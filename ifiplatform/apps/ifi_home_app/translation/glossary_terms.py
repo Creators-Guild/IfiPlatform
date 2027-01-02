@@ -27,8 +27,7 @@ GLOSSARY_TERMS = {
     "pub crawl": "pub til pub",
     "worky": "worky",
     # Student union / linjeforening names -- proper nouns DeepL otherwise
-    # tends to guess-translate. Homepage widget unions (see
-    # ifi_home_app/dummydata/dummy_studentunions_objects.py):
+    # tends to guess-translate:
     "ProgSys": "ProgSys",
     "PiTCH": "PiTCH",
     "IFI Rastløs": "IFI Rastløs",

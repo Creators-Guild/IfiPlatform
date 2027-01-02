@@ -10,12 +10,7 @@ from ifi_home_app.models.event.constants import EVENT_ORDER
 from ifi_home_app.models.event.dates import group_events_by_day
 from ifi_home_app.models.event.pages import EventIndexPage, EventPage
 
-from ..dummydata import (
-    dummy_news_objects,
-    dummy_studentunions_objects,
-    dummy_tools_objects,
-)
-from ..models.home_models import HomeBoardMessage, IfiTool, NewsItem, StudentUnion
+from ..models.home_models import HomeBoardMessage
 from ..models.magazine import MagazineIssue
 from ..models.instagram import (
     shown_posts,
@@ -26,17 +21,8 @@ from ..models.opening_hours import opening_hours_now
 
 
 def main_view(request):
-    """Display the main IFI home page with news, unions and tools."""
-    # (development) if no news in database, use dummydata
-    if not NewsItem.objects.exists():
-        dummy_news_objects.create(fresh_on_page_load=True)
-    if not StudentUnion.objects.exists():
-        dummy_studentunions_objects.create(fresh_on_page_load=True)
-    if not IfiTool.objects.exists():
-        dummy_tools_objects.create(fresh_on_page_load=True)
-
-    # create context
-    news_items = NewsItem.objects.order_by("-created_at")[:4]
+    """The home page: news, events, the message board, the magazine,
+    opening hours and Instagram."""
     news_index_page = NewsIndexPage.objects.live().first()
     news_articles = (
         ArticlePage.objects.descendant_of(news_index_page)
@@ -47,8 +33,6 @@ def main_view(request):
         else ArticlePage.objects.none()
     )
 
-    unions = StudentUnion.objects.all()
-    tools = IfiTool.objects.all()
     board_messages = HomeBoardMessage.objects.filter(is_active=True)
 
     today = timezone.localdate()
@@ -66,10 +50,7 @@ def main_view(request):
     )
 
     context = {
-        "news_items": news_items,
         "news_articles": news_articles,
-        "unions": unions,
-        "tools": tools,
         "board_messages": board_messages,
         "show_board_controls": len(board_messages) > 1,
         "upcoming_events": upcoming_events,

@@ -36,7 +36,9 @@ Release 2, on the same branch `task/page_tree_redesign`, in steps:
    Then `pages.py` split (the user's choice, 2027-01-02): `info.py` holds
    `InfoIndexPage` and `CategoryPage`, like the other section files;
    `pages.py` keeps `ArticlePage` and what the sections share. Done.
-3. the old home tables removed
+3. the old home tables removed (0178, which also deletes their content
+   types and permissions): done. The home view no longer fills them on
+   every load. `IfiPitbullsLogo.jpg` stays: the seed uses it.
 4. the one-off `flatten_news` and its test
 5. seed, docs and notes (`articles.md` also names `pages.py` for all
    three models)

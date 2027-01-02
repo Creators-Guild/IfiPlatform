@@ -1,7 +1,6 @@
 """Models module for IFI home app."""
 
 __all__ = [
-    "StudentUnion",
     "ArticlePage",
     "InfoIndexPage",
     "NewsIndexPage",
